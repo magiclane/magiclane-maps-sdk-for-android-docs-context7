@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Companion</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<link href="../../../styles/custom.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Maps SDK for Android
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+1.8.0        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":SDK/main">androidJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":SDK/main"
+                                       data-filter=":SDK/main"/>
+                                <span class="checkbox--icon"></span>
+                                androidJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Maps SDK for Android
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="Maps SDK for Android::com.magiclane.sdk.core/Rgba.Companion//PointingToDeclaration//895248609">
+  <div class="breadcrumbs"><a href="../../../index.html">Maps SDK for Android</a><span class="delimiter">/</span><a href="../../index.html">com.magiclane.sdk.core</a><span class="delimiter">/</span><a href="../index.html">Rgba</a><span class="delimiter">/</span><span class="current">Companion</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Companion</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">Companion</a></div><p class="paragraph">Rgba companion</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-627879295%2FFunctions%2F895248609" anchor-label="black" id="-627879295%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="black.html"><span><span>black</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-627879295%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="black.html"><span class="token function">black</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 0, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-719269280%2FFunctions%2F895248609" anchor-label="blue" id="-719269280%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="blue.html"><span><span>blue</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-719269280%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="blue.html"><span class="token function">blue</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 0, 255, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2109889834%2FFunctions%2F895248609" anchor-label="brown" id="2109889834%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="brown.html"><span><span>brown</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2109889834%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="brown.html"><span class="token function">brown</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 165, 42, 42, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1085348508%2FFunctions%2F895248609" anchor-label="chocolate" id="-1085348508%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="chocolate.html"><span><span>chocolate</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1085348508%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="chocolate.html"><span class="token function">chocolate</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 210, 105, 30, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-465020273%2FFunctions%2F895248609" anchor-label="coral" id="-465020273%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="coral.html"><span><span>coral</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-465020273%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="coral.html"><span class="token function">coral</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 255, 127, 80, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-816008265%2FFunctions%2F895248609" anchor-label="cyan" id="-816008265%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cyan.html"><span><span>cyan</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-816008265%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="cyan.html"><span class="token function">cyan</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 255, 255, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1403803638%2FFunctions%2F895248609" anchor-label="darkBlue" id="-1403803638%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dark-blue.html"><span>dark</span><wbr></wbr><span><span>Blue</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1403803638%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dark-blue.html"><span class="token function">darkBlue</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 0, 139, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1500542623%2FFunctions%2F895248609" anchor-label="darkCyan" id="-1500542623%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dark-cyan.html"><span>dark</span><wbr></wbr><span><span>Cyan</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1500542623%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dark-cyan.html"><span class="token function">darkCyan</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 139, 139, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-898729439%2FFunctions%2F895248609" anchor-label="darkGray" id="-898729439%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dark-gray.html"><span>dark</span><wbr></wbr><span><span>Gray</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-898729439%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dark-gray.html"><span class="token function">darkGray</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 99, 99, 99, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="543956883%2FFunctions%2F895248609" anchor-label="darkGreen" id="543956883%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dark-green.html"><span>dark</span><wbr></wbr><span><span>Green</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="543956883%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dark-green.html"><span class="token function">darkGreen</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 96, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1213604461%2FFunctions%2F895248609" anchor-label="darkMagenta" id="1213604461%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dark-magenta.html"><span>dark</span><wbr></wbr><span><span>Magenta</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1213604461%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dark-magenta.html"><span class="token function">darkMagenta</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 139, 0, 139, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="414771958%2FFunctions%2F895248609" anchor-label="darkOrange" id="414771958%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dark-orange.html"><span>dark</span><wbr></wbr><span><span>Orange</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="414771958%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dark-orange.html"><span class="token function">darkOrange</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 189, 126, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-332432379%2FFunctions%2F895248609" anchor-label="darkRed" id="-332432379%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dark-red.html"><span>dark</span><wbr></wbr><span><span>Red</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-332432379%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dark-red.html"><span class="token function">darkRed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 69, 0, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="792734901%2FFunctions%2F895248609" anchor-label="darkTurquoise" id="792734901%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dark-turquoise.html"><span>dark</span><wbr></wbr><span><span>Turquoise</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="792734901%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dark-turquoise.html"><span class="token function">darkTurquoise</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 206, 139, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1314314384%2FFunctions%2F895248609" anchor-label="darkYellow" id="-1314314384%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dark-yellow.html"><span>dark</span><wbr></wbr><span><span>Yellow</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1314314384%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dark-yellow.html"><span class="token function">darkYellow</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 196, 196, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-214195081%2FFunctions%2F895248609" anchor-label="gray" id="-214195081%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="gray.html"><span><span>gray</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-214195081%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="gray.html"><span class="token function">gray</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 128, 128, 128, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="289685501%2FFunctions%2F895248609" anchor-label="green" id="289685501%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="green.html"><span><span>green</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="289685501%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="green.html"><span class="token function">green</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 128, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1659551832%2FFunctions%2F895248609" anchor-label="indigo" id="-1659551832%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="indigo.html"><span><span>indigo</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1659551832%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="indigo.html"><span class="token function">indigo</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 75, 0, 130, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1490988944%2FFunctions%2F895248609" anchor-label="lightBlue" id="1490988944%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="light-blue.html"><span>light</span><wbr></wbr><span><span>Blue</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1490988944%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="light-blue.html"><span class="token function">lightBlue</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 41, 112, 207, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1394249959%2FFunctions%2F895248609" anchor-label="lightCyan" id="1394249959%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="light-cyan.html"><span>light</span><wbr></wbr><span><span>Cyan</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1394249959%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="light-cyan.html"><span class="token function">lightCyan</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 224, 255, 255, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="914320698%2FFunctions%2F895248609" anchor-label="lightDarkBlue" id="914320698%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="light-dark-blue.html"><span>light</span><wbr></wbr><span>Dark</span><wbr></wbr><span><span>Blue</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="914320698%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="light-dark-blue.html"><span class="token function">lightDarkBlue</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 33, 90, 167, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1996063143%2FFunctions%2F895248609" anchor-label="lightGray" id="1996063143%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="light-gray.html"><span>light</span><wbr></wbr><span><span>Gray</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1996063143%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="light-gray.html"><span class="token function">lightGray</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 170, 170, 170, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="88213709%2FFunctions%2F895248609" anchor-label="lightGreen" id="88213709%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="light-green.html"><span>light</span><wbr></wbr><span><span>Green</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="88213709%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="light-green.html"><span class="token function">lightGreen</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 144, 238, 144, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-828364548%2FFunctions%2F895248609" anchor-label="lightOrange" id="-828364548%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="light-orange.html"><span>light</span><wbr></wbr><span><span>Orange</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-828364548%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="light-orange.html"><span class="token function">lightOrange</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 226, 151, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-716954811%2FFunctions%2F895248609" anchor-label="lime" id="-716954811%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="lime.html"><span><span>lime</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-716954811%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="lime.html"><span class="token function">lime</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 255, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1671942231%2FFunctions%2F895248609" anchor-label="magenta" id="1671942231%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="magenta.html"><span><span>magenta</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1671942231%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="magenta.html"><span class="token function">magenta</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 255, 0, 255, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1746434102%2FFunctions%2F895248609" anchor-label="maroon" id="-1746434102%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="maroon.html"><span><span>maroon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1746434102%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="maroon.html"><span class="token function">maroon</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 128, 0, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1264520962%2FFunctions%2F895248609" anchor-label="noColor" id="-1264520962%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="no-color.html"><span>no</span><wbr></wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1264520962%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="no-color.html"><span class="token function">noColor</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0,0,0,0. Considering the max is 255, this would be completely black with alpha 0 (transparent).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1613983707%2FFunctions%2F895248609" anchor-label="olive" id="-1613983707%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="olive.html"><span><span>olive</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1613983707%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="olive.html"><span class="token function">olive</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 128, 128, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1122293708%2FFunctions%2F895248609" anchor-label="orange" id="1122293708%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="orange.html"><span><span>orange</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1122293708%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="orange.html"><span class="token function">orange</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 255, 165, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1091782460%2FFunctions%2F895248609" anchor-label="pink" id="-1091782460%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pink.html"><span><span>pink</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1091782460%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="pink.html"><span class="token function">pink</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 255, 192, 203, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="408498686%2FFunctions%2F895248609" anchor-label="purple" id="408498686%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="purple.html"><span><span>purple</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="408498686%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="purple.html"><span class="token function">purple</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 128, 0, 128, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="243838703%2FFunctions%2F895248609" anchor-label="red" id="243838703%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="red.html"><span><span>red</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="243838703%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="red.html"><span class="token function">red</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 255, 0, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="681231611%2FFunctions%2F895248609" anchor-label="redSocialRep" id="681231611%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="red-social-rep.html"><span>red</span><wbr></wbr><span>Social</span><wbr></wbr><span><span>Rep</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="681231611%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="red-social-rep.html"><span class="token function">redSocialRep</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 238, 44, 47, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="245812755%2FFunctions%2F895248609" anchor-label="semiDarkRed" id="245812755%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="semi-dark-red.html"><span>semi</span><wbr></wbr><span>Dark</span><wbr></wbr><span><span>Red</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="245812755%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="semi-dark-red.html"><span class="token function">semiDarkRed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 139, 0, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2100030515%2FFunctions%2F895248609" anchor-label="silver" id="-2100030515%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="silver.html"><span><span>silver</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2100030515%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="silver.html"><span class="token function">silver</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 192, 192, 192, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1180457314%2FFunctions%2F895248609" anchor-label="teal" id="-1180457314%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="teal.html"><span><span>teal</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1180457314%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="teal.html"><span class="token function">teal</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 0, 128, 128, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1126299617%2FFunctions%2F895248609" anchor-label="turquoise" id="-1126299617%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="turquoise.html"><span><span>turquoise</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1126299617%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="turquoise.html"><span class="token function">turquoise</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 64, 224, 208, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-653887845%2FFunctions%2F895248609" anchor-label="violet" id="-653887845%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="violet.html"><span><span>violet</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-653887845%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="violet.html"><span class="token function">violet</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 238, 130, 238, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1924122217%2FFunctions%2F895248609" anchor-label="white" id="-1924122217%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="white.html"><span><span>white</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1924122217%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="white.html"><span class="token function">white</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 255, 255, 255, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-606792634%2FFunctions%2F895248609" anchor-label="yellow" id="-606792634%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="yellow.html"><span><span>yellow</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-606792634%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="yellow.html"><span class="token function">yellow</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">Rgba</a></div><div class="brief "><p class="paragraph">Color with RGBA : 255, 255, 0, 255</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Copyright (C) 2026 Magic Lane International B.V.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>TrafficEvent</title>
+    <link href="../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<link href="../../styles/custom.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../index.html" tabindex="1">
+                    Maps SDK for Android
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+1.8.0        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":SDK/main">androidJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":SDK/main"
+                                       data-filter=":SDK/main"/>
+                                <span class="checkbox--icon"></span>
+                                androidJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Maps SDK for Android
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="Maps SDK for Android::com.magiclane.sdk.routesandnavigation/TrafficEvent//PointingToDeclaration//895248609">
+  <div class="breadcrumbs"><a href="../../index.html">Maps SDK for Android</a><span class="delimiter">/</span><a href="../index.html">com.magiclane.sdk.routesandnavigation</a><span class="delimiter">/</span><span class="current">TrafficEvent</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Traffic</span><wbr></wbr><span><span>Event</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="index.html">TrafficEvent</a> : <a href="../../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><p class="paragraph">TrafficEvent object</p><h4 class="tableheader">Inheritors</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../route-traffic-event/index.html">RouteTrafficEvent</a></div></span></div><div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="240321377%2FConstructors%2F895248609" anchor-label="TrafficEvent" id="240321377%2FConstructors%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="traffic-event.html"><span>Traffic</span><wbr></wbr><span><span>Event</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="240321377%2FConstructors%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1206896592%2FProperties%2F895248609" anchor-label="address" id="1206896592%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/address.html"><span><span>address</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1206896592%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="../../com.magiclane.sdk.util/gem-native-obj/address.html">address</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Address of native referenced object. <a href="../../com.magiclane.sdk.util/nullptr.html">nullptr</a> if not referencing any native allocated object. Note native allocation will happen only once.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1231732563%2FProperties%2F895248609" anchor-label="affectedTransportMode" id="1231732563%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="affected-transport-mode.html"><span>affected</span><wbr></wbr><span>Transport</span><wbr></wbr><span><span>Mode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1231732563%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="affected-transport-mode.html">affectedTransportMode</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Affected transport modes</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="821749892%2FProperties%2F895248609" anchor-label="boundingBox" id="821749892%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="bounding-box.html"><span>bounding</span><wbr></wbr><span><span>Box</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="821749892%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="bounding-box.html">boundingBox</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rectangle-geographic-area/index.html">RectangleGeographicArea</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Bounding box of the traffic event.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1570620792%2FProperties%2F895248609" anchor-label="delay" id="-1570620792%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="delay.html"><span><span>delay</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1570620792%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="delay.html">delay</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Estimated delay in seconds caused by the traffic event. For roadblocks it will return -1.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1558417327%2FProperties%2F895248609" anchor-label="description" id="1558417327%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="description.html"><span><span>description</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1558417327%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="description.html">description</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Description of the traffic event.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-449544733%2FProperties%2F895248609" anchor-label="endTime" id="-449544733%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="end-time.html"><span>end</span><wbr></wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-449544733%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="end-time.html">endTime</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/time/index.html">Time</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">End time ( UTC )</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="771523665%2FProperties%2F895248609" anchor-label="eventClass" id="771523665%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="event-class.html"><span>event</span><wbr></wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="771523665%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="event-class.html">eventClass</a><span class="token operator">: </span><a href="../e-traffic-event-class/index.html">ETrafficEventClass</a></div><div class="brief "><p class="paragraph">Traffic event class.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="536549588%2FProperties%2F895248609" anchor-label="eventSeverity" id="536549588%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="event-severity.html"><span>event</span><wbr></wbr><span><span>Severity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="536549588%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="event-severity.html">eventSeverity</a><span class="token operator">: </span><a href="../e-traffic-event-severity/index.html">ETrafficEventSeverity</a></div><div class="brief "><p class="paragraph">Traffic event severity.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1759836878%2FProperties%2F895248609" anchor-label="hasOppositeSibling" id="1759836878%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="has-opposite-sibling.html"><span>has</span><wbr></wbr><span>Opposite</span><wbr></wbr><span><span>Sibling</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1759836878%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="has-opposite-sibling.html">hasOppositeSibling</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if event has a sibling on opposite direction</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-902738512%2FProperties%2F895248609" anchor-label="image" id="-902738512%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="image.html"><span><span>image</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-902738512%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="image.html">image</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/image/index.html">Image</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Image of the traffic event. If the traffic event doesn't have an image the <a href="../../com.magiclane.sdk.core/image/is-valid.html">Image.isValid</a> will return false</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-368871491%2FProperties%2F895248609" anchor-label="impactZone" id="-368871491%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="impact-zone.html"><span>impact</span><wbr></wbr><span><span>Zone</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-368871491%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="impact-zone.html">impactZone</a><span class="token operator">: </span><a href="../e-traffic-event-impact-zone/index.html">ETrafficEventImpactZone</a></div><div class="brief "><p class="paragraph">Traffic event impact zone</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1527019713%2FProperties%2F895248609" anchor-label="isActive" id="-1527019713%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-active.html"><span>is</span><wbr></wbr><span><span>Active</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1527019713%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="is-active.html">isActive</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if the event is active Check if traffic event is active ( i.e. is started )</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1124768086%2FProperties%2F895248609" anchor-label="isAntiArea" id="1124768086%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-anti-area.html"><span>is</span><wbr></wbr><span>Anti</span><wbr></wbr><span><span>Area</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1124768086%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="is-anti-area.html">isAntiArea</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True when impact zone is the anti-area of the event area</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1308051824%2FProperties%2F895248609" anchor-label="isExpired" id="1308051824%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-expired.html"><span>is</span><wbr></wbr><span><span>Expired</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1308051824%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="is-expired.html">isExpired</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if the event is expired Check if traffic event is expired ( i.e. is ended )</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1859873320%2FProperties%2F895248609" anchor-label="isRoadblock" id="1859873320%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-roadblock.html"><span>is</span><wbr></wbr><span><span>Roadblock</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1859873320%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="is-roadblock.html">isRoadblock</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True when Traffic event is a roadblock.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="287228755%2FProperties%2F895248609" anchor-label="isUserRoadblock" id="287228755%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-user-roadblock.html"><span>is</span><wbr></wbr><span>User</span><wbr></wbr><span><span>Roadblock</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="287228755%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="is-user-roadblock.html">isUserRoadblock</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if the traffic event is a user roadblock</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1931513449%2FProperties%2F895248609" anchor-label="length" id="1931513449%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="length.html"><span><span>length</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1931513449%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="length.html">length</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Length in meters of the road segment affected by the traffic event.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1302201064%2FProperties%2F895248609" anchor-label="previewUrl" id="1302201064%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="preview-url.html"><span>preview</span><wbr></wbr><span><span>Url</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1302201064%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="preview-url.html">previewUrl</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Traffic event preview URL</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-610260182%2FProperties%2F895248609" anchor-label="referencePoint" id="-610260182%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="reference-point.html"><span>reference</span><wbr></wbr><span><span>Point</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-610260182%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="reference-point.html">referencePoint</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Traffic event reference point If the traffic event doesn't have a reference point the <a href="../../com.magiclane.sdk.places/coordinates/valid.html">Coordinates.valid</a> will return false</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1962115012%2FProperties%2F895248609" anchor-label="startTime" id="-1962115012%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="start-time.html"><span>start</span><wbr></wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1962115012%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="start-time.html">startTime</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/time/index.html">Time</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Start time ( UTC )</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="2085487151%2FFunctions%2F895248609" anchor-label="cancelGetPreviewData" id="2085487151%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cancel-get-preview-data.html"><span>cancel</span><wbr></wbr><span>Get</span><wbr></wbr><span>Preview</span><wbr></wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2085487151%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="cancel-get-preview-data.html"><span class="token function">cancelGetPreviewData</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">listener<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/progress-listener/index.html">ProgressListener</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Cancel a previous call of <a href="get-preview-data.html">getPreviewData</a></p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="663130296%2FFunctions%2F895248609" anchor-label="finalize" id="663130296%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/finalize.html"><span><span>finalize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="663130296%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/finalize.html"><span class="token function">finalize</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Overrides finalize that garbage collector will call when needed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="818064179%2FFunctions%2F895248609" anchor-label="getPreviewData" id="818064179%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-preview-data.html"><span>get</span><wbr></wbr><span>Preview</span><wbr></wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="818064179%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="get-preview-data.html"><span class="token function">getPreviewData</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">params<span class="token operator">: </span><a href="../../com.magiclane.sdk.util/gem-list/index.html">GemList</a><span class="token operator">&lt;</span><a href="../../com.magiclane.sdk.core/parameter/index.html">Parameter</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">listener<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/progress-listener/index.html">ProgressListener</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Get the traffic preview data as a list of parameters.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2130470819%2FFunctions%2F895248609" anchor-label="isReference" id="2130470819%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/is-reference.html"><span>is</span><wbr></wbr><span><span>Reference</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2130470819%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/is-reference.html"><span class="token function">isReference</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if keeps a reference to a C++ SDK object False if keeps a C++ SDK object</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2116468049%2FFunctions%2F895248609" anchor-label="not" id="2116468049%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/not.html"><span><span>not</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2116468049%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/not.html"><span class="token function">not</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Checks if this object is valid.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2000480029%2FFunctions%2F895248609" anchor-label="release" id="2000480029%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/release.html"><span><span>release</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2000480029%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/release.html"><span class="token function">release</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Releases the native referenced value of this object if:</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Copyright (C) 2026 Magic Lane International B.V.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

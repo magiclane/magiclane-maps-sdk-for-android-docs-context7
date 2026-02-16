@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>HighlightRenderSettings</title>
+    <link href="../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<link href="../../styles/custom.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../index.html" tabindex="1">
+                    Maps SDK for Android
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+1.8.0        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":SDK/main">androidJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":SDK/main"
+                                       data-filter=":SDK/main"/>
+                                <span class="checkbox--icon"></span>
+                                androidJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Maps SDK for Android
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="Maps SDK for Android::com.magiclane.sdk.d3scene/HighlightRenderSettings//PointingToDeclaration//895248609">
+  <div class="breadcrumbs"><a href="../../index.html">Maps SDK for Android</a><span class="delimiter">/</span><a href="../index.html">com.magiclane.sdk.d3scene</a><span class="delimiter">/</span><span class="current">HighlightRenderSettings</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Highlight</span><wbr></wbr><span>Render</span><wbr></wbr><span><span>Settings</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">HighlightRenderSettings</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">options<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>EHighlightOptions.ShowLandmark.value or EHighlightOptions.Selectable.value<span class="token punctuation">, </span></span><span class="parameter ">innerColor<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator"> = </span>Rgba(255, 98, 0, 255)<span class="token punctuation">, </span></span><span class="parameter ">outerColor<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator"> = </span>Rgba(255, 98, 0, 255)<span class="token punctuation">, </span></span><span class="parameter ">innerSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator"> = </span><span class="token constant">1.5</span><span class="token punctuation">, </span></span><span class="parameter ">outerSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator"> = </span><span class="token constant">0.0</span></span></span><span class="token punctuation">)</span> : <a href="../../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><p class="paragraph">Highlights render settings</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="311559448%2FConstructors%2F895248609" anchor-label="HighlightRenderSettings" id="311559448%2FConstructors%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="highlight-render-settings.html"><span>Highlight</span><wbr></wbr><span>Render</span><wbr></wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="311559448%2FConstructors%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">options<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>EHighlightOptions.ShowLandmark.value or EHighlightOptions.Selectable.value<span class="token punctuation">, </span></span><span class="parameter ">innerColor<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator"> = </span>Rgba(255, 98, 0, 255)<span class="token punctuation">, </span></span><span class="parameter ">outerColor<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator"> = </span>Rgba(255, 98, 0, 255)<span class="token punctuation">, </span></span><span class="parameter ">innerSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator"> = </span><span class="token constant">1.5</span><span class="token punctuation">, </span></span><span class="parameter ">outerSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator"> = </span><span class="token constant">0.0</span></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">option<span class="token operator">: </span><a href="../e-highlight-options/index.html">EHighlightOptions</a><span class="token operator"> = </span>EHighlightOptions.ShowLandmark<span class="token punctuation">, </span></span><span class="parameter ">innerColor<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator"> = </span>Rgba(255, 98, 0, 255)<span class="token punctuation">, </span></span><span class="parameter ">outerColor<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator"> = </span>Rgba(255, 98, 0, 255)<span class="token punctuation">, </span></span><span class="parameter ">innerSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator"> = </span><span class="token constant">1.5</span><span class="token punctuation">, </span></span><span class="parameter ">outerSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator"> = </span><span class="token constant">0.0</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Constructor</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1206896592%2FProperties%2F895248609" anchor-label="address" id="1206896592%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/address.html"><span><span>address</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1206896592%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="../../com.magiclane.sdk.util/gem-native-obj/address.html">address</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Address of native referenced object. <a href="../../com.magiclane.sdk.util/nullptr.html">nullptr</a> if not referencing any native allocated object. Note native allocation will happen only once.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2053956477%2FProperties%2F895248609" anchor-label="imagePosition" id="-2053956477%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="image-position.html"><span>image</span><wbr></wbr><span><span>Position</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2053956477%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="image-position.html">imagePosition</a><span class="token operator">: </span><a href="../e-highlight-image-position/index.html">EHighlightImagePosition</a></div><div class="brief "><p class="paragraph">The image position</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1550317611%2FProperties%2F895248609" anchor-label="imageSize" id="1550317611%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="image-size.html"><span>image</span><wbr></wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1550317611%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="image-size.html">imageSize</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">Image size in mm ( default value from current style )</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="728743430%2FProperties%2F895248609" anchor-label="innerColor" id="728743430%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="inner-color.html"><span>inner</span><wbr></wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="728743430%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="inner-color.html">innerColor</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The highlight contour inner color</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1549395696%2FProperties%2F895248609" anchor-label="innerSize" id="-1549395696%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="inner-size.html"><span>inner</span><wbr></wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1549395696%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="inner-size.html">innerSize</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">The highlight contour inner size in mm</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1306443771%2FProperties%2F895248609" anchor-label="lineType" id="-1306443771%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="line-type.html"><span>line</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1306443771%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="line-type.html">lineType</a><span class="token operator">: </span><a href="../e-highlight-line-type/index.html">EHighlightLineType</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1636619849%2FProperties%2F895248609" anchor-label="options" id="1636619849%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="options.html"><span><span>options</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1636619849%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="options.html">options</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The highlight options</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="863043947%2FProperties%2F895248609" anchor-label="outerColor" id="863043947%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outer-color.html"><span>outer</span><wbr></wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="863043947%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="outer-color.html">outerColor</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The highlight contour outer color</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1267968757%2FProperties%2F895248609" anchor-label="outerSize" id="-1267968757%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outer-size.html"><span>outer</span><wbr></wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1267968757%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="outer-size.html">outerSize</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">The highlight contour outer ( border ) size in mm.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1006516017%2FProperties%2F895248609" anchor-label="textColor" id="1006516017%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-color.html"><span>text</span><wbr></wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1006516017%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="text-color.html">textColor</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Text color ( default value from current style )</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1646153349%2FProperties%2F895248609" anchor-label="textSize" id="1646153349%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-size.html"><span>text</span><wbr></wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1646153349%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="text-size.html">textSize</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">Text size in mm ( default value from current style )</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="663130296%2FFunctions%2F895248609" anchor-label="finalize" id="663130296%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/finalize.html"><span><span>finalize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="663130296%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/finalize.html"><span class="token function">finalize</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Overrides finalize that garbage collector will call when needed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2130470819%2FFunctions%2F895248609" anchor-label="isReference" id="2130470819%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/is-reference.html"><span>is</span><wbr></wbr><span><span>Reference</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2130470819%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/is-reference.html"><span class="token function">isReference</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if keeps a reference to a C++ SDK object False if keeps a C++ SDK object</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2116468049%2FFunctions%2F895248609" anchor-label="not" id="2116468049%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/not.html"><span><span>not</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2116468049%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/not.html"><span class="token function">not</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Checks if this object is valid.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2000480029%2FFunctions%2F895248609" anchor-label="release" id="2000480029%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/release.html"><span><span>release</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2000480029%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/release.html"><span class="token function">release</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Releases the native referenced value of this object if:</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Copyright (C) 2026 Magic Lane International B.V.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

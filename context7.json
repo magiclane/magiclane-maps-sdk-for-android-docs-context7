@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Magic Lane Maps SDK for Android Documentation",
+  "description": "Documentation for Magic Lane Maps SDK for Android",
+  "folders": [],
+  "excludeFolders": [],
+  "excludeFiles": [],
+  "rules": [
+    "This project uses: android, kotlin, sdk"
+  ],
+  "previousVersions": [
+    {
+      "tag": "v1.8.0",
+      "title": "Version 1.8.0"
+    }
+  ]
+}
