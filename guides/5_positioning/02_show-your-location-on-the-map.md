@@ -16,9 +16,21 @@ This behavior is more pronounced when the device is stationary.
 ## Start follow position
 
 Following the position tracker can be done by calling the `startFollowingPosition()` method on the MapView.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 mapView.startFollowingPosition()
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+mapView.startFollowingPosition();
+```
+
+</TabItem>
+</Tabs>
 
 When the `startFollowingPosition()` method is called, the camera enters a mode where it automatically follows the movement and rotation of the position tracker. This ensures the user's current location and orientation are consistently centered and updated on the map.
 
@@ -27,22 +39,67 @@ The `startFollowingPosition()` method can take parameters such as `animation`, w
 ### Set map rotation mode
 
 When following position, it is possible to have the map rotated with the user orientation:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val prefs = mapView.preferences?.followPositionPreferences
 prefs?.setMapRotationMode(EFollowPositionMapRotationMode.PositionHeading)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+FollowPositionPreferences prefs = mapView.getPreferences().getFollowPositionPreferences();
+if (prefs != null) {
+    prefs.setMapRotationMode(EFollowPositionMapRotationMode.PositionHeading);
+}
+```
+
+</TabItem>
+</Tabs>
+
 If you want to use the compass sensor for map rotation use `EFollowPositionMapRotationMode.Compass`:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val prefs = mapView.preferences?.followPositionPreferences
 prefs?.setMapRotationMode(EFollowPositionMapRotationMode.Compass)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+FollowPositionPreferences prefs = mapView.getPreferences().getFollowPositionPreferences();
+if (prefs != null) {
+    prefs.setMapRotationMode(EFollowPositionMapRotationMode.Compass);
+}
+```
+
+</TabItem>
+</Tabs>
+
 The map rotation can also be fixed to a given angle using the `EFollowPositionMapRotationMode.Fixed` value and providing a `mapAngle` value:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val prefs = mapView.preferences?.followPositionPreferences
 prefs?.setMapRotationMode(EFollowPositionMapRotationMode.Fixed, angle = 30.0)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+FollowPositionPreferences prefs = mapView.getPreferences().getFollowPositionPreferences();
+if (prefs != null) {
+    prefs.setMapRotationMode(EFollowPositionMapRotationMode.Fixed, 30.0);
+}
+```
+
+</TabItem>
+</Tabs>
 
 A value of `0.0` given for the `angle` parameter represents north-up alignment.
 
@@ -52,12 +109,24 @@ The `mapRotationMode` returns a `Pair` containing:
 
 - the map angle set in case of `EFollowPositionMapRotationMode.Fixed`
 
-## Exit follow position 
+## Exit follow position
 
 The `stopFollowingPosition()` method from the MapView can be used to programmatically stop following the position.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 mapView.stopFollowingPosition()
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+mapView.stopFollowingPosition();
+```
+
+</TabItem>
+</Tabs>
 
 The follow mode will be exited automatically if the user interacts with the map. Actions such as panning, or tilting will disable the camera's automatic tracking. This can be deactivated by setting `touchHandlerExitAllow` to false (see the section below).
 
@@ -138,35 +207,91 @@ If `touchHandlerExitAllow` is set to false, the user cannot manually exit follow
 ### Set circle visibility
 
 For example, in order to show the accuracy circle visibility on the map (which is by default hidden):
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val prefs = mapView.preferences?.followPositionPreferences
 prefs?.accuracyCircleVisible = true
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+FollowPositionPreferences prefs = mapView.getPreferences().getFollowPositionPreferences();
+if (prefs != null) {
+    prefs.setAccuracyCircleVisible(true);
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Customize circle color
 
-The accuracy circle color can be set using the `setDefPositionTrackerAccuracyCircleColor()` static method from the `MapSceneObject` class: 
+The accuracy circle color can be set using the `setDefPositionTrackerAccuracyCircleColor()` static method from the `MapSceneObject` class:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val setErrorCode = MapSceneObject.setDefPositionTrackerAccuracyCircleColor(Rgba(255, 0, 0, 255))
 Log.d(TAG, "Error code for setting the circle color: $setErrorCode")
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+GemError setErrorCode = MapSceneObject.setDefPositionTrackerAccuracyCircleColor(new Rgba(255, 0, 0, 255));
+Log.d(TAG, "Error code for setting the circle color: " + setErrorCode);
+```
+
+</TabItem>
+</Tabs>
+
 It is recommended to use colors with partial opacity instead of fully opaque colors for improved visibility and usability.
 
 The current color can be retrieved using the `getDefPositionTrackerAccuracyCircleColor()` static method:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val color = MapSceneObject.getDefPositionTrackerAccuracyCircleColor()
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+Rgba color = MapSceneObject.getDefPositionTrackerAccuracyCircleColor();
+```
+
+</TabItem>
+</Tabs>
+
 The color can be reset to the default value using the `resetDefPositionTrackerAccuracyCircleColor()` static method:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val resetErrorCode = MapSceneObject.resetDefPositionTrackerAccuracyCircleColor()
 Log.d(TAG, "Error code for resetting the circle color: $resetErrorCode")
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+GemError resetErrorCode = MapSceneObject.resetDefPositionTrackerAccuracyCircleColor();
+Log.d(TAG, "Error code for resetting the circle color: " + resetErrorCode);
+```
+
+</TabItem>
+</Tabs>
+
 ### Set position of the position tracker on the viewport
 
 In order to set the position tracker on a particular spot of the viewport while in follow position mode the `cameraFocus` property can be used:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Calculate the position relative to the viewport
 val twoThirdsX = 2.0f / 3.0f
@@ -181,12 +306,36 @@ prefs?.cameraFocus = position
 mapView.startFollowingPosition()
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Calculate the position relative to the viewport
+float twoThirdsX = 2.0f / 3.0f;
+float threeFifthsY = 3.0f / 5.0f;
+XyF position = new XyF(twoThirdsX, threeFifthsY);
+
+// Set the position of the position tracker in the viewport
+// while in follow position mode
+FollowPositionPreferences prefs = mapView.getPreferences().getFollowPositionPreferences();
+if (prefs != null) {
+    prefs.setCameraFocus(position);
+}
+
+mapView.startFollowingPosition();
+```
+
+</TabItem>
+</Tabs>
+
 The `cameraFocus` property uses a coordinate system relative to the viewport, not physical pixels.
 In this way `XyF(0.0f, 0.0f)` corresponds with top left corner and `XyF(1.0f, 1.0f)` corresponds with right bottom corner.
 
 ## Customize position icon
 
 The SDK supports customizing the position tracker to suit your application's requirements. For example, you can set a simple PNG as the position tracker using the following approach:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Read the file and load the image as a binary resource
 val inputStream = assets.open("navArrow.png")
@@ -195,6 +344,20 @@ val imageByteArray = inputStream.readBytes()
 // Customize the position tracker
 MapSceneObject.customizeDefPositionTracker(imageByteArray, SceneObjectFileFormat.tex)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Read the file and load the image as a binary resource
+InputStream inputStream = getAssets().open("navArrow.png");
+byte[] imageByteArray = inputStream.readAllBytes();
+
+// Customize the position tracker
+MapSceneObject.customizeDefPositionTracker(imageByteArray, SceneObjectFileFormat.tex);
+```
+
+</TabItem>
+</Tabs>
 
 Besides simple 2D icons, 3D objects as `glb` files can be set. The format parameter of the `customizeDefPositionTracker()` should be set to `SceneObjectFileFormat.glb` in this case.
 
@@ -209,13 +372,31 @@ Other settings such as scale and the visibility of the position tracker can be c
 ### Change the position tracker scale
 
 To change the scale of the position tracker we can use the `scale` property:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get the position tracker
 val mapSceneObject = MapSceneObject.getDefPositionTracker()
 
-// Change the scale 
+// Change the scale
 mapSceneObject?.scale = 0.5f
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get the position tracker
+MapSceneObject mapSceneObject = MapSceneObject.getDefPositionTracker();
+
+// Change the scale
+if (mapSceneObject != null) {
+    mapSceneObject.setScale(0.5f);
+}
+```
+
+</TabItem>
+</Tabs>
 
 A value of 1.0 corresponds with the default scale value. The parameter passed to the property should be in the range `(0, mapSceneObject.maxScale]`. The code snippet from above sets half the scale.
 
@@ -224,6 +405,9 @@ The scale of the position tracker stays constant on the viewport regardless of t
 ### Change the position tracker visibility
 
 To change the visibility of the position tracker we can use the `visibility` property:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get the position tracker
 val mapSceneObject = MapSceneObject.getDefPositionTracker()
@@ -232,11 +416,29 @@ val mapSceneObject = MapSceneObject.getDefPositionTracker()
 mapSceneObject?.visibility = false
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get the position tracker
+MapSceneObject mapSceneObject = MapSceneObject.getDefPositionTracker();
+
+// Change the visibility
+if (mapSceneObject != null) {
+    mapSceneObject.setVisibility(false);
+}
+```
+
+</TabItem>
+</Tabs>
+
 The snippet above makes the position tracker invisible.
 
 ## Follow position events
 
 The SDK provides callbacks to monitor when the MapView enters or exits follow position mode:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 mapView.onEnterFollowingPosition = {
     Log.d(TAG, "Entered follow position mode")
@@ -249,10 +451,38 @@ mapView.onExitFollowingPosition = {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+mapView.setOnEnterFollowingPosition(() -> {
+    Log.d(TAG, "Entered follow position mode");
+    // Hide GPS button or update UI
+});
+
+mapView.setOnExitFollowingPosition(() -> {
+    Log.d(TAG, "Exited follow position mode");
+    // Show GPS button or update UI
+});
+```
+
+</TabItem>
+</Tabs>
+
 You can also check if the MapView is currently following position:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val isFollowing = mapView.isFollowingPosition()
 Log.d(TAG, "Currently following position: $isFollowing")
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+boolean isFollowing = mapView.isFollowingPosition();
+Log.d(TAG, "Currently following position: " + isFollowing);
+```
 
+</TabItem>
+</Tabs>

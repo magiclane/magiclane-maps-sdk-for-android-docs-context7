@@ -25,7 +25,7 @@ The supported sensor data types can be summarized in the following table:
 | **Orientation**       | Combines multiple sensors (like accelerometer and magnetometer) to calculate absolute device orientation. |
 | **Position**          | Basic geographic position data, including latitude, longitude, and optionally altitude. |
 | **Improved Position** | Enhanced position data that has been refined using filtering, correction services, or sensor fusion. |
-| **Gyroscope**         | Measures the rate of rotation around the device’s axes, used to detect turns and angular movement. |
+| **Gyroscope**         | Measures the rate of rotation around the device's axes, used to detect turns and angular movement. |
 | **Temperature**       | Provides temperature readings, either ambient or internal device temperature. |
 | **Notification**      | Represents external or system-level events that are not tied to physical sensors. |
 | **Mount Information** | Describes how the device is physically mounted or oriented within a fixed system, such as in a vehicle. |
@@ -65,11 +65,25 @@ If you add a `DataSourceListener` immediately after acquiring the data source, t
 ### Configuring and Controlling a Data Source
 
 Once created, a data source can be stopped or started using the appropriate control methods:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 dataSource.stop()
 // ...
 dataSource.start()
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+dataSource.stop();
+// ...
+dataSource.start();
+```
+
+</TabItem>
+</Tabs>
 
 You can also configure a data source's behavior using methods like:
 
@@ -93,6 +107,9 @@ To receive updates from a data source, you can register a `DataSourceListener`. 
 - Progress updates during playback.
 
 You can create a listener using the `create` factory method and pass the appropriate callbacks:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val listener = DataSourceListener.create(
     onPlayingStatusChanged = { dataType, status ->
@@ -110,30 +127,96 @@ val listener = DataSourceListener.create(
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+DataSourceListener listener = DataSourceListener.create(
+    (dataType, status) -> {
+        System.out.println("Status for " + dataType + " changed to " + status);
+    },
+    (dataType, reason, ended) -> {
+        System.out.println("Data interruption on " + dataType + ": " + reason + ". Ended: " + ended);
+    },
+    (data) -> {
+        System.out.println("New data received: " + data);
+    },
+    (progress) -> {
+        System.out.println("Playback progress: " + progress + " ms");
+    }
+);
+```
+
+</TabItem>
+</Tabs>
+
 Once created, this listener can be registered with a `DataSource`, for a specific `EDataType` (in this case the position):
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 dataSource.addListener(listener, EDataType.Position)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+dataSource.addListener(listener, EDataType.Position);
+```
+
+</TabItem>
+</Tabs>
+
 Later, you can remove the listener when it's no longer needed:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 dataSource.removeListener(listener, EDataType.Position)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+dataSource.removeListener(listener, EDataType.Position);
+```
+
+</TabItem>
+</Tabs>
 
 ## Using the `Playback` interface
 
 The `Playback` interface allows you to control data sources that support playback functionality - specifically those of type `EDataSourceType.Playback`, such as *log files* or *simulated route replays*. **It is not compatible with live or custom data sources**.
 
 To access a `Playback` instance, you can check the type of the data source and retrieve it accordingly:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 if (dataSource.dataSourceType == EDataSourceType.Playback) {
     val playback = dataSource.playback
-    
+
     playback?.pause()
     // ...
     playback?.resume()
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+if (dataSource.getDataSourceType() == EDataSourceType.Playback) {
+    Playback playback = dataSource.getPlayback();
+
+    if (playback != null) {
+        playback.pause();
+        // ...
+        playback.resume();
+    }
+}
+```
+
+</TabItem>
+</Tabs>
 
 As shown above, playback-enabled data sources can be paused and resumed. Additionally, you can adjust the playback speed by setting a `speedMultiplier`, which must fall within the range defined by `playback.minSpeedMultiplier` and `playback.maxSpeedMultiplier`.
 
@@ -144,6 +227,9 @@ To control playback position, use `playback.currentPosition`, which represents t
 Positions from a `DataSource` can be tracked on a map by rendering a marker polyline between relevant map points. This is done by using the `MapView` methods directly.
 
 The following code illustrates the functionality shown in the screenshot above.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 SdkCall.execute {
     mapView.startTrackPositions(
@@ -154,12 +240,34 @@ SdkCall.execute {
         ),
         dataSource = dataSource
     )
-    
+
     // other code ...
-    
+
     mapView.stopTrackPositions()
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+SdkCall.execute(() -> {
+    mapView.startTrackPositions(
+        500,
+        new MarkerCollectionRenderSettings(
+            new Rgba(255, 0, 0, 255),
+            new Rgba(255, 255, 0, 255)
+        ),
+        dataSource
+    );
+
+    // other code ...
+
+    mapView.stopTrackPositions();
+});
+```
+
+</TabItem>
+</Tabs>
 
 | **Method**                    |                 **Parameters**                      | **Return type**            |
 |-------------------------------|-----------------------------------------------------|----------------------------|
@@ -173,19 +281,44 @@ If the `dataSource` parameter is left null, tracking will use the current `DataS
 ### Getting tracked positions
 
 After calling `MapView.startTrackPositions()`, you can retrieve the tracked positions later using the `getTrackedPositions()` method. This method returns a pair containing a list of Coordinates and a GemError that indicates the success of the operation.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 SdkCall.execute {
     val (trackedPositions, error) = mapView.getTrackedPositions()
-    
+
     if (!GemError.isError(error)) {
         // Use the tracked positions
         trackedPositions?.let { positions ->
             // Process the list of coordinates
         }
     }
-    
+
     mapView.stopTrackPositions()
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+SdkCall.execute(() -> {
+    Pair<ArrayList<Coordinates>, GemError> result = mapView.getTrackedPositions();
+    ArrayList<Coordinates> trackedPositions = result.first;
+    GemError error = result.second;
+
+    if (!GemError.isError(error)) {
+        // Use the tracked positions
+        if (trackedPositions != null) {
+            // Process the list of coordinates
+        }
+    }
+
+    mapView.stopTrackPositions();
+});
+```
+
+</TabItem>
+</Tabs>
 
 Calling `getTrackedPositions()` **after** `stopTrackPositions()` is called will result in returning an empty list.

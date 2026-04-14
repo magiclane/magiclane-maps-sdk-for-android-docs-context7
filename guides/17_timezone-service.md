@@ -47,11 +47,14 @@ The `getTimezoneInfoWithCoordinates` method allows you to retrieve time zone inf
 This can be useful for applications that need to determine the local time zone for a specific location.
 
 ### Basic usage example
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
     val timezoneResult = TimezoneResult()
     val coordinates = Coordinates(55.626, 37.457)
     val utcTime = Time.getUniversalTime() // Current UTC time
-    
+
     val timezoneListener = ProgressListener.create(
         onCompleted = { errorCode, _ ->
             if (errorCode == GemError.NoError) {
@@ -63,19 +66,19 @@ This can be useful for applications that need to determine the local time zone f
                         val dstOffset = timezoneResult.dstOffset // DST offset in seconds
                         val utcOffset = timezoneResult.utcOffset // UTC offset in seconds
                         val localTime = timezoneResult.localTime
-                        
+
                         // Use the timezone information
                         //displayTimezoneInfo(timezoneId, offset, localTime)
                     }
-                    
+
                     ETZStatus.InvalidCoordinate -> {
                         Log.e("TimezoneService", "Invalid coordinates provided")
                     }
-                    
+
                     ETZStatus.TimezoneNotFound -> {
                         Log.e("TimezoneService", "No timezone found for location")
                     }
-                    
+
                     else -> {
                         Log.e("TimezoneService", "Timezone lookup failed: ${timezoneResult.status}")
                     }
@@ -84,10 +87,10 @@ This can be useful for applications that need to determine the local time zone f
                 Log.e("TimezoneService", "Request failed: ${GemError.getMessage(errorCode)}")
             }
         },
-        
+
         postOnMain = true
     )
-    
+
     // Request timezone information
     // accurateResult = true: Use online service (more accurate, requires internet)
     // accurateResult = false: Use offline data (faster, may be outdated)
@@ -98,20 +101,76 @@ This can be useful for applications that need to determine the local time zone f
         listener = timezoneListener,
         accurateResult = true
     )
-    
+
     if (GemError.isError(errorCode)) {
         Log.e("TimezoneService", "Failed to start timezone request: ${GemError.getMessage(errorCode)}")
     }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+    TimezoneResult timezoneResult = new TimezoneResult();
+    Coordinates coordinates = new Coordinates(55.626, 37.457);
+    Time utcTime = Time.getUniversalTime(); // Current UTC time
+
+    ProgressListener timezoneListener = ProgressListener.create(
+        (errorCode, hint) -> {
+            if (errorCode == GemError.NoError) {
+                // Success - access timezone data
+                if (timezoneResult.getStatus() == ETZStatus.Success) {
+                    String timezoneId = timezoneResult.getTimezoneId();
+                    int offset = timezoneResult.getOffset(); // Total offset in seconds
+                    int dstOffset = timezoneResult.getDstOffset(); // DST offset in seconds
+                    int utcOffset = timezoneResult.getUtcOffset(); // UTC offset in seconds
+                    Time localTime = timezoneResult.getLocalTime();
+
+                    // Use the timezone information
+                    //displayTimezoneInfo(timezoneId, offset, localTime);
+                } else if (timezoneResult.getStatus() == ETZStatus.InvalidCoordinate) {
+                    Log.e("TimezoneService", "Invalid coordinates provided");
+                } else if (timezoneResult.getStatus() == ETZStatus.TimezoneNotFound) {
+                    Log.e("TimezoneService", "No timezone found for location");
+                } else {
+                    Log.e("TimezoneService", "Timezone lookup failed: " + timezoneResult.getStatus());
+                }
+            } else {
+                Log.e("TimezoneService", "Request failed: " + GemError.getMessage(errorCode));
+            }
+        },
+        true
+    );
+
+    // Request timezone information
+    // accurateResult = true: Use online service (more accurate, requires internet)
+    // accurateResult = false: Use offline data (faster, may be outdated)
+    int errorCode = TimezoneService.getTimezoneInfoWithCoordinates(
+        timezoneResult,
+        coordinates,
+        utcTime,
+        timezoneListener,
+        true
+    );
+
+    if (GemError.isError(errorCode)) {
+        Log.e("TimezoneService", "Failed to start timezone request: " + GemError.getMessage(errorCode));
+    }
+```
+
+</TabItem>
+</Tabs>
+
 ### Using offline data
 
 For faster results that don't require internet connectivity, use `accurateResult = false`:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
     val timezoneResult = TimezoneResult()
     val coordinates = Coordinates(55.626, 37.457)
     val utcTime = Time.getUniversalTime()
-    
+
     val timezoneListener = ProgressListener.create(
         onCompleted = { errorCode, _ ->
             if (errorCode == GemError.NoError && timezoneResult.status == ETZStatus.Success) {
@@ -123,27 +182,62 @@ For faster results that don't require internet connectivity, use `accurateResult
         },
         postOnMain = true
     )
-    
+
     // Use offline data for faster response
     TimezoneService.getTimezoneInfoWithCoordinates(
         timezoneResult,
-        coordinates, 
+        coordinates,
         utcTime!!,
         timezoneListener,
         accurateResult = false
     )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+    TimezoneResult timezoneResult = new TimezoneResult();
+    Coordinates coordinates = new Coordinates(55.626, 37.457);
+    Time utcTime = Time.getUniversalTime();
+
+    ProgressListener timezoneListener = ProgressListener.create(
+        (errorCode, hint) -> {
+            if (errorCode == GemError.NoError && timezoneResult.getStatus() == ETZStatus.Success) {
+                // Process offline timezone result
+                Time localTime = timezoneResult.getLocalTime();
+                String timezoneId = timezoneResult.getTimezoneId();
+                // Note: Offline data may be outdated
+            }
+        },
+        true
+    );
+
+    // Use offline data for faster response
+    TimezoneService.getTimezoneInfoWithCoordinates(
+        timezoneResult,
+        coordinates,
+        utcTime,
+        timezoneListener,
+        false
+    );
+```
+
+</TabItem>
+</Tabs>
+
 ## Get timezone info by timezone ID
 
 The `getTimezoneInfoWithTimezoneId` method allows you to retrieve time zone information based on a specific timezone ID and a UTC `Time` object.
 
 ### Basic usage example
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
     val timezoneResult = TimezoneResult()
     val timezoneId = "Europe/Moscow"
     val utcTime = Time.getUniversalTime()
-    
+
     val timezoneListener = ProgressListener.create(
         onCompleted = { errorCode, _ ->
             if (errorCode == GemError.NoError) {
@@ -152,15 +246,15 @@ The `getTimezoneInfoWithTimezoneId` method allows you to retrieve time zone info
                         val offset = timezoneResult.offset
                         val localTime = timezoneResult.localTime
                         val dstOffset = timezoneResult.dstOffset
-                        
+
                         // Use the timezone information
                         //processTimezoneData(offset, localTime, dstOffset)
                     }
-                    
+
                     ETZStatus.WrongTimezoneId -> {
                         Log.e("TimezoneService", "Invalid timezone ID: $timezoneId")
                     }
-                    
+
                     else -> {
                         Log.e("TimezoneService", "Timezone lookup failed")
                     }
@@ -169,10 +263,10 @@ The `getTimezoneInfoWithTimezoneId` method allows you to retrieve time zone info
                 Log.e("TimezoneService", "Request failed: ${GemError.getMessage(errorCode)}")
             }
         },
-        
+
         postOnMain = true
     )
-    
+
     // Request timezone information by ID
     val errorCode = TimezoneService.getTimezoneInfoWithTimezoneId(
         timezoneResult = timezoneResult,
@@ -181,18 +275,67 @@ The `getTimezoneInfoWithTimezoneId` method allows you to retrieve time zone info
         listener = timezoneListener,
         accurateResult = true
     )
-    
+
     if (GemError.isError(errorCode)) {
         Log.e("TimezoneService", "Failed to start timezone request")
     }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+    TimezoneResult timezoneResult = new TimezoneResult();
+    String timezoneId = "Europe/Moscow";
+    Time utcTime = Time.getUniversalTime();
+
+    ProgressListener timezoneListener = ProgressListener.create(
+        (errorCode, hint) -> {
+            if (errorCode == GemError.NoError) {
+                if (timezoneResult.getStatus() == ETZStatus.Success) {
+                    int offset = timezoneResult.getOffset();
+                    Time localTime = timezoneResult.getLocalTime();
+                    int dstOffset = timezoneResult.getDstOffset();
+
+                    // Use the timezone information
+                    //processTimezoneData(offset, localTime, dstOffset);
+                } else if (timezoneResult.getStatus() == ETZStatus.WrongTimezoneId) {
+                    Log.e("TimezoneService", "Invalid timezone ID: " + timezoneId);
+                } else {
+                    Log.e("TimezoneService", "Timezone lookup failed");
+                }
+            } else {
+                Log.e("TimezoneService", "Request failed: " + GemError.getMessage(errorCode));
+            }
+        },
+        true
+    );
+
+    // Request timezone information by ID
+    int errorCode = TimezoneService.getTimezoneInfoWithTimezoneId(
+        timezoneResult,
+        timezoneId,
+        utcTime,
+        timezoneListener,
+        true
+    );
+
+    if (GemError.isError(errorCode)) {
+        Log.e("TimezoneService", "Failed to start timezone request");
+    }
+```
+
+</TabItem>
+</Tabs>
+
 ### Using offline data
 
 For faster results without internet dependency:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
     val timezoneResult = TimezoneResult()
-    
+
     val timezoneListener = ProgressListener.create(
         onCompleted = { errorCode, _ ->
             if (errorCode == GemError.NoError && timezoneResult.status == ETZStatus.Success) {
@@ -203,7 +346,7 @@ For faster results without internet dependency:
         },
         postOnMain = true
     )
-    
+
     TimezoneService.getTimezoneInfoWithTimezoneId(
         timezoneResult,
         "Europe/Moscow",
@@ -213,9 +356,40 @@ For faster results without internet dependency:
     )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+    TimezoneResult timezoneResult = new TimezoneResult();
+
+    ProgressListener timezoneListener = ProgressListener.create(
+        (errorCode, hint) -> {
+            if (errorCode == GemError.NoError && timezoneResult.getStatus() == ETZStatus.Success) {
+                // Process offline result
+                int offset = timezoneResult.getOffset();
+                Time localTime = timezoneResult.getLocalTime();
+            }
+        },
+        true
+    );
+
+    TimezoneService.getTimezoneInfoWithTimezoneId(
+        timezoneResult,
+        "Europe/Moscow",
+        Time.getUniversalTime(),
+        timezoneListener,
+        false // Use offline data
+    );
+```
+
+</TabItem>
+</Tabs>
+
 ## Working with Time objects
 
 The `Time` class provides utilities for creating and manipulating time values:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Create UTC time
 val utcTime = Time.getUniversalTime()
@@ -242,4 +416,31 @@ val timeFromTimestamp = Time().apply {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Create UTC time
+Time utcTime = Time.getUniversalTime();
 
+// Create local time
+Time localTime = Time.getLocalTime();
+
+// Create custom time
+Time customTime = new Time();
+customTime.setYear(2025);
+customTime.setMonth(7);
+customTime.setDay(1);
+customTime.setHour(6);
+customTime.setMinute(0);
+customTime.setSecond(0);
+
+// Convert to timestamp (milliseconds since epoch)
+long timestamp = customTime.asLong();
+
+// Create from timestamp
+Time timeFromTimestamp = new Time();
+timeFromTimestamp.fromLong(timestamp);
+```
+
+</TabItem>
+</Tabs>

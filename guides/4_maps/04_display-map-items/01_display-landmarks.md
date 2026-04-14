@@ -8,6 +8,9 @@ title: Display Landmarks
 # Filter landmarks by category
 
 When displaying the map, we can choose what types of landmarks we want to display. Each landmark can have one or more `LandmarkCategory`. To selectively display specific categories of landmarks programmatically, you can use the `addStoreCategoryId` method provided by the `LandmarkStoresCollection` class:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -22,16 +25,45 @@ mapView?.preferences?.landmarkStores?.removeAllStoreCategories(mapPoisStoreId)
 
 // Display only gas stations
 mapView?.preferences?.landmarkStores?.addStoreCategoryId(
-    mapPoisStoreId, 
+    mapPoisStoreId,
     EGenericCategoriesIDs.GasStation.value
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+// Get the landmark store service to access map POIs
+LandmarkStoreService landmarkStoreService = new LandmarkStoreService();
+int mapPoisStoreId = landmarkStoreService.getMapPoisLandmarkStoreId();
+
+// Clear all the landmark types on the map
+if (mapView != null) {
+    mapView.getPreferences().getLandmarkStores().removeAllStoreCategories(mapPoisStoreId);
+
+    // Display only gas stations
+    mapView.getPreferences().getLandmarkStores().addStoreCategoryId(
+        mapPoisStoreId,
+        EGenericCategoriesIDs.GasStation.getValue()
+    );
+}
+```
+
+</TabItem>
+</Tabs>
 
 This allows filtering the default map data. Next, we might want to also add custom landmarks to the map (see the next section).
 
 ## Display custom landmarks
 
 Landmarks can be added to the map by storing them in a ``LandmarkStore``. Next, the ``LandmarkStore`` is added to the ``LandmarkStoresCollection`` within ``MapViewPreferences``. The following code demonstrates all these steps: first, creating custom landmarks, then adding them to a store, and finally adding the store to the collection of stores.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -71,6 +103,52 @@ if (errorCode == GemError.NoError && landmarkStore != null) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+ArrayList<Landmark> landmarksToAdd = new ArrayList<>();
+
+// Load image from assets
+Image imageData = Image.fromFile("assets/poi83.png");
+
+Landmark landmark1 = new Landmark();
+landmark1.setName("Added landmark1");
+landmark1.setCoordinates(new Coordinates(51.509865, -0.118092));
+landmark1.setImage(imageData);
+landmarksToAdd.add(landmark1);
+
+Landmark landmark2 = new Landmark();
+landmark2.setName("Added landmark2");
+landmark2.setCoordinates(new Coordinates(51.505165, -0.112992));
+landmark2.setImage(imageData);
+landmarksToAdd.add(landmark2);
+
+// Create landmark store
+LandmarkStoreService landmarkStoreService = new LandmarkStoreService();
+Pair<LandmarkStore, Integer> result = landmarkStoreService.createLandmarkStore("landmarks");
+LandmarkStore landmarkStore = result.getFirst();
+int errorCode = result.getSecond();
+
+if (errorCode == GemError.NoError && landmarkStore != null) {
+    // Add landmarks to the store
+    for (Landmark landmark : landmarksToAdd) {
+        landmarkStore.addLandmark(landmark);
+    }
+
+    // Add the store to the map view preferences
+    if (mapView != null) {
+        mapView.getPreferences().getLandmarkStores().add(landmarkStore);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 Some methods of ``LandmarkStoresCollection`` class are explained below:
 
 - ``add(LandmarkStore lms)``: add a new store to be displayed on map. All the landmarks from the store will be displayed, regardless of the category provided.
@@ -100,6 +178,9 @@ Landmarks retrieved through search or other means can be highlighted to enhance 
 ### Activate highlights
 
 Highlights can be displayed on map by using ``MapView.activateHighlightLandmarks``. For demonstration purposes, a new ``Landmark`` object will be instantiated and filled with specifications using available setters. Next, the created landmark needs to be added to a ``List<Landmark>`` and a ``HighlightRenderSettings`` needs to be provided in order to enable desired customizations. Then ``activateHighlightLandmarks`` can be called with a unique ``highlightId``.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -129,8 +210,8 @@ val settings = HighlightRenderSettings(
 
 // Apply additional options using bitwise OR
 settings.setOptions(
-    EHighlightOptions.ShowLandmark.value or 
-    EHighlightOptions.NoFading.value or 
+    EHighlightOptions.ShowLandmark.value or
+    EHighlightOptions.NoFading.value or
     EHighlightOptions.Overlap.value
 )
 
@@ -153,6 +234,68 @@ if (errorCode == GemError.NoError && landmarkStore != null) {
     mapView?.centerOnCoordinates(Coordinates(52.48209, -2.48888), zoomLevel = 40)
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+ArrayList<Landmark> landmarksToHighlight = new ArrayList<>();
+
+// Load image from assets
+Image imageData = Image.fromFile("assets/poi83.png");
+
+Landmark landmark = new Landmark();
+landmark.setName("New Landmark");
+landmark.setCoordinates(new Coordinates(52.48209, -2.48888));
+landmark.setImage(imageData);
+landmark.setExtraImage(imageData);
+landmarksToHighlight.add(landmark);
+
+// Configure highlight render settings
+HighlightRenderSettings settings = new HighlightRenderSettings(
+    EHighlightOptions.ShowLandmark,
+    new Rgba(255, 98, 0, 255),
+    new Rgba(255, 98, 0, 255),
+    1.5,
+    0.0
+);
+
+// Apply additional options using bitwise OR
+settings.setOptions(
+    EHighlightOptions.ShowLandmark.getValue() |
+    EHighlightOptions.NoFading.getValue() |
+    EHighlightOptions.Overlap.getValue()
+);
+
+// First add landmark to a store
+LandmarkStoreService landmarkStoreService = new LandmarkStoreService();
+Pair<LandmarkStore, Integer> result = landmarkStoreService.createLandmarkStore("landmarks");
+LandmarkStore landmarkStore = result.getFirst();
+int errorCode = result.getSecond();
+
+if (errorCode == GemError.NoError && landmarkStore != null) {
+    landmarkStore.addLandmark(landmark);
+    if (mapView != null) {
+        mapView.getPreferences().getLandmarkStores().add(landmarkStore);
+
+        // Activate highlight
+        mapView.activateHighlightLandmarks(
+            landmarksToHighlight,
+            settings,
+            2 // highlightId
+        );
+
+        // Center on the landmark
+        mapView.centerOnCoordinates(new Coordinates(52.48209, -2.48888), 40);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
 
 ### Hightlight options
 
@@ -178,6 +321,9 @@ Make sure the contour geographic related fields from the `extraInfo` property of
 ### Deactivate highlights
 
 To remove a displayed landmark from the map, use ``MapView.deactivateHighlight(id)`` to selectively remove a specific landmark, or ``MapView.deactivateAllHighlights()`` to clear all displayed landmarks at once.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -186,9 +332,27 @@ val mapView = gemSurfaceView.mapView
 mapView?.deactivateHighlight(highlightId = 2)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+if (mapView != null) {
+    mapView.deactivateHighlight(2);
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Get highlighted landmarks
 
 To get the highlighted landmarks based on a particular highlight id, you can use the geographic area of the highlight:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -197,6 +361,22 @@ val mapView = gemSurfaceView.mapView
 val highlightArea = mapView?.getHighlightArea(highlightId = 2)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+Object highlightArea = null;
+if (mapView != null) {
+    highlightArea = mapView.getHighlightArea(2);
+}
+```
+
+</TabItem>
+</Tabs>
+
 The Android SDK provides `getHighlightArea()` instead of `getHighlight()` to retrieve information about highlights.
 
 Overlay items can also be highlighted using the `activateOverlayItemsHighlight` method in a similar way.
@@ -204,6 +384,9 @@ Overlay items can also be highlighted using the `activateOverlayItemsHighlight` 
 ## Disabling landmarks
 
 Removing all presented landmarks can be done by calling `removeAllStoreCategories(storeId)` method of `LandmarkStoresCollection` class. The following code does just that:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -216,4 +399,21 @@ val mapPoisStoreId = landmarkStoreService.mapPoisLandmarkStoreId
 mapView?.preferences?.landmarkStores?.removeAllStoreCategories(mapPoisStoreId)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
 
+// Get the landmark store service to access map POIs
+LandmarkStoreService landmarkStoreService = new LandmarkStoreService();
+int mapPoisStoreId = landmarkStoreService.getMapPoisLandmarkStoreId();
+
+if (mapView != null) {
+    mapView.getPreferences().getLandmarkStores().removeAllStoreCategories(mapPoisStoreId);
+}
+```
+
+</TabItem>
+</Tabs>

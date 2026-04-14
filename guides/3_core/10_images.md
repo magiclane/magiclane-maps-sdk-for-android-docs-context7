@@ -17,7 +17,7 @@ These classes provide the following methods and properties:
 
 - `render(bitmap)`: Renders the image into the provided `IBitmap` object. Returns error codes for validation.
 
-## Plain images 
+## Plain images
 
 The `Image` class corresponds to plain (usually non-vector) images. These images have a recommended size and aspect ratio but can be resized to any dimension in order to be drawn (with possible loss of quality).
 
@@ -93,6 +93,9 @@ For debugging purposes, image bitmaps can be saved to files or viewed directly o
 The different approaches for getting images as Android `Bitmap` objects from the SDK are illustrated below using the lane image contained within `NavigationInstruction`. The general principles are the same for all types of images.
 
 ### Approach 1
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val laneImage = instruction.laneImage
 val bitmap = laneImage?.asBitmap(200, 100)
@@ -107,6 +110,28 @@ if (bitmap != null) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+LaneImage laneImage = instruction.getLaneImage();
+Bitmap bitmap = null;
+if (laneImage != null) {
+    bitmap = laneImage.asBitmap(200, 100);
+}
+
+// Usage example
+if (bitmap != null) {
+    // Successfully obtained lane image bitmap
+    imageView.setImageBitmap(bitmap);
+} else {
+    // Handle error case
+    System.out.println("Failed to get lane image bitmap");
+}
+```
+
+</TabItem>
+</Tabs>
+
 This approach is simple and straightforward, with minimal boilerplate code. However, it comes with a few limitations:
 
 - You don't have access to custom color settings for the lane image.
@@ -118,6 +143,9 @@ This approach is simple and straightforward, with minimal boilerplate code. Howe
 The `asBitmap` method returns null if the image is invalid.
 
 ### Approach 2
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val laneImage = instruction.laneImage
 val (actualWidth, bitmap) = laneImage?.asBitmap(200, 100) ?: Pair(0, null)
@@ -125,6 +153,27 @@ val (actualWidth, bitmap) = laneImage?.asBitmap(200, 100) ?: Pair(0, null)
 // Get more data about the lane image
 val uid = laneImage?.uid ?: 0L
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+LaneImage laneImage = instruction.getLaneImage();
+int actualWidth = 0;
+Bitmap bitmap = null;
+if (laneImage != null) {
+    Pair<Integer, Bitmap> result = laneImage.asBitmap(200, 100);
+    if (result != null) {
+        actualWidth = result.first;
+        bitmap = result.second;
+    }
+}
+
+// Get more data about the lane image
+long uid = laneImage != null ? laneImage.getUid() : 0L;
+```
+
+</TabItem>
+</Tabs>
 
 This approach provides the actual width used when rendering the image, which is particularly useful for lane images that auto-calculate their width based on content.
 
@@ -137,6 +186,9 @@ The `asBitmap` method returns a `Pair<Int, Bitmap?>` where:
 You can efficiently use the image UID to optimize redraws by checking if the image has changed before re-rendering.
 
 ### Approach 3
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val laneImage = instruction.laneImage
 val backgroundColor = Rgba(118, 99, 200, 255)
@@ -144,15 +196,45 @@ val activeColor = Rgba(255, 255, 255, 255)
 val inactiveColor = Rgba(24, 33, 21, 255)
 
 val (actualWidth, bitmap) = laneImage?.asBitmap(
-    200, 100, 
-    backgroundColor, 
-    activeColor, 
+    200, 100,
+    backgroundColor,
+    activeColor,
     inactiveColor
 ) ?: Pair(0, null)
 
 // Get more data about the lane image
 val uid = laneImage?.uid ?: 0L
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+LaneImage laneImage = instruction.getLaneImage();
+Rgba backgroundColor = new Rgba(118, 99, 200, 255);
+Rgba activeColor = new Rgba(255, 255, 255, 255);
+Rgba inactiveColor = new Rgba(24, 33, 21, 255);
+
+int actualWidth = 0;
+Bitmap bitmap = null;
+if (laneImage != null) {
+    Pair<Integer, Bitmap> result = laneImage.asBitmap(
+        200, 100,
+        backgroundColor,
+        activeColor,
+        inactiveColor
+    );
+    if (result != null) {
+        actualWidth = result.first;
+        bitmap = result.second;
+    }
+}
+
+// Get more data about the lane image
+long uid = laneImage != null ? laneImage.getUid() : 0L;
+```
+
+</TabItem>
+</Tabs>
 
 This approach provides the greatest flexibility by allowing custom color configuration:
 
@@ -165,6 +247,9 @@ This approach provides the greatest flexibility by allowing custom color configu
 The returned `Pair` contains the actual dimensions and the rendered bitmap with your custom colors applied.
 
 ### Approach 4 - Using GemUtilImages
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val laneImage = instruction.laneImage
 val backgroundColor = Rgba(118, 99, 200, 255)
@@ -194,6 +279,40 @@ if (errorCode == 0 && bitmap != null) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+LaneImage laneImage = instruction.getLaneImage();
+Rgba backgroundColor = new Rgba(118, 99, 200, 255);
+Rgba activeColor = new Rgba(255, 255, 255, 255);
+Rgba inactiveColor = new Rgba(24, 33, 21, 255);
+
+Pair<Integer, Bitmap> resultPair = SdkCall.execute(() ->
+    GemUtilImages.asBitmap(
+        laneImage,
+        200,
+        100,
+        backgroundColor,
+        activeColor,
+        inactiveColor
+    )
+);
+
+int errorCode = resultPair != null ? resultPair.first : -1;
+Bitmap bitmap = resultPair != null ? resultPair.second : null;
+
+if (errorCode == 0 && bitmap != null) {
+    // Successfully obtained lane image bitmap
+    imageView.setImageBitmap(bitmap);
+} else {
+    // Handle error case
+    System.out.println("Failed to get lane image, error code: " + errorCode);
+}
+```
+
+</TabItem>
+</Tabs>
+
 This approach uses the `GemUtilImages` utility class directly and provides error codes for more detailed error handling. The method returns a `Pair<Int, Bitmap?>` where the first value is an error code (0 for success) and the second is the bitmap.
 
 This method should be called within `SdkCall.execute` for thread safety.
@@ -203,6 +322,9 @@ This method should be called within `SdkCall.execute` for thread safety.
 Different image types provide customizable render settings to control their appearance:
 
 ### Lane Image Settings
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val laneRenderSettings = LaneImageRenderSettings().apply {
     backgroundColor = Rgba(118, 99, 200, 255)  // Purple background
@@ -211,14 +333,44 @@ val laneRenderSettings = LaneImageRenderSettings().apply {
 }
 
 // Use the settings when rendering
-val (width, bitmap) = laneImage?.asBitmap(200, 100, 
+val (width, bitmap) = laneImage?.asBitmap(200, 100,
     laneRenderSettings.backgroundColor,
     laneRenderSettings.activeColor,
     laneRenderSettings.inactiveColor
 ) ?: Pair(0, null)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+LaneImageRenderSettings laneRenderSettings = new LaneImageRenderSettings();
+laneRenderSettings.setBackgroundColor(new Rgba(118, 99, 200, 255));  // Purple background
+laneRenderSettings.setActiveColor(new Rgba(255, 255, 255, 255));     // White for active lanes
+laneRenderSettings.setInactiveColor(new Rgba(128, 128, 128, 255));   // Gray for inactive lanes
+
+// Use the settings when rendering
+int width = 0;
+Bitmap bitmap = null;
+if (laneImage != null) {
+    Pair<Integer, Bitmap> result = laneImage.asBitmap(200, 100,
+        laneRenderSettings.getBackgroundColor(),
+        laneRenderSettings.getActiveColor(),
+        laneRenderSettings.getInactiveColor()
+    );
+    if (result != null) {
+        width = result.first;
+        bitmap = result.second;
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Signpost Image Settings
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val signpostSettings = SignpostImageRenderSettings().apply {
     borderSize = 10                // Border size in pixels
@@ -231,11 +383,38 @@ val signpostSettings = SignpostImageRenderSettings().apply {
 val (width, bitmap) = signpostImage?.asBitmap(300, 150) ?: Pair(0, null)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+SignpostImageRenderSettings signpostSettings = new SignpostImageRenderSettings();
+signpostSettings.setBorderSize(10);                // Border size in pixels
+signpostSettings.setBorderRoundCorners(true);      // Use rounded corners
+signpostSettings.setMaxRows(3);                    // Maximum rows of details
+signpostSettings.setSmallMode(false);              // Use large mode
+
+// Apply settings when rendering signpost images
+int width = 0;
+Bitmap bitmap = null;
+if (signpostImage != null) {
+    Pair<Integer, Bitmap> result = signpostImage.asBitmap(300, 150);
+    if (result != null) {
+        width = result.first;
+        bitmap = result.second;
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Abstract Geometry Image Settings
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val geometrySettings = AbstractGeometryImageRenderSettings().apply {
     activeInnerColor = Rgba(255, 255, 255, 255)    // White inner active
-    activeOuterColor = Rgba(0, 0, 0, 255)          // Black outer active  
+    activeOuterColor = Rgba(0, 0, 0, 255)          // Black outer active
     inactiveInnerColor = Rgba(128, 128, 128, 255)  // Gray inner inactive
     inactiveOuterColor = Rgba(64, 64, 64, 255)     // Dark gray outer inactive
 }
@@ -249,9 +428,36 @@ val turnBitmap = abstractGeometryImage?.asBitmap(80, 80,
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+AbstractGeometryImageRenderSettings geometrySettings = new AbstractGeometryImageRenderSettings();
+geometrySettings.setActiveInnerColor(new Rgba(255, 255, 255, 255));    // White inner active
+geometrySettings.setActiveOuterColor(new Rgba(0, 0, 0, 255));          // Black outer active
+geometrySettings.setInactiveInnerColor(new Rgba(128, 128, 128, 255));  // Gray inner inactive
+geometrySettings.setInactiveOuterColor(new Rgba(64, 64, 64, 255));     // Dark gray outer inactive
+
+// Use custom colors for turn arrows
+Bitmap turnBitmap = null;
+if (abstractGeometryImage != null) {
+    turnBitmap = abstractGeometryImage.asBitmap(80, 80,
+        geometrySettings.getActiveInnerColor(),
+        geometrySettings.getActiveOuterColor(),
+        geometrySettings.getInactiveInnerColor(),
+        geometrySettings.getInactiveOuterColor()
+    );
+}
+```
+
+</TabItem>
+</Tabs>
+
 ## Common Use Cases
 
 ### Displaying Lane Instructions
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // From navigation instruction
 val instruction: NavigationInstruction = // ... obtained from navigation
@@ -265,7 +471,7 @@ laneImage?.let { image ->
         Rgba(0, 255, 0, 255),     // Green for active lanes
         Rgba(100, 100, 100, 255)  // Gray for inactive lanes
     )
-    
+
     if (bitmap != null) {
         laneImageView.setImageBitmap(bitmap)
         // Optionally adjust view width based on actualWidth
@@ -273,7 +479,38 @@ laneImage?.let { image ->
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// From navigation instruction
+NavigationInstruction instruction = // ... obtained from navigation
+LaneImage laneImage = instruction.getLaneImage();
+
+// Display lane guidance with custom colors
+if (laneImage != null) {
+    Pair<Integer, Bitmap> result = laneImage.asBitmap(
+        0, 60,  // Auto-calculate width, 60px height
+        new Rgba(30, 30, 30, 255),    // Dark background
+        new Rgba(0, 255, 0, 255),     // Green for active lanes
+        new Rgba(100, 100, 100, 255)  // Gray for inactive lanes
+    );
+
+    if (result != null && result.second != null) {
+        int actualWidth = result.first;
+        Bitmap bitmap = result.second;
+        laneImageView.setImageBitmap(bitmap);
+        // Optionally adjust view width based on actualWidth
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Displaying Turn Instructions
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // From navigation instruction
 val turnImage = instruction.nextTurnDetails?.abstractGeometryImage
@@ -285,14 +522,43 @@ turnImage?.let { image ->
         Rgba(128, 128, 128, 255), // Inactive inner: gray
         Rgba(64, 64, 64, 255)     // Inactive outer: dark gray
     )
-    
+
     if (bitmap != null) {
         turnArrowImageView.setImageBitmap(bitmap)
     }
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// From navigation instruction
+AbstractGeometryImage turnImage = null;
+if (instruction.getNextTurnDetails() != null) {
+    turnImage = instruction.getNextTurnDetails().getAbstractGeometryImage();
+}
+
+if (turnImage != null) {
+    Bitmap bitmap = turnImage.asBitmap(80, 80,
+        new Rgba(255, 255, 255, 255), // Active inner: white
+        new Rgba(0, 0, 0, 255),       // Active outer: black
+        new Rgba(128, 128, 128, 255), // Inactive inner: gray
+        new Rgba(64, 64, 64, 255)     // Inactive outer: dark gray
+    );
+
+    if (bitmap != null) {
+        turnArrowImageView.setImageBitmap(bitmap);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Creating Custom Images
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Load an image from assets
 val customImage = SdkCall.execute {
@@ -310,7 +576,35 @@ val customImage2 = Image.produceWithDataBuffer(dataBuffer, EImageFileFormat.Png)
 val bitmap = customImage?.asBitmap(100, 100)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Load an image from assets
+Image customImage = SdkCall.execute(() ->
+    Image.produceWithPath("/path/to/image.png")
+);
+
+// Or from a data buffer
+byte[] imageData = // ... load your image data
+DataBuffer dataBuffer = new DataBuffer();
+// Populate with image data
+
+Image customImage2 = Image.produceWithDataBuffer(dataBuffer, EImageFileFormat.Png);
+
+// Convert to bitmap for display
+Bitmap bitmap = null;
+if (customImage != null) {
+    bitmap = customImage.asBitmap(100, 100);
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Using Predefined SDK Images
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Access predefined images from the SDK
 val tollImage = ImageDatabase.tollImage
@@ -322,4 +616,18 @@ val tollBitmap = tollImage?.asBitmap(32, 32)
 val ferryBitmap = ferryImage?.asBitmap(32, 32)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Access predefined images from the SDK
+Image tollImage = ImageDatabase.getTollImage();
+Image ferryImage = ImageDatabase.getFerryImage();
+Image searchPin = ImageDatabase.getSearchResultsPin();
 
+// Convert to bitmaps for display
+Bitmap tollBitmap = tollImage != null ? tollImage.asBitmap(32, 32) : null;
+Bitmap ferryBitmap = ferryImage != null ? ferryImage.asBitmap(32, 32) : null;
+```
+
+</TabItem>
+</Tabs>

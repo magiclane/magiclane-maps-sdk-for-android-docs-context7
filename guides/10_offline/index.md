@@ -5,4 +5,4 @@ title: Index
 
 # Offline
 
-The Magic Lane Android SDK provides extensive offline functionality through its map download capabilities. Users can search for landmarks, calculate and navigate routes, and explore the map without requiring an active internet connection inside downloaded regions. The SDK also provides the ability to download content (maps or styles) and to manage downloaded content.
+The SDK provides extensive offline functionality through downloadable map regions. Once downloaded, users can search for landmarks, calculate and navigate routes, and explore the map - all without an active internet connection. The SDK also supports downloading and managing additional content such as maps and styles.

@@ -18,6 +18,9 @@ The Maps SDK for Android provides a flexible and robust search functionality, al
 ## Text search
 
 The simplest way to search for something is by providing text and specifying coordinates. The coordinates serve as a hint, prioritizing points of interest (POIs) within the indicated area.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val textFilter = "Paris"
 val reference = Coordinates(45.0, 10.0)
@@ -47,6 +50,37 @@ val searchService = SearchService(
 
 val result = searchService.searchByFilter(textFilter, reference)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+String textFilter = "Paris";
+Coordinates reference = new Coordinates(45.0, 10.0);
+SearchPreferences preferences = new SearchPreferences();
+preferences.setMaxMatches(40);
+preferences.setAllowFuzzyResults(true);
+
+SearchService searchService = new SearchService(
+    preferences,
+    (results, errorCode, hint) -> {
+        // If there is an error or there aren't any results, the method will return an empty list.
+        if (errorCode == GemError.NoError) {
+            if (results.isEmpty()) {
+                Log.d("SearchService", "No results");
+            } else {
+                Log.d("SearchService", "Number of results: " + results.size());
+            }
+        } else {
+            Log.e("SearchService", "Error: " + GemError.getMessage(errorCode));
+        }
+    }
+);
+
+int result = searchService.searchByFilter(textFilter, reference);
+```
+
+</TabItem>
+</Tabs>
 
 The `searchByFilter` method returns an error code. If the search fails to initialize, the error details will be delivered through the `onCompleted` callback function.
 
@@ -143,6 +177,9 @@ The Maps SDK for Android allows the user to filter results based on the category
 Some predefined categories are available and can be accessed using `EGenericCategoriesIDs`.
 
 In the following example, we perform a search for a text query, limiting the results to gas stations:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val textFilter = "Paris"
 val reference = Coordinates(45.0, 10.0)
@@ -172,17 +209,54 @@ val searchService = SearchService(
 )
 
 val result = searchService.searchByFilter(
-    textFilter, 
-    reference, 
+    textFilter,
+    reference,
     arrayListOf(EGenericCategoriesIDs.GasStation)
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+String textFilter = "Paris";
+Coordinates reference = new Coordinates(45.0, 10.0);
+SearchPreferences preferences = new SearchPreferences();
+preferences.setMaxMatches(40);
+preferences.setAllowFuzzyResults(true);
+preferences.setSearchMapPOIsEnabled(true);
+preferences.setSearchAddressesEnabled(false);
+
+SearchService searchService = new SearchService(
+    preferences,
+    (results, errorCode, hint) -> {
+        if (errorCode == GemError.NoError) {
+            if (results.isEmpty()) {
+                Log.d("SearchService", "No results");
+            } else {
+                Log.d("SearchService", "Number of results: " + results.size());
+            }
+        } else {
+            Log.e("SearchService", "Error: " + GemError.getMessage(errorCode));
+        }
+    }
+);
+
+ArrayList<EGenericCategoriesIDs> categories = new ArrayList<>();
+categories.add(EGenericCategoriesIDs.GasStation);
+int result = searchService.searchByFilter(textFilter, reference, categories);
+```
+
+</TabItem>
+</Tabs>
 
 Set the `searchAddressesEnabled` to false in order to filter non-relevant results.
 
 ### Search on custom landmarks
 
 By default all search methods operate on the landmarks provided by default on the map. You can enable search functionality for custom landmarks by creating a landmark store containing the desired landmarks and adding it to the search preferences.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Create the landmarks to be added
 val landmark1 = Landmark("My Custom Landmark1", Coordinates(25.0, 30.0))
@@ -221,10 +295,56 @@ val searchService = SearchService(
 )
 
 val result = searchService.searchByFilter(
-    "My Custom Landmark", 
+    "My Custom Landmark",
     Coordinates(25.003, 30.003)
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Create the landmarks to be added
+Landmark landmark1 = new Landmark("My Custom Landmark1", new Coordinates(25.0, 30.0));
+Landmark landmark2 = new Landmark("My Custom Landmark2", new Coordinates(25.005, 30.005));
+
+// Create a store and add the landmarks
+LandmarkStore store = LandmarkStoreService.createLandmarkStore("LandmarksToBeSearched");
+store.addLandmark(landmark1);
+store.addLandmark(landmark2);
+
+// Add the store to the search preferences
+SearchPreferences preferences = new SearchPreferences();
+if (preferences.getLandmarkStores() != null) {
+    preferences.getLandmarkStores().add(store);
+}
+// If no results from the map POIs should be returned then searchMapPOIsEnabled should be set to false
+preferences.setSearchMapPOIsEnabled(false);
+// If no results from the addresses should be returned then searchAddressesEnabled should be set to false
+preferences.setSearchAddressesEnabled(false);
+
+SearchService searchService = new SearchService(
+    preferences,
+    (results, errorCode, hint) -> {
+        if (errorCode == GemError.NoError) {
+            if (results.isEmpty()) {
+                Log.d("SearchService", "No results");
+            } else {
+                Log.d("SearchService", "Number of results: " + results.size());
+            }
+        } else {
+            Log.e("SearchService", "Error: " + GemError.getMessage(errorCode));
+        }
+    }
+);
+
+int result = searchService.searchByFilter(
+    "My Custom Landmark",
+    new Coordinates(25.003, 30.003)
+);
+```
+
+</TabItem>
+</Tabs>
 
 The landmark store **retains** the landmarks added to it across sessions, until the app is **uninstalled**. This means a previously created landmark store with the same name might already exist in persistent storage and may contain pre-existing landmarks. For more details, refer to the [documentation on LandmarkStore](/guides/core/landmarks#landmark-stores).
 
@@ -235,6 +355,9 @@ Set the `searchAddressesEnabled` and `searchMapPOIsEnabled` to false in order to
 You can perform searches on overlays by specifying the overlay ID. It is recommended to consult the [Overlay documentation](/guides/core/overlays) for a deeper understanding and details about proper usage.
 
 In the example below, we demonstrate how to search within items from the safety overlay. Custom overlays can also be used, provided they are activated in the applied map style:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get the overlay id of safety
 val overlayId = ECommonOverlayIds.Safety.value
@@ -267,10 +390,50 @@ val searchService = SearchService(
 )
 
 val result = searchService.searchByFilter(
-    "Speed", 
+    "Speed",
     Coordinates(48.76930, 2.34483)
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get the overlay id of safety
+int overlayId = ECommonOverlayIds.Safety.getValue();
+
+// Add the overlay to the search preferences
+SearchPreferences preferences = new SearchPreferences();
+// We can set searchMapPOIsEnabled and searchAddressesEnabled to false if no results from the map POIs and addresses should be returned
+preferences.setSearchMapPOIsEnabled(false);
+preferences.setSearchAddressesEnabled(false);
+
+SearchService searchService = new SearchService(
+    preferences,
+    (results, errorCode, hint) -> {
+        if (errorCode == GemError.NoError) {
+            if (results.isEmpty()) {
+                Log.d("SearchService", "No results");
+            } else {
+                MapView mapView = findViewById(R.id.gem_surface).getMapview();
+                if (mapView != null) {
+                    mapView.centerOnCoordinates(results.get(0).getCoordinates());
+                }
+                Log.d("SearchService", "Number of results: " + results.size());
+            }
+        } else {
+            Log.e("SearchService", "Error: " + GemError.getMessage(errorCode));
+        }
+    }
+);
+
+int result = searchService.searchByFilter(
+    "Speed",
+    new Coordinates(48.76930, 2.34483)
+);
+```
+
+</TabItem>
+</Tabs>
 
 In order to convert the returned `Landmark` to a `OverlayItem` use the `overlayItem` property of the `Landmark` class.
 This property returns the associated `OverlayItem` if available, null otherwise.
@@ -280,6 +443,9 @@ Set the `searchAddressesEnabled` and `searchMapPOIsEnabled` to false in order to
 ## Search for location
 
 If you don't specify any text, all the landmarks in the closest proximity are returned, limited to `maxMatches`.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val reference = Coordinates(45.0, 10.0)
 val preferences = SearchPreferences().apply {
@@ -309,7 +475,40 @@ val searchService = SearchService(
 val result = searchService.searchAroundPosition(reference)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+Coordinates reference = new Coordinates(45.0, 10.0);
+SearchPreferences preferences = new SearchPreferences();
+preferences.setMaxMatches(40);
+preferences.setAllowFuzzyResults(true);
+
+SearchService searchService = new SearchService(
+    preferences,
+    (results, errorCode, hint) -> {
+        // If there is an error or there aren't any results, the method will return an empty list.
+        if (errorCode == GemError.NoError) {
+            if (results.isEmpty()) {
+                Log.d("SearchService", "No results");
+            } else {
+                Log.d("SearchService", "Number of results: " + results.size());
+            }
+        } else {
+            Log.e("SearchService", "Error: " + GemError.getMessage(errorCode));
+        }
+    }
+);
+
+int result = searchService.searchAroundPosition(reference);
+```
+
+</TabItem>
+</Tabs>
+
 To limit the search to a specific area, provide a `RectangleGeographicArea` to the optional `locationHint` parameter.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val reference = Coordinates(41.68905, -72.64296)
 //highlight-start
@@ -331,6 +530,36 @@ val searchService = SearchService(
 
 val result = searchService.searchByFilter("N", reference)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+Coordinates reference = new Coordinates(41.68905, -72.64296);
+//highlight-start
+RectangleGeographicArea searchArea = new RectangleGeographicArea(
+    new Coordinates(41.98846, -73.12412), // topLeft
+    new Coordinates(41.37716, -72.02342)  // bottomRight
+);
+//highlight-end
+
+SearchPreferences preferences = new SearchPreferences();
+preferences.setMaxMatches(400);
+
+SearchService searchService = new SearchService(
+    preferences,
+    //highlight-start
+    searchArea,
+    //highlight-end
+    (results, errorCode, hint) -> {
+        // Handle results
+    }
+);
+
+int result = searchService.searchByFilter("N", reference);
+```
+
+</TabItem>
+</Tabs>
 
 The reference coordinates used for search must be located within the `RectangleGeographicArea` provided to the `locationHint` parameter. Otherwise, the search will return an empty list.
 

@@ -249,11 +249,14 @@ You can define your own overlay data at [Magic Lane Map Studio](https://develope
 
 ### OverlayService
 
-The ``OverlayService`` is a key component for managing overlays in the Maps SDK. It provides methods to retrieve, enable, disable, and manage overlay data, both online and offline. 
+The ``OverlayService`` is a key component for managing overlays in the Maps SDK. It provides methods to retrieve, enable, disable, and manage overlay data, both online and offline.
 
 #### Retrieving overlay info with OverlayService
 
 You can retrieve the list of all available overlays for the current map style using the `getAvailableOverlays(onCompleted: (errorCode: Int, hint: String?) -> Unit)` method from the `OverlayService`. This method returns a `Pair<ArrayList<OverlayInfo>?, Boolean>?`. The list of `OverlayInfo` objects represents the available overlays, and the `Boolean` indicates that some information is not available and will be downloaded when network is available. If not all overlay information is available onboard, a notification will be sent when it will be downloaded via a call to the lambda provided as a parameter to the `getAvailableOverlays()` method.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val (availableOverlaysList, isDataAvailable) = service.getAvailableOverlays(onCompleted = { errorCode, hint ->
     if (GemError.isError(errorCode)) {
@@ -267,7 +270,30 @@ if (isDataAvailable == null) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+Pair<ArrayList<OverlayInfo>, Boolean> result = service.getAvailableOverlays((errorCode, hint) -> {
+    if (GemError.isError(errorCode)) {
+        // handle error
+    } else {
+        //handle data
+    }
+});
+ArrayList<OverlayInfo> availableOverlaysList = result != null ? result.first : null;
+Boolean isDataAvailable = result != null ? result.second : null;
+if (isDataAvailable == null) {
+    //handle unexpected error
+}
+```
+
+</TabItem>
+</Tabs>
+
 To get overlay info for a specific overlay you can use the `getOverlayInfo(overlayUid: ECommonOverlayId, onCompleted: (errorCode: Int, hint: String?) -> Unit)` method which returns a `Pair<OverlayInfo?, Boolean>` object. The `Boolean` indicates that some information is not available and will be downloaded when network is available. If not all overlays info is available onboard a notification will be sent when it will be downloaded via a call to the lambda provided as a parameter to the `getOverlayInfo()` method.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val (overlayInfo, isDataAvailable) = service.getOverlayInfo(overlayUid, onCompleted = { errorCode, hint ->
     if (GemError.isError(errorCode)) {
@@ -281,7 +307,30 @@ if (isDataAvailable == null) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+Pair<OverlayInfo, Boolean> result = service.getOverlayInfo(overlayUid, (errorCode, hint) -> {
+    if (GemError.isError(errorCode)) {
+        // handle error
+    } else {
+        //handle data
+    }
+});
+OverlayInfo overlayInfo = result != null ? result.first : null;
+Boolean isDataAvailable = result != null ? result.second : null;
+if (isDataAvailable == null) {
+    //handle unexpected error
+}
+```
+
+</TabItem>
+</Tabs>
+
 To get overlay info for a group of specific overlays you can use the `getOverlaysInfo( ArrayList<ECommonOverlayId>, onCompleted: (errorCode: Int, hint: String?) -> Unit)` method which returns a `Pair<OverlayInfo?, Boolean>` object. The `Boolean` indicates that some information is not available and will be downloaded when network is available. If not all overlays info is available onboard a notification will be sent when it will be downloaded via a call to the lambda provided as a parameter to the `getOverlayInfo()` method.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val overlayUids = arrayListOf(ECommonOverlayId.Safety, ECommonOverlayId.PublicTransport)
 val (overlaysInfo, isDataAvailable) = service.getOverlaysInfo(overlayUids, onCompleted = { errorCode, hint ->
@@ -296,32 +345,90 @@ if (isDataAvailable == null) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ArrayList<ECommonOverlayId> overlayUids = new ArrayList<>();
+overlayUids.add(ECommonOverlayId.Safety);
+overlayUids.add(ECommonOverlayId.PublicTransport);
+Pair<ArrayList<OverlayInfo>, Boolean> result = service.getOverlaysInfo(overlayUids, (errorCode, hint) -> {
+    if (GemError.isError(errorCode)) {
+        // handle error
+    } else {
+        //handle data
+    }
+});
+ArrayList<OverlayInfo> overlaysInfo = result != null ? result.first : null;
+Boolean isDataAvailable = result != null ? result.second : null;
+if (isDataAvailable == null) {
+    //handle unexpected error
+}
+```
+
+</TabItem>
+</Tabs>
+
 #### Enabling and disabling overlays
 
-You can enable or disable overlays on the map using the `enableOverlay(overlayUid: Int, categoryID: Int)` method and `disableOverlay(overlayUid: Int, categoryID: Int)` from the `OverlayService`. 
+You can enable or disable overlays on the map using the `enableOverlay(overlayUid: Int, categoryID: Int)` method and `disableOverlay(overlayUid: Int, categoryID: Int)` from the `OverlayService`.
 Check whether an overlay is enabled or disabled using the `isOverlayEnabled(overlayUid: Int, categoryID: Int)` method.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val service = GemSdk.getOverlayService()
 val overlayUid = ECommonOverlayId.Safety.value
 val categoryID = -1  // Use -1 to refer to the entire overlay, a specific category ID to refer to a category within the overlay
 // Enable an overlay
-val errorCodeWhileEnabling = service.enableOverlay(overlayUid, categoryID)       
+val errorCodeWhileEnabling = service.enableOverlay(overlayUid, categoryID)
 // Disable an overlay
 val errorCodeWhileDisabling = service.disableOverlay(overlayUid, categoryID)
 // Check if an overlay is enabled
 val isEnabled = service.isOverlayEnabled(overlayUid, categoryID)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+OverlayService service = GemSdk.getOverlayService();
+int overlayUid = ECommonOverlayId.Safety.getValue();
+int categoryID = -1; // Use -1 to refer to the entire overlay, a specific category ID to refer to a category within the overlay
+// Enable an overlay
+int errorCodeWhileEnabling = service.enableOverlay(overlayUid, categoryID);
+// Disable an overlay
+int errorCodeWhileDisabling = service.disableOverlay(overlayUid, categoryID);
+// Check if an overlay is enabled
+boolean isEnabled = service.isOverlayEnabled(overlayUid, categoryID);
+```
+
+</TabItem>
+</Tabs>
+
 #### Retrieving overlay data offline
 
 The **offline data grabber** downloads an overlay covering dataset for every new downloaded road map content. The offline data is automatically grabbed immediately after a road map content download finishes and is stored in the SDK's permanent cache.
 To enable or disable the overlay data grabber, use the following methods from the `OverlayService`: `enableOverlayOfflineDataGrabber(overlayUid: Int)` and `disableOverlayOfflineDataGrabber(overlayUid: Int)`. You can check if the offline data grabber is enabled using the `isOfflineDataGrabberEnabled(overlayUid: Int)` method.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val service = OverlayService()
 val isEnabled =  service.isOverlayOfflineDataGrabberEnabled(overlayId)
 val errorCodeWhileEnabling = service.enableOverlayOfflineDataGrabber(overlayId)
 val errorCodeWhileDisabling = service.disableOverlayOfflineDataGrabber(overlayId)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+OverlayService service = new OverlayService();
+boolean isEnabled = service.isOverlayOfflineDataGrabberEnabled(overlayId);
+int errorCodeWhileEnabling = service.enableOverlayOfflineDataGrabber(overlayId);
+int errorCodeWhileDisabling = service.disableOverlayOfflineDataGrabber(overlayId);
+```
+
+</TabItem>
+</Tabs>
 
 Avoid confusing the uid of `OverlayInfo`, `OverlayCategory`, and `OverlayItem`, as they each serve distinct purposes.
 
@@ -345,10 +452,13 @@ Overlay items can contain additional information that can be displayed to the us
 The `getPreviewData(previewFormat: EPreviewDataType)` method returns a string with overlay item-specific data based on the specified preview format, while ``getPreviewData()`` gets the same data as a ``ParameterList`` .The `getPreviewUrl()` method returns a URL that can be opened in a web browser to present more details about the item.
 
 Here is an example of how to display overlay item information:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 overlayItem.getPreviewData()?.let { parameters ->
   var imageBitmap = ImageBitmap(1, 1)
-  
+
   overlayItem.image?.let { image ->
       GemUtilImages.asBitmap(
           img = image,
@@ -369,6 +479,41 @@ overlayItem.getPreviewData()?.let { parameters ->
 
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ParameterList parameters = overlayItem.getPreviewData();
+if (parameters != null) {
+    ImageBitmap imageBitmap = new ImageBitmap(1, 1);
+
+    Image image = overlayItem.getImage();
+    if (image != null) {
+        Bitmap bmp = GemUtilImages.asBitmap(
+            image,
+            (int) (overlayImageSize * (image.getAspectRatio().getWidth() / image.getAspectRatio().getHeight())),
+            overlayImageSize
+        );
+        if (bmp != null) {
+            imageBitmap = bmp; // Convert as needed for your UI framework
+        }
+    }
+    for (Parameter parameter : parameters) {
+        switch (parameter.getName()) {
+            case "speedValue":
+                titleText = (String) parameter.getValue();
+                break;
+            case "speedUnit":
+                descriptionText = (String) parameter.getValue();
+                break;
+            // other parameters...
+        }
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 The `previewData` returned is not available if the parent map tile is disposed.
 Please get the preview data before further interactions with the map.
 
@@ -380,6 +525,9 @@ See the [Landmarks and overlay alarms](/guides/todo) guide for more details abou
 ### Highlight overlay items on the map
 
 You can't directly highlight overlay items on the map, but you can create a ``Landmark`` filled with relevant information and an image to represent the overlay item on the map.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
  fun highlightPlace(coordinates: Coordinates, image: Image, mapView: MapView) {
     val landmark = Landmark()
@@ -395,4 +543,22 @@ You can't directly highlight overlay items on the map, but you can create a ``La
  }
  ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+void highlightPlace(Coordinates coordinates, Image image, MapView mapView) {
+    Landmark landmark = new Landmark();
+    landmark.setCoordinates(coordinates);
+    landmark.setImage(image);
 
+    mapView.centerOnCoordinates(coordinates);
+
+    HighlightRenderSettings displaySettings = new HighlightRenderSettings();
+    displaySettings.setOptions(EHighlightOptions.ShowLandmark.getValue() | EHighlightOptions.Overlap.getValue());
+
+    mapView.activateHighlightLandmarks(landmark, displaySettings);
+}
+```
+
+</TabItem>
+</Tabs>

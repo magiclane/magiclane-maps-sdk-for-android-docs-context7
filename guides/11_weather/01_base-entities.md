@@ -67,6 +67,9 @@ Class responsible for containing weather parameter data.
 ## Usage Example
 
 Here's how to use these classes in Kotlin:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Initialize WeatherService
 val weatherService = WeatherService()
@@ -84,10 +87,10 @@ weatherService.getCurrent(coordinatesList, onCompleted = { results, error, messa
         results.firstOrNull()?.let { locationForecast ->
             // Access forecast update timestamp
             val updated = locationForecast.updated
-            
+
             // Access geographic location
             val location = locationForecast.coordinates
-            
+
             // Access forecast data
             locationForecast.forecast?.forEach { condition ->
                 // Access condition properties
@@ -96,14 +99,14 @@ weatherService.getCurrent(coordinatesList, onCompleted = { results, error, messa
                 val description = condition.description
                 val daylight = condition.daylight
                 val image = condition.image
-                
+
                 // Access weather parameters
                 condition.parameters?.forEach { parameter ->
                     val paramType = parameter.type
                     val paramValue = parameter.value
                     val paramName = parameter.name
                     val paramUnit = parameter.unit
-                    
+
                     // Process parameter data based on type
                     when (paramType) {
                         "Temperature" -> {
@@ -124,4 +127,70 @@ weatherService.getCurrent(coordinatesList, onCompleted = { results, error, messa
 })
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Initialize WeatherService
+WeatherService weatherService = new WeatherService();
 
+// Define coordinates for the location
+Coordinates coordinates = new Coordinates();
+coordinates.setLatitude(48.864716);  // Paris latitude
+coordinates.setLongitude(2.349014);  // Paris longitude
+
+CoordinatesList coordinatesList = new CoordinatesList();
+coordinatesList.add(coordinates);
+
+// Get current weather forecast
+weatherService.getCurrent(coordinatesList, (results, error, message) -> {
+    if (error == GemError.NoError) {
+        if (!results.isEmpty()) {
+            LocationForecast locationForecast = results.get(0);
+
+            // Access forecast update timestamp
+            Time updated = locationForecast.getUpdated();
+
+            // Access geographic location
+            Coordinates location = locationForecast.getCoordinates();
+
+            // Access forecast data
+            ConditionsList forecast = locationForecast.getForecast();
+            if (forecast != null) {
+                for (Conditions condition : forecast) {
+                    // Access condition properties
+                    String type = condition.getType();
+                    Time timestamp = condition.getTimestamp();
+                    String description = condition.getDescription();
+                    EDaylight daylight = condition.getDaylight();
+                    Image image = condition.getImage();
+
+                    // Access weather parameters
+                    WeatherParameterList parameters = condition.getParameters();
+                    if (parameters != null) {
+                        for (WeatherParameter parameter : parameters) {
+                            String paramType = parameter.getType();
+                            double paramValue = parameter.getValue();
+                            String paramName = parameter.getName();
+                            String paramUnit = parameter.getUnit();
+
+                            // Process parameter data based on type
+                            if ("Temperature".equals(paramType)) {
+                                // Handle temperature data
+                            } else if ("Humidity".equals(paramType)) {
+                                // Handle humidity data
+                            }
+                            // Handle other parameter types...
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        // Handle error
+        Log.e("WeatherService", "Error getting weather: " + message);
+    }
+});
+```
+
+</TabItem>
+</Tabs>

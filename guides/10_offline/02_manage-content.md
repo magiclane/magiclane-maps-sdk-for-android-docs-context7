@@ -37,6 +37,9 @@ The method accepts the content type as an argument and provides a callback with:
 - The operation error code
 
 - A list of `ContentStoreItem` objects
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val (errorCode, progressListener) = ContentStore().asyncGetStoreContentList(
     EContentType.RoadMap,
@@ -56,6 +59,32 @@ val (errorCode, progressListener) = ContentStore().asyncGetStoreContentList(
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+Pair<Integer, ProgressListener> result = new ContentStore().asyncGetStoreContentList(
+    EContentType.RoadMap,
+    () -> {
+        // Handle operation start
+    },
+    (progress) -> {
+        // Handle progress updates
+    },
+    (resultList, errorCode, hint) -> {
+        if (errorCode == GemError.NoError) {
+            // Use the resultList of ContentStoreItem objects
+        } else {
+            Log.e("ContentStore", "Failed to get content list: " + GemError.getMessage(errorCode));
+        }
+    }
+);
+int errorCode = result.first;
+ProgressListener progressListener = result.second;
+```
+
+</TabItem>
+</Tabs>
+
 The `asyncGetStoreContentList` method should be called only when an active internet connection is available and the current offline version is not expired. If no internet connection is available or if the current offline map version is expired, use the `getLocalContentList` method to retrieve the offline content list instead.
 
 Do not invoke `asyncGetStoreContentList` before the map data is ready. Wait until the SDK has initialized the map properly before calling it.
@@ -63,6 +92,9 @@ Do not invoke `asyncGetStoreContentList` before the map data is ready. Wait unti
 ## List Local Content
 
 The `getLocalContentList` method can be used to get the list of local content available offline.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val contentStore = ContentStore()
 val items = contentStore.getLocalContentList(EContentType.RoadMap)
@@ -74,11 +106,30 @@ if (items != null) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentStore contentStore = new ContentStore();
+ContentStoreItemList items = contentStore.getLocalContentList(EContentType.RoadMap);
+if (items != null) {
+    // Do something with the items
+    for (ContentStoreItem item : items) {
+        Log.d("ContentStore", "Item: " + item.getName());
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 The `getLocalContentList` method returns content store items that are either ready for use, currently downloading, or pending download.
 
-## Filter Content 
+## Filter Content
 
 To obtain a **filtered** list of available content from the Magic Lane servers, use the `asyncGetStoreFilteredList` method from the `ContentStore` class. You can filter content by specifying country ISO 3166-1 alpha-3 codes and by geographic area.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val countries = arrayListOf("USA", "CAN")
 val area = RectangleGeographicArea(
@@ -97,6 +148,32 @@ val (errorCode, progressListener) = ContentStore().asyncGetStoreFilteredList(
     }
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ArrayList<String> countries = new ArrayList<>(Arrays.asList("USA", "CAN"));
+RectangleGeographicArea area = new RectangleGeographicArea(
+    new Coordinates(53.7731, -1.7990),
+    new Coordinates(38.4549, 21.1696)
+);
+
+Pair<Integer, ProgressListener> result = new ContentStore().asyncGetStoreFilteredList(
+    EContentType.RoadMap,
+    countries,
+    area,
+    (resultList, errorCode, hint) -> {
+        if (errorCode == GemError.NoError) {
+            // Use the filtered resultList
+        }
+    }
+);
+int errorCode = result.first;
+ProgressListener progressListener = result.second;
+```
+
+</TabItem>
+</Tabs>
 
 The filtered content should be requested via a call to `asyncGetStoreFilteredList` method. Use the `storeFilteredList` property to retrieve previously filtered results.
 
@@ -167,6 +244,9 @@ The `contentParameters` field provides information such as:
     - Language and voice-related parameters
 
 The image can be retrieved via the `imagePreview` property:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val item: ContentStoreItem = // ... obtain from store
 if (item.isImagePreviewAvailable()) {
@@ -175,11 +255,24 @@ if (item.isImagePreviewAvailable()) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentStoreItem item = // ... obtain from store
+if (item.isImagePreviewAvailable()) {
+    Image image = item.getImagePreview();
+    // Use the image object
+}
+```
+
+</TabItem>
+</Tabs>
+
 Content store items of type `RoadMap` do not have an image preview. The `MapDetails.getCountryFlag()` method can be used to get the flag image associated with a country code instead.
 
 Use the `countryCodes` property to obtain the country codes associated with a content store item of type `RoadMap`.
 
-#### Fields Containing Download and Update Information 
+#### Fields Containing Download and Update Information
 
 | Field Name        | Description                                                       |
 |-------------------|-------------------------------------------------------------------|
@@ -199,7 +292,7 @@ While the download is in progress, you can retrieve details about the downloaded
 
 - **`status`**: Returns the current status of the content store item.
 
-#### Fields Relevant to `EContentType.RoadMap` Type Items 
+#### Fields Relevant to `EContentType.RoadMap` Type Items
 
 | Field Name         | Description                                                               |
 |--------------------|---------------------------------------------------------------------------|
@@ -217,6 +310,9 @@ While the download is in progress, you can retrieve details about the downloaded
 ## Download Content Store Item
 
 For downloading a content store item, the `asyncDownload` method can be used:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val item: ContentStoreItem = // ... obtain from store
 val errorCode = item.asyncDownload(
@@ -233,6 +329,27 @@ val errorCode = item.asyncDownload(
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentStoreItem item = // ... obtain from store
+int errorCode = item.asyncDownload(
+    (progress) -> {
+        Log.d("Download", "Progress: " + progress + "%");
+    },
+    (error, hint) -> {
+        if (error == GemError.NoError) {
+            Log.d("Download", "Completed successfully");
+        } else {
+            Log.e("Download", "Error: " + GemError.getMessage(error));
+        }
+    }
+);
+```
+
+</TabItem>
+</Tabs>
+
 The `onCompleted` callback is invoked at the end of the operation, returning the result of the download. If the item is successfully downloaded, the error code is `GemError.NoError`. In case of an error, other values may be returned.
 
 Additionally, users can provide an optional `onProgress` callback to receive real-time progress updates. This callback is triggered with the current download progress, represented as an integer between 0 and 100.
@@ -242,6 +359,9 @@ Additionally, users can provide an optional `onProgress` callback to receive rea
 The SDK includes functionality to restrict downloads on networks with additional charges.
 
 To enable downloads on such networks, use the `allowChargedNetworks` parameter in the `asyncDownload` method:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val errorCode = item.asyncDownload(
     allowChargedNetworks = true,  // Allow downloads on charged networks
@@ -251,12 +371,29 @@ val errorCode = item.asyncDownload(
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+int errorCode = item.asyncDownload(
+    true,  // Allow downloads on charged networks
+    (error, hint) -> {
+        // Handle completion
+    }
+);
+```
+
+</TabItem>
+</Tabs>
+
 If a download operation is requested while the user is on a charged network and `allowChargedNetworks` is false, the download will be automatically scheduled and will proceed once the user switches to a non-charged network.
 In this case, the `status` field of the corresponding `ContentStoreItem` object will be set to `EContentStoreItemStatus.DownloadWaitingFreeNetwork`.
 
 ### Pause Download
 
 The download can be paused using the `pauseDownload()` method. To resume the download, call `asyncDownload()` again.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val item: ContentStoreItem = // ... obtain from store
 val errorCode = item.pauseDownload()
@@ -265,11 +402,27 @@ if (errorCode == GemError.NoError) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentStoreItem item = // ... obtain from store
+int errorCode = item.pauseDownload();
+if (errorCode == GemError.NoError) {
+    Log.d("Download", "Download paused");
+}
+```
+
+</TabItem>
+</Tabs>
+
 No further download operations should be performed on the `ContentStoreItem` object until the pause operation has completed.
 
 ### Delete Downloaded Content
 
 Downloaded content can be removed from local storage by calling the `deleteContent()` method on the corresponding `ContentStoreItem` object:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val item: ContentStoreItem = // ... obtain from store
 if (item.canDeleteContent()) {
@@ -281,6 +434,23 @@ if (item.canDeleteContent()) {
     Log.w("ContentStore", "Item cannot be deleted")
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentStoreItem item = // ... obtain from store
+if (item.canDeleteContent()) {
+    int errorCode = item.deleteContent();
+    if (errorCode == GemError.NoError) {
+        Log.d("ContentStore", "Item " + item.getName() + " deleted successfully");
+    }
+} else {
+    Log.w("ContentStore", "Item cannot be deleted");
+}
+```
+
+</TabItem>
+</Tabs>
 
 Do not confuse the functionality provided by the `ContentStore` / `ContentStoreItem` classes with that of the `MapDownloaderService` class.
 
@@ -317,6 +487,9 @@ Also, do not confuse the `LandmarkStore` class with the `ContentStore` class. Th
 ## Downloading overlays
 
 Overlays can be downloaded for specific regions to enable offline functionality. To do this, you must first download a map region, after which the overlays become available for download within those offline areas. The offline data grabber automatically downloads overlay data when enabled.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val overlayService = OverlayService()
 val overlayId = ECommonOverlayId.Safety.value // Example overlay UID (e.g., speed cameras)
@@ -337,6 +510,32 @@ if (errorCode == GemError.NoError) {
 // Disable the grabber when it's no longer needed
 // val disableErrorCode = overlayService.disableOverlayOfflineDataGrabber(overlayId)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+OverlayService overlayService = new OverlayService();
+int overlayId = ECommonOverlayId.Safety.getValue(); // Example overlay UID (e.g., speed cameras)
+
+if (!overlayService.isOverlayOfflineDataGrabberSupported(overlayId)) {
+    Log.w("OverlayService", "Overlay offline data grabber not supported for this overlay");
+    return;
+}
+
+// Enable the offline data grabber
+int errorCode = overlayService.enableOverlayOfflineDataGrabber(overlayId);
+if (errorCode == GemError.NoError) {
+    Log.d("OverlayService", "Offline data grabber enabled successfully");
+} else {
+    Log.e("OverlayService", "Failed to enable offline data grabber: " + GemError.getMessage(errorCode));
+}
+
+// Disable the grabber when it's no longer needed
+// int disableErrorCode = overlayService.disableOverlayOfflineDataGrabber(overlayId);
+```
+
+</TabItem>
+</Tabs>
 
 Not all overlays support offline data grabbing. Use the `isOverlayOfflineDataGrabberSupported` method to check if a specific overlay supports this feature.
 

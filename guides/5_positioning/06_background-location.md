@@ -35,10 +35,13 @@ Android won't let you run background location tracking unless you create a foreg
 ## Background Location Configuration
 
 To enable background location within the Android SDK, you need to set the `AllowsBackgroundLocationUpdates` configuration key to true in your Kotlin code.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val dataSource = DataSourceFactory.produceLive()
     ?: throw IllegalStateException("Error creating data source")
-        
+
 // Configure background location preferences
 val preferences = ParameterList()
 preferences.add(Parameter(key = ESConfigKeys.Position.AllowsBackgroundLocationUpdates, value = "true"))
@@ -50,4 +53,24 @@ if (err != GemError.NoError) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+DataSource dataSource = DataSourceFactory.produceLive();
+if (dataSource == null) {
+    throw new IllegalStateException("Error creating data source");
+}
 
+// Configure background location preferences
+ParameterList preferences = new ParameterList();
+preferences.add(new Parameter(ESConfigKeys.Position.AllowsBackgroundLocationUpdates, "true"));
+
+int err = dataSource.setPreferences(EDataType.Position, preferences);
+
+if (err != GemError.NoError) {
+    throw new IllegalStateException("Error setting data source preferences: " + err);
+}
+```
+
+</TabItem>
+</Tabs>

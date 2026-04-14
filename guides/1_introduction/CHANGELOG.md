@@ -16,6 +16,92 @@ Legacy map formats will remain available until April 2027.
 
 Due to improvements of our SDK and map data, we kindly ask you to update your applications and projects with any SDK revision released starting with October 2024 in order to continue using the online Magic Lane map-related services and to continue receiving map updates.
 
+## [1.8.5] - 2026-04-14
+
+**Build:** 7.1.26.16.83405338
+
+### Added
+
+- Added `Route.exportTrafficAs()` method
+
+- Added `EOSExceptionType` enumeration and `GemSdk.dumpOSException()` method
+
+### Fixed
+
+- Fixed `MapViewListener` notifications consistency on main thread
+
+### Removed
+
+- Removed `MapView.displayedSimplifiedRoute()` and `MapView.displayedSimplifiedRouteTurn()` methods. Please use `MapView.addRouteGeometry()` and `MapView.addNavigationInstructionGeometry()` methods instead
+
+## [1.8.4] - 2026-03-20
+
+**Build:** 7.1.26.12.ADB30465
+
+### Fixed
+
+- Fixes regarding geofence feature
+
+## [1.8.3] - 2026-03-18
+
+**Build:** 7.1.26.12.FC99A40E
+
+### Added
+
+- Added `szBorder`, `szInner` parameters to `MapView.displayPath()`, `MapView.presentPath()` methods
+
+### Fixed
+
+- Fixed crashes regarding `MapViewRoutesCollection` usage
+
+- Fixed route bubble appearance for situations in which traffic info is not displayed
+
+- Fixed issue regarding road codes / signposts rendering inside an image view
+
+- Fixed exit roundabout turns appearance
+
+### Changed
+
+- Marked `SdkSettings.onMapDataReady()` deprecated
+
+- Marked `MapView.onReady()` deprecated
+
+- `GemOffscreenSurfaceView.onDefaultMapViewCreated()` notification is synchronized internally with SDK thread, so please avoid calling `SdkCall.execute` {} inside it. Just make SDK call inside it without any `SdkCall` guard
+
+## [1.8.2] - 2026-02-26
+
+**Build:** 7.1.26.9.45AF722D
+
+### Fixed
+
+- Fixed a crash regarding `AlarmListener.onCountryEntered()` and `AlarmListener.onCountryLeft()` notifications
+
+## [1.8.1] - 2026-02-19
+
+**Build:** 7.1.26.8.4EE9C177
+
+### Added
+
+- Added `EMapSpeedLimitCoverage` enum, `MapSpeedLimit` class, `MapDetails.getCountrySpeedLimits()` method
+
+- Added `AlarmListener.onCountryEntered()` and `AlarmListener.onCountryLeft()` methods
+
+- Implemented `DefaultNetworkProvider.connect()` and `DefaultNetworkProvider.disconnect()` methods
+
+### Changed
+
+- `GemOffscreenSurfaceView.onScreenCreated()`, `GemOffscreenSurfaceView.onDefaultMapViewCreated()`, `GemSurfaceView.onScreenCreated()`, `GemSurfaceView.onDefaultMapViewCreated()` calls are now synchronized with SDK thread, so there should be no `SdkCall.execute`, `SdkCall.runSynced` blocks inside those notifications
+
+- Changed default map style (the previous one contained elevation contours layer that slowed down rendering speed)
+
+### Removed
+
+- Removed `SdkSettings.setAllowConnection(value: Boolean)`, please use `SdkSettings.allowConnection = value`, in place
+
+### Fixed
+
+- Fixed SDK behavior for situations in which `SdkSettings.allowConnection = true` was called after the value was set to	`false`, previously (the SDK is back online, if previously there is a valid Internet connection)
+ 
 ## [1.8.0] - 2026-02-16
 
 **Build:** 7.1.26.8.79E4DAF7
@@ -58,9 +144,9 @@ Due to improvements of our SDK and map data, we kindly ask you to update your ap
 
 - Fixed `getBooleanValue` method from `SettingsService`
 
-## [1.7.1] - 2025-11-20
+## [1.7.1] - 2025-11-17
 
-**Build:** 7.1.25.47.AA1CA1F2
+**Build:** 7.1.25.41.85504BAA
 
 ### Added
 

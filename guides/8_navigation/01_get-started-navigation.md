@@ -9,7 +9,7 @@ The Maps SDK for Android provides developers with comprehensive tools to build a
 
 Key Features:
 
-- **Turn-by-Turn Directions**: Provides detailed route instructions based on the device’s current location, ensuring accurate navigation.
+- **Turn-by-Turn Directions**: Provides detailed route instructions based on the device's current location, ensuring accurate navigation.
 
 - **Live Guidance**: Navigation instructions can be delivered as text and integrated with a Text-to-Speech (TTS) system for voice-based guidance.
 
@@ -44,6 +44,9 @@ Currently, only one of navigation and simulation can be active at a time, regard
 ## Starting a navigation
 
 Given that a route has been computed, the simplest way to navigate it is by implementing the following code:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 import com.magiclane.sdk.routesandnavigation.NavigationService
 import com.magiclane.sdk.routesandnavigation.NavigationListener
@@ -62,11 +65,11 @@ class MainActivity : AppCompatActivity() {
             val instructionText = instruction.nextTurnInstruction
             // Update UI with instruction
         },
-        
+
         onDestinationReached = { destination ->
             // Handle destination reached
         },
-        
+
         onNavigationError = { error ->
             // Handle navigation error
             when (error) {
@@ -105,18 +108,92 @@ class MainActivity : AppCompatActivity() {
             progressListener
         )
         //highlight-end
-        
+
         // [Optional] Set the camera to follow position.
         // Usually we want this when in navigation mode
         mapView.followPosition()
     }
-    
+
     // At any moment, we can cancel the navigation
     private fun cancelNavigation() {
         navigationService.cancelNavigation(navigationListener)
     }
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+import com.magiclane.sdk.routesandnavigation.NavigationService;
+import com.magiclane.sdk.routesandnavigation.NavigationListener;
+import com.magiclane.sdk.routesandnavigation.NavigationInstruction;
+import com.magiclane.sdk.core.ProgressListener;
+import com.magiclane.sdk.core.ErrorCode;
+import com.magiclane.sdk.core.GemError;
+import com.magiclane.sdk.places.Landmark;
+
+public class MainActivity extends AppCompatActivity {
+    private final NavigationService navigationService = new NavigationService();
+
+    private final NavigationListener navigationListener = NavigationListener.create(
+        /* onNavigationInstructionUpdated */ (instruction) -> {
+            // Handle navigation instruction updates
+            String instructionText = instruction.getNextTurnInstruction();
+            // Update UI with instruction
+        },
+
+        /* onDestinationReached */ (destination) -> {
+            // Handle destination reached
+        },
+
+        /* onNavigationError */ (error) -> {
+            // Handle navigation error
+            if (error == GemError.NoError) {
+                // Success
+            } else if (error == GemError.Cancel) {
+                // Navigation was cancelled
+            } else if (error == GemError.WaypointAccess) {
+                // Waypoint couldn't be reached
+            } else {
+                // Other error occurred
+                String errorMessage = GemError.getMessage(error, MainActivity.this);
+                // Handle error appropriately
+            }
+        }
+    );
+
+    private final ProgressListener progressListener = ProgressListener.create(
+        /* onStarted */ () -> {
+            // Show progress indicator
+        },
+        /* onCompleted */ (result, error) -> {
+            // Hide progress indicator
+        }
+    );
+
+    private void startNavigation() {
+        //highlight-start
+        int error = navigationService.startNavigation(
+            route,
+            navigationListener,
+            progressListener
+        );
+        //highlight-end
+
+        // [Optional] Set the camera to follow position.
+        // Usually we want this when in navigation mode
+        mapView.followPosition();
+    }
+
+    // At any moment, we can cancel the navigation
+    private void cancelNavigation() {
+        navigationService.cancelNavigation(navigationListener);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
 
 The `NavigationService.startNavigation` method returns `GemError.NoError` on success. Error details will be delivered through the `onNavigationError` callback function of the `NavigationListener`.
 
@@ -180,10 +257,13 @@ Navigating on said route will change color of parsed route portion with ``travel
 ## Starting a simulation
 
 To start a simulation, you can use the following approach:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 class MainActivity : AppCompatActivity() {
     private val navigationService = NavigationService()
-    
+
     private val simulationListener = NavigationListener.create(
         onNavigationInstructionUpdated = { instruction ->
             // Handle simulation instruction updates
@@ -213,18 +293,69 @@ class MainActivity : AppCompatActivity() {
             speedMultiplier = 2.0f
         )
         //highlight-end
-        
+
         // [Optional] Set the camera to follow position.
         // Usually we want this when in navigation mode
         mapView.followPosition()
     }
-    
+
     // At any moment, we can cancel the simulation
     private fun cancelSimulation() {
         navigationService.cancelNavigation(simulationListener)
     }
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+public class MainActivity extends AppCompatActivity {
+    private final NavigationService navigationService = new NavigationService();
+
+    private final NavigationListener simulationListener = NavigationListener.create(
+        /* onNavigationInstructionUpdated */ (instruction) -> {
+            // Handle simulation instruction updates
+            String instructionText = instruction.getNextTurnInstruction();
+            // Update UI with instruction
+        }
+    );
+
+    private final ProgressListener progressListener = ProgressListener.create(
+        /* onStarted */ () -> {
+            // Show progress indicator
+        },
+        /* onCompleted */ (result, error) -> {
+            // Hide progress indicator
+        }
+    );
+
+    private void startSimulation() {
+        // Add route to map preferences to display it
+        mapView.presentRoute(route);
+
+        //highlight-start
+        int error = navigationService.startSimulation(
+            route,
+            simulationListener,
+            progressListener,
+            2.0f // speedMultiplier
+        );
+        //highlight-end
+
+        // [Optional] Set the camera to follow position.
+        // Usually we want this when in navigation mode
+        mapView.followPosition();
+    }
+
+    // At any moment, we can cancel the simulation
+    private void cancelSimulation() {
+        navigationService.cancelNavigation(simulationListener);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
 
 When simulating we can specify a `speedMultiplier` to set the simulation speed (1.0 is default and corresponds to the maximum speed limit for each road segment). See `navigationService.simulationMinSpeedMultiplier` and `navigationService.simulationMaxSpeedMultiplier` for the range of allowed values.
 
@@ -234,48 +365,51 @@ A wide range of navigation-related events can be monitored.
 In the previous examples, we demonstrated handling the `onNavigationInstructionUpdated` event.
 
 Additionally, it is possible to listen for and handle numerous other events:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 private val navigationListener = NavigationListener.create(
     onNavigationInstructionUpdated = { instruction ->
         // Handle navigation instruction updates
     },
-    
+
     onNavigationStarted = {
         // Handle navigation started
     },
-    
+
     onNavigationSound = { sound ->
         // Handle TTS instructions
     },
-    
+
     onWaypointReached = { landmark ->
         // Handle waypoint reached
     },
-    
+
     onDestinationReached = { landmark ->
         // Handle destination reached
     },
-    
+
     onRouteUpdated = { route ->
         // Handle route updates
     },
-    
+
     onBetterRouteDetected = { route, travelTime, delay, timeGain ->
         // Handle better route detection
     },
-    
+
     onBetterRouteRejected = { error ->
         // Handle better route rejection
     },
-    
+
     onBetterRouteInvalidated = {
         // Handle better route invalidation
     },
-    
+
     onNavigationError = { error ->
         // Handle navigation errors
     },
-    
+
     onNotifyStatusChange = { status ->
         // Handle navigation status changes
     }
@@ -287,6 +421,65 @@ val error = navigationService.startNavigation(
     progressListener
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+private final NavigationListener navigationListener = NavigationListener.create(
+    /* onNavigationInstructionUpdated */ (instruction) -> {
+        // Handle navigation instruction updates
+    },
+
+    /* onNavigationStarted */ () -> {
+        // Handle navigation started
+    },
+
+    /* onNavigationSound */ (sound) -> {
+        // Handle TTS instructions
+    },
+
+    /* onWaypointReached */ (landmark) -> {
+        // Handle waypoint reached
+    },
+
+    /* onDestinationReached */ (landmark) -> {
+        // Handle destination reached
+    },
+
+    /* onRouteUpdated */ (route) -> {
+        // Handle route updates
+    },
+
+    /* onBetterRouteDetected */ (route, travelTime, delay, timeGain) -> {
+        // Handle better route detection
+    },
+
+    /* onBetterRouteRejected */ (error) -> {
+        // Handle better route rejection
+    },
+
+    /* onBetterRouteInvalidated */ () -> {
+        // Handle better route invalidation
+    },
+
+    /* onNavigationError */ (error) -> {
+        // Handle navigation errors
+    },
+
+    /* onNotifyStatusChange */ (status) -> {
+        // Handle navigation status changes
+    }
+);
+
+int error = navigationService.startNavigation(
+    route,
+    navigationListener,
+    progressListener
+);
+```
+
+</TabItem>
+</Tabs>
 
 These events are described in the following table:
 
@@ -354,17 +547,33 @@ See the [custom positioning guide](/guides/positioning/custom-positioning) for m
 ## Stop navigation/simulation
 
 The `cancelNavigation` method from the `NavigationService` class can be used to stop both navigations and simulations, passing the `NavigationListener` used to start the navigation or simulation. At the moment it is not possible to pause the simulation.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Cancel navigation using the navigation listener
 navigationService.cancelNavigation(navigationListener)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Cancel navigation using the navigation listener
+navigationService.cancelNavigation(navigationListener);
+```
+
+</TabItem>
+</Tabs>
+
 After stopping the simulation the data source used in the position service is set back to the previous data source if it exists.
 
 ## Export Navigation instruction
 
-The `exportAs` method serializes the current **navigation instruction** into a `DataBuffer`.  
-For now, the only supported format is `EPathFileFormat.PackedGeometry`. 
+The `exportAs` method serializes the current **navigation instruction** into a `DataBuffer`.
+For now, the only supported format is `EPathFileFormat.PackedGeometry`.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 import com.magiclane.sdk.core.EPathFileFormat
 
@@ -376,4 +585,20 @@ instruction?.let {
 }
 ```
 
-`exportAs` only works with **`EPathFileFormat.PackedGeometry`**. Passing any other value will return an empty DataBuffer. 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+import com.magiclane.sdk.core.EPathFileFormat;
+
+// Get current navigation instruction
+NavigationInstruction instruction = navigationService.getNavigationInstruction(navigationListener);
+if (instruction != null) {
+    DataBuffer dataBuffer = instruction.exportAs(EPathFileFormat.PackedGeometry);
+    // Use the data buffer as needed
+}
+```
+
+</TabItem>
+</Tabs>
+
+`exportAs` only works with **`EPathFileFormat.PackedGeometry`**. Passing any other value will return an empty DataBuffer.

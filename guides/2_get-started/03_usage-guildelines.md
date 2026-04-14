@@ -17,11 +17,25 @@ Any use or display of Wikipedia content must include appropriate attribution, as
 
 The Maps SDK for Android is designed to be thread-safe. Most operations must be performed on specific threads to ensure optimal performance and avoid potential issues.
 You can interact with SDK objects only from the SDK thread. The SDK thread is initialized when the SDK is initialized and runs in the background. You can use the `SDKCall.execute` method to run code on the SDK thread.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 SDKCall.execute {
     // Your code here
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+SDKCall.execute(() -> {
+    // Your code here
+});
+```
+
+</TabItem>
+</Tabs>
 
 This ensures that the code inside the block runs on the SDK thread, allowing safe interaction with SDK objects.
 
@@ -63,6 +77,9 @@ Error codes are represented as integers (type alias `ErrorCode = Int`). The SDK 
 ### Checking for Errors
 
 Use `GemError.isError()` to determine if an error code represents an actual error:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val errorCode = someSDKOperation()
 if (GemError.isError(errorCode)) {
@@ -74,12 +91,40 @@ if (GemError.isError(errorCode)) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+int errorCode = someSDKOperation();
+if (GemError.isError(errorCode)) {
+    // Handle the error
+    String errorMessage = GemError.getMessage(errorCode, context);
+    Log.e("SDK", "Operation failed: " + errorMessage);
+} else {
+    // Operation succeeded or was canceled
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Getting Error Messages
 
 The `GemError.getMessage()` method provides human-readable error descriptions:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val errorMessage = GemError.getMessage(errorCode, context)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+String errorMessage = GemError.getMessage(errorCode, context);
+```
+
+</TabItem>
+</Tabs>
 
 ### Common Error Types
 
@@ -124,6 +169,9 @@ The SDK defines several categories of errors:
 ### Handling Asynchronous Operations
 
 Many SDK operations are asynchronous and use listeners to report completion. Use `ProgressListener` to handle errors in async operations:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val listener = ProgressListener.create(
     onCompleted = { errorCode, hint ->
@@ -139,6 +187,26 @@ val listener = ProgressListener.create(
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ProgressListener listener = ProgressListener.create(
+    (errorCode, hint) -> {
+        if (GemError.isError(errorCode)) {
+            String errorMessage = GemError.getMessage(errorCode, this);
+            // Handle error appropriately
+            showErrorDialog("Operation failed: " + errorMessage);
+        } else {
+            // Handle successful completion
+            onOperationSuccess();
+        }
+    }
+);
+```
+
+</TabItem>
+</Tabs>
+
 ### Best Practices
 
 1. **Always check error codes**: Never assume operations succeed without checking the return value
@@ -146,6 +214,9 @@ val listener = ProgressListener.create(
 3. **Handle network errors gracefully**: Implement retry logic for network-related operations
 4. **Log errors for debugging**: Include error codes and messages in your application logs
 5. **Handle specific error types**: Implement different handling strategies for different error categories
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Example: Comprehensive error handling
 fun handleSDKError(errorCode: ErrorCode, context: Context) {
@@ -157,8 +228,8 @@ fun handleSDKError(errorCode: ErrorCode, context: Context) {
             // Operation was canceled by user
             showMessage("Operation canceled")
         }
-        GemError.NoConnection, 
-        GemError.NetworkFailed, 
+        GemError.NoConnection,
+        GemError.NetworkFailed,
         GemError.NetworkTimeout -> {
             // Network-related errors
             showRetryDialog("Network error. Please check your connection and try again.")
@@ -179,6 +250,38 @@ fun handleSDKError(errorCode: ErrorCode, context: Context) {
     }
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Example: Comprehensive error handling
+public void handleSDKError(int errorCode, Context context) {
+    if (errorCode == GemError.NoError) {
+        // Success - no action needed
+    } else if (errorCode == GemError.Cancel) {
+        // Operation was canceled by user
+        showMessage("Operation canceled");
+    } else if (errorCode == GemError.NoConnection
+            || errorCode == GemError.NetworkFailed
+            || errorCode == GemError.NetworkTimeout) {
+        // Network-related errors
+        showRetryDialog("Network error. Please check your connection and try again.");
+    } else if (errorCode == GemError.NoRoute) {
+        // Routing specific error
+        showMessage("Could not calculate route. Please check your destination.");
+    } else if (errorCode == GemError.ResourceMissing) {
+        // Critical error requiring app reinstall
+        showMessage("App resources are missing. Please reinstall the application.");
+    } else {
+        // Generic error handling
+        String message = GemError.getMessage(errorCode, context);
+        showMessage("Error: " + message);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
 
 ## Do not extend the classes provided by the SDK
 
@@ -215,13 +318,16 @@ If the application crashes, crash logs are automatically stored in the SDK's int
 #### Example implementation
 
 Here's how to programmatically collect and send debug information (based on the SendDebugInfo example):
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 private fun sendDebugInfo() {
     // Get SDK version for subject line
     var subject = ""
     SdkCall.execute {
         subject = GemSdk.sdkVersion?.let {
-            String.format("User feedback (SDK) - %d.%d.%d.%d.%s", 
+            String.format("User feedback (SDK) - %d.%d.%d.%d.%s",
                 it.major, it.minor, it.year, it.week, it.revision)
         } ?: "User feedback"
     }
@@ -269,6 +375,70 @@ private fun sendDebugInfo() {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+private void sendDebugInfo() {
+    // Get SDK version for subject line
+    final String[] subject = {""};
+    SdkCall.execute(() -> {
+        SdkVersion version = GemSdk.getSdkVersion();
+        if (version != null) {
+            subject[0] = String.format("User feedback (SDK) - %d.%d.%d.%d.%s",
+                version.getMajor(), version.getMinor(), version.getYear(),
+                version.getWeek(), version.getRevision());
+        } else {
+            subject[0] = "User feedback";
+        }
+    });
+
+    // Create email intent
+    Intent sendIntent = new Intent(Intent.ACTION_SEND_MULTIPLE);
+    sendIntent.setType("message/rfc822");
+    sendIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{"support@magicearth.com"});
+    sendIntent.putExtra(Intent.EXTRA_SUBJECT, subject[0]);
+
+    ArrayList<Uri> uris = new ArrayList<>();
+
+    // Attach application logs
+    String privateLogPath = GemSdk.getAppLogPath();
+    if (privateLogPath != null) {
+        String publicPath = GemUtil.getApplicationPublicFilesAbsolutePath(this, "phoneLog.txt");
+        if (GemUtil.copyFile(privateLogPath, publicPath)) {
+            File file = new File(publicPath);
+            file.deleteOnExit();
+            try {
+                uris.add(FileProvider.getUriForFile(this, getPackageName() + ".provider", file));
+            } catch (Exception e) {
+                GEMLog.error(this, "Error attaching log file: " + e.getMessage());
+            }
+        }
+    }
+
+    // Attach crash reports if available
+    if (!GemSdk.getInternalStoragePath().isEmpty()) {
+        String crashPath = GemSdk.getInternalStoragePath() + "/GMcrashlogs/last";
+        File crashDir = new File(crashPath);
+        if (crashDir.exists() && crashDir.isDirectory()) {
+            File[] crashFiles = crashDir.listFiles();
+            if (crashFiles != null && crashFiles.length > 0) {
+                try {
+                    uris.add(FileProvider.getUriForFile(this, getPackageName() + ".provider", crashFiles[0]));
+                } catch (Exception e) {
+                    GEMLog.error(this, "Error attaching crash file: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    sendIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+    startActivity(sendIntent);
+}
+```
+
+</TabItem>
+</Tabs>
+
 #### Required Android manifest configuration
 
 To share log files, you need to configure a `FileProvider` in your `AndroidManifest.xml`:
@@ -297,10 +467,23 @@ And create a `res/xml/provider_paths.xml` file:
 #### Adding debug logs to your code
 
 You can add custom debug messages to help with troubleshooting:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 GEMLog.debug(this, "This is a debug message!")
 GEMLog.error(this, "This is an error message!")
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+GEMLog.debug(this, "This is a debug message!");
+GEMLog.error(this, "This is an error message!");
+```
+
+</TabItem>
+</Tabs>
 
 ### Other useful information
 

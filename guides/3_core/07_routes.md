@@ -29,7 +29,7 @@ There are 2 special types of routes:
 
 1. **Normal Routes** - Standard routes computed for typical navigation scenarios.
 
-2. **Public Transport (PT) Routes** - Routes calculated using a public transport mode, providing additional details such as frequency, ticket purchase information, and other public transport-specific data.
+2. **Public Transport (PT) Routes** - Routes calculated using a public transport mode, including additional details such as service frequency, ticket purchase information, and other transit-specific data.
 
 ### Specific Classes
 
@@ -360,7 +360,7 @@ The TimeDistance class differentiates between unrestricted and restricted road p
 
 ### Signpost details
 
-Signposts near roadways typically indicate intersections and directions to various destinations. The Maps SDK for Android provides realistic image renderings of these signposts, along with additional relevant information.
+Signposts near roadways typically indicate intersections and directions to various destinations. The SDK provides realistic renderings of these signposts, along with relevant supplementary information.
 
 Below is an example of a rendered signpost details image:
 
@@ -418,6 +418,9 @@ Each image is assigned a unique identifier. You can use the ``uid`` getter of th
 #### Abstract geometry image customization
 
 The ``AbstractGeometryImageRenderSettings`` allows for abstract geometry render settings customization, with the possibility of specifying the colors, improving the overall user experience:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val settings = AbstractGeometryImageRenderSettings().apply {
     activeInnerColor = Rgba.red()
@@ -426,6 +429,19 @@ val settings = AbstractGeometryImageRenderSettings().apply {
     inactiveOuterColor =Rgba.yellow()
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+AbstractGeometryImageRenderSettings settings = new AbstractGeometryImageRenderSettings();
+settings.setActiveInnerColor(Rgba.red());
+settings.setActiveOuterColor(Rgba.green());
+settings.setInactiveInnerColor(Rgba.blue());
+settings.setInactiveOuterColor(Rgba.yellow());
+```
+
+</TabItem>
+</Tabs>
 
 The render settings from above will create the following image when used:
 

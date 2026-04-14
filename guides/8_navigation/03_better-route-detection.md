@@ -20,6 +20,9 @@ For this feature to function, the route used in navigation or simulation must be
 - the `routeType` needs to be `ERouteType.Fastest`
 
 Unless the settings are set as above the better route detection feature will not trigger.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val routePreferences = RoutePreferences().apply {
     routeType = ERouteType.Fastest
@@ -28,11 +31,23 @@ val routePreferences = RoutePreferences().apply {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+RoutePreferences routePreferences = new RoutePreferences();
+routePreferences.setRouteType(ERouteType.Fastest);
+routePreferences.setAvoidTraffic(ETrafficAvoidance.Roadblocks);
+routePreferences.setTransportMode(ERouteTransportMode.Car);
+```
+
+</TabItem>
+</Tabs>
+
 Additional settings can be configured within the `RoutePreferences` object during route calculation, as long as they do not override or conflict with the required preferences mentioned above.
 
 #### Traffic
 
-For the callbacks to be triggered, traffic needs to be present of the route on which the navigation is active. 
+For the callbacks to be triggered, traffic needs to be present of the route on which the navigation is active.
 
 #### Significant time gain
 
@@ -51,6 +66,9 @@ The `startSimulation` and `startNavigation` methods provided by the `NavigationS
 - `onBetterRouteRejected` : Triggered when no suitable alternative route is found during the better route check.
 
 It is the responsibility of the API user to manage the recommended route. The navigation service does not automatically switch to the better route, requiring explicit handling and implementation by the user.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val navigationListener = NavigationListener.create(
     onBetterRouteDetected = { route, travelTime, delay, timeGain ->
@@ -71,6 +89,32 @@ navigationService.startSimulation(
     progressListener
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+NavigationListener navigationListener = NavigationListener.create(
+    /* onBetterRouteDetected */ (route, travelTime, delay, timeGain) -> {
+        Log.d("Navigation", "A better route has been detected - total travel time: " + travelTime + "s, traffic delay on the better route: " + delay + "s, time gain from current route: " + timeGain + "s");
+        // Do something with the route ...
+    },
+    /* onBetterRouteInvalidated */ () -> {
+        Log.d("Navigation", "The previously found better route is no longer valid");
+    },
+    /* onBetterRouteRejected */ (error) -> {
+        Log.d("Navigation", "The check for better route failed with reason: " + error);
+    }
+);
+
+navigationService.startSimulation(
+    route,
+    navigationListener,
+    progressListener
+);
+```
+
+</TabItem>
+</Tabs>
 
 ## Force the check for better route
 

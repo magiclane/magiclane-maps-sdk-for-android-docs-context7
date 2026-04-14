@@ -5,13 +5,16 @@ title: Styling
 
 # Styling
 
-The appearance of the map can be tailored by applying different styles. You can either download a predefined map style using the ``ContentStore`` class, which offers a variety of ready-to-use styles, or create a custom style using [Magic Lane Map Studio](https://developer.magiclane.com/documentation/OnlineStudio/guide_creating_a_style.html) which you can download and configure. In this guide, we’ll explore both methods in detail.
+The appearance of the map can be tailored by applying different styles. You can either download a predefined map style using the ``ContentStore`` class, which offers a variety of ready-to-use styles, or create a custom style using [Magic Lane Map Studio](https://developer.magiclane.com/documentation/OnlineStudio/guide_creating_a_style.html) which you can download and configure. In this guide, we'll explore both methods in detail.
 
 ## Apply predefined styles
 
-To apply a predefined map style, it must first be downloaded, as it is not loaded into memory by default. As mentioned earlier, this can be achieved using the ``ContentStore`` class. To begin, we’ll retrieve a list of all available styles for preview purposes and then proceed to download the ones we wish to use.
+To apply a predefined map style, it must first be downloaded, as it is not loaded into memory by default. As mentioned earlier, this can be achieved using the ``ContentStore`` class. To begin, we'll retrieve a list of all available styles for preview purposes and then proceed to download the ones we wish to use.
 
-Here’s how you can get previews of the available map styles, represented as a ``List<ContentStoreItem>``, with the following code:
+Here's how you can get previews of the available map styles, represented as a ``List<ContentStoreItem>``, with the following code:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 fun getStyles() {
     val contentStore = ContentStore()
@@ -28,6 +31,28 @@ fun getStyles() {
     )
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+void getStyles() {
+    ContentStore contentStore = new ContentStore();
+    contentStore.asyncGetStoreContentList(
+        EContentType.ViewStyleLowRes,
+        (items, error, hint) -> {
+            if (error == ErrorCode.NoError && !items.isEmpty()) {
+                for (ContentStoreItem item : items) {
+                    stylesList.add(item);
+                }
+                // Clear any previous messages
+            }
+        }
+    );
+}
+```
+
+</TabItem>
+</Tabs>
 
 Method ``asyncGetStoreContentList`` can be used to obtain other content such as car models, road maps, tts voices and more.
 
@@ -80,10 +105,13 @@ A ``ContentStoreItem`` has the following attributes/methods:
 Keep in mind that certain attributes may not apply to specific types of ``ContentStoreItem``. For instance, the ``countryCodes`` attribute will not provide meaningful data for a ``EContentType.ViewStyleLowRes``, as styles are not associated with any particular country.
 
 Downloading a map style is done by calling ``ContentStoreItem.asyncDownload()`` as shown below:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 private suspend fun downloadStyle(style: ContentStoreItem): Boolean {
     isDownloadingStyle = true
-    
+
     return suspendCoroutine { continuation ->
         style.asyncDownload({ error ->
             if (error != ErrorCode.NoError) {
@@ -103,7 +131,36 @@ private suspend fun downloadStyle(style: ContentStoreItem): Boolean {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+private void downloadStyle(ContentStoreItem style, DownloadCallback callback) {
+    isDownloadingStyle = true;
+
+    style.asyncDownload(error -> {
+        if (error != ErrorCode.NoError) {
+            // An error was encountered during download
+            isDownloadingStyle = false;
+            callback.onResult(false);
+            return;
+        }
+        // Download was successful
+        isDownloadingStyle = false;
+        callback.onResult(true);
+    }, progress -> {
+        // Gets called every time download progresses with a value between [0, 100]
+        Log.d("StyleDownload", "progress: " + progress);
+    }, true); // allowChargedNetworks
+}
+```
+
+</TabItem>
+</Tabs>
+
 Now, all that is left to do is applying the downloaded style by using ``MapViewPreferences.setMapStyleByPath(path)`` called with the filename, which contains the path:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -113,7 +170,26 @@ val filename = currentStyle.fileName
 mapView?.preferences?.setMapStyleByPath(filename)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+String filename = currentStyle.getFileName();
+if (mapView != null && mapView.getPreferences() != null) {
+    mapView.getPreferences().setMapStyleByPath(filename);
+}
+```
+
+</TabItem>
+</Tabs>
+
 To wrap things up, this is the code that incorporates all steps:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 if (stylesList.isEmpty()) {
     showMessage("The map styles are loading.")
@@ -139,23 +215,83 @@ val filename = currentStyle.fileName
 mapView?.preferences?.setMapStyleByPath(filename)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+if (stylesList.isEmpty()) {
+    showMessage("The map styles are loading.");
+    getStyles();
+    return;
+}
+
+int indexOfNextStyle;
+if (indexOfCurrentStyle >= stylesList.size() - 1) {
+    indexOfNextStyle = 0;
+} else {
+    indexOfNextStyle = indexOfCurrentStyle + 1;
+}
+ContentStoreItem currentStyle = stylesList.get(indexOfNextStyle);
+
+if (!currentStyle.isCompleted()) {
+    downloadStyle(currentStyle, didDownloadSuccessfully -> {
+        if (!didDownloadSuccessfully) return;
+
+        indexOfCurrentStyle = indexOfNextStyle;
+
+        String filename = currentStyle.getFileName();
+        if (mapView != null && mapView.getPreferences() != null) {
+            mapView.getPreferences().setMapStyleByPath(filename);
+        }
+    });
+    return;
+}
+
+indexOfCurrentStyle = indexOfNextStyle;
+
+String filename = currentStyle.getFileName();
+if (mapView != null && mapView.getPreferences() != null) {
+    mapView.getPreferences().setMapStyleByPath(filename);
+}
+```
+
+</TabItem>
+</Tabs>
+
 Map styles can be set by using ``MapViewPreferences.setMapStyleByContentStoreItem()`` or ``MapViewPreferences.setMapStyleById()``.
 
 - ``MapViewPreferences.setMapStyleByContentStoreItem()`` takes as parameter the ``ContentStoreItem`` which needs to be of type ``EContentType.ViewStyleHighRes`` or ``EContentType.ViewStyleLowRes``
 
 - ``MapViewPreferences.setMapStyleById()`` takes as parameter the unique id of the ``ContentStoreItem``, obtained by calling ``ContentStoreItem.id``
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 mapView?.preferences?.setMapStyleByContentStoreItem(currentStyle)
 mapView?.preferences?.setMapStyleById(currentStyle.id)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+if (mapView != null && mapView.getPreferences() != null) {
+    mapView.getPreferences().setMapStyleByContentStoreItem(currentStyle);
+    mapView.getPreferences().setMapStyleById(currentStyle.getId());
+}
+```
+
+</TabItem>
+</Tabs>
+
 ## Apply custom styles
 
 A custom map style can be created in [Magic Lane Map Studio](https://developer.magiclane.com/documentation/OnlineStudio/guide_creating_a_style.html). By following the guide you'll end up with a .style file. This file will be loaded into application and applied as a style.
 
-We need to create an ``assets`` directory in the Android project (typically under ``src/main/assets``), where the .style file will be placed. 
+We need to create an ``assets`` directory in the Android project (typically under ``src/main/assets``), where the .style file will be placed.
 
 Loading the style into memory is done with the following code:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Method to load style and return it as bytes
 private fun loadStyle(): ByteArray {
@@ -165,7 +301,30 @@ private fun loadStyle(): ByteArray {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Method to load style and return it as bytes
+private byte[] loadStyle() throws IOException {
+    // Load style from assets directory
+    InputStream inputStream = getAssets().open("Basic_1_Oldtime-1_21_656.style");
+    ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+    byte[] data = new byte[1024];
+    int bytesRead;
+    while ((bytesRead = inputStream.read(data)) != -1) {
+        buffer.write(data, 0, bytesRead);
+    }
+    return buffer.toByteArray();
+}
+```
+
+</TabItem>
+</Tabs>
+
 Once the map style bytes are obtained, the style can be set by using ``MapViewPreferences.setMapStyleByDataBuffer(styleData)``:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -177,9 +336,30 @@ val dataBuffer = DataBuffer(styleData)
 mapView?.preferences?.setMapStyleByDataBuffer(dataBuffer, smoothTransition = true)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+byte[] styleData = loadStyle();
+DataBuffer dataBuffer = new DataBuffer(styleData);
+
+if (mapView != null && mapView.getPreferences() != null) {
+    mapView.getPreferences().setMapStyleByDataBuffer(dataBuffer, true); // smoothTransition
+}
+```
+
+</TabItem>
+</Tabs>
+
 A smooth transition can be enabled by passing the ``smoothTransition`` parameter of ``setMapStyleByDataBuffer`` as true.
 
 In order to have a map style already applied when creating a ``GemSurfaceView``, you can set the style immediately after the map view is created in the ``onDefaultMapViewCreated`` callback:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 gemSurfaceView.onDefaultMapViewCreated = { defaultMapView ->
     val styleData = loadStyle()
@@ -188,9 +368,27 @@ gemSurfaceView.onDefaultMapViewCreated = { defaultMapView ->
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+gemSurfaceView.setOnDefaultMapViewCreated(defaultMapView -> {
+    byte[] styleData = loadStyle();
+    DataBuffer dataBuffer = new DataBuffer(styleData);
+    if (defaultMapView.getPreferences() != null) {
+        defaultMapView.getPreferences().setMapStyleByDataBuffer(dataBuffer, false); // smoothTransition
+    }
+});
+```
+
+</TabItem>
+</Tabs>
+
 ## Get notified about style changes
 
 The user can be notified when the style changes by providing a callback using the `onMapStyleChanged` property from the `MapView`:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -200,6 +398,23 @@ mapView?.onMapStyleChanged = { styleId, stylePath ->
     Log.d("MapStyle", "The style with id $styleId and path $stylePath has been set.")
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+if (mapView != null) {
+    mapView.setOnMapStyleChanged((styleId, stylePath) -> {
+        Log.d("MapStyle", "The style with id " + styleId + " and path " + stylePath + " has been set.");
+    });
+}
+```
+
+</TabItem>
+</Tabs>
 
 The callback provides the following parameters:
 

@@ -11,7 +11,7 @@ The Maps SDK for Android delivers powerful mapping capabilities, enabling develo
 
 See the  [Code Implementation section from Create your first app guide](/guides/get-started/create-your-first-app#implement-the-application-code) for a complete example of displaying a basic map in your application.
 
-## GEMSurfaceView 
+## GEMSurfaceView
 
 The `GemSurfaceView` class is the primary component for displaying maps in an Android application. It extends `GLSurfaceView` and provides a complete OpenGL rendering surface for map display with built-in touch interaction handling.
 
@@ -76,6 +76,9 @@ You can configure `GemSurfaceView` behavior using XML attributes:
 | `releaseDefaultMapView()` | Releases only the default MapView while keeping the surface active |
 
 ### Usage Example
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // In your Activity or Fragment
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gemSurfaceView)
@@ -95,7 +98,34 @@ gemSurfaceView.onSdkInitSucceeded = {
 parentLayout.addView(gemSurfaceView)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// In your Activity or Fragment
+GemSurfaceView gemSurfaceView = findViewById(R.id.gemSurfaceView);
+
+// Configure callbacks
+gemSurfaceView.setOnDefaultMapViewCreated(mapView -> {
+    // Configure your map view
+    mapView.centerOnCoordinates(coordinates, zoomLevel);
+});
+
+gemSurfaceView.setOnSdkInitSucceeded(() -> {
+    // SDK is ready
+    Log.d("Map", "SDK initialized successfully");
+});
+
+// Add to your layout
+parentLayout.addView(gemSurfaceView);
+```
+
+</TabItem>
+</Tabs>
+
 ### Programmatic Creation
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val gemSurfaceView = GemSurfaceView(
     context = this,
@@ -106,4 +136,17 @@ val gemSurfaceView = GemSurfaceView(
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+GemSurfaceView gemSurfaceView = new GemSurfaceView(
+    this,
+    true,  // doCreateDefaultMapView
+    "your_sdk_token",
+    true,  // autoReleaseOnDetachedFromWindow
+    true   // postLambdasOnMain
+);
+```
 
+</TabItem>
+</Tabs>

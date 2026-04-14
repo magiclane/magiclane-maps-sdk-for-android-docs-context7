@@ -46,6 +46,9 @@ The auto-update behavior is different between the Magic Lane SDKs:
 ## Check for updates
 
 You can listen for map updates by registering a callback with `OffboardListener` to monitor the status of road map versions.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val contentStore = ContentStore()
 val errorCode = contentStore.checkForUpdate(EContentType.RoadMap)
@@ -57,6 +60,22 @@ if (errorCode == GemError.NoError) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentStore contentStore = new ContentStore();
+int errorCode = contentStore.checkForUpdate(EContentType.RoadMap);
+
+if (errorCode == GemError.NoError) {
+    // Check initiated successfully
+} else if (errorCode == GemError.ConnectionRequired) {
+    Log.e("Update", "No internet connection available");
+}
+```
+
+</TabItem>
+</Tabs>
+
 The `checkForUpdate` method returns:
 
 - `GemError.NoError` if the check has been initiated
@@ -66,6 +85,9 @@ The `checkForUpdate` method returns:
 - Other error codes for different failure scenarios
 
 You can monitor status changes through the `OffboardListener` callbacks:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 object : OffboardListener() {
     override fun onWorldwideRoadMapSupportStatus(state: EOffboardListenerStatus) {
@@ -84,12 +106,35 @@ object : OffboardListener() {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+new OffboardListener() {
+    @Override
+    public void onWorldwideRoadMapSupportStatus(EOffboardListenerStatus state) {
+        if (state == EOffboardListenerStatus.UpToDate) {
+            Log.i("Update", "Map version is up-to-date");
+        } else if (state == EOffboardListenerStatus.OldData) {
+            Log.i("Update", "New map version available - online operations still supported");
+        } else if (state == EOffboardListenerStatus.ExpiredData) {
+            Log.w("Update", "Map version expired - only offline operations available");
+        }
+    }
+};
+```
+
+</TabItem>
+</Tabs>
+
 ## Create content updater
 
 To update road maps or styles, you must create a `ContentUpdater` object. This object manages all operations related to the update process:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val contentStore = ContentStore()
-val (contentUpdater, creationError) = contentStore.createContentUpdater(EContentType.RoadMap) 
+val (contentUpdater, creationError) = contentStore.createContentUpdater(EContentType.RoadMap)
     ?: return
 
 if (creationError == GemError.NoError) {
@@ -101,6 +146,31 @@ if (creationError == GemError.NoError) {
     return
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentStore contentStore = new ContentStore();
+Pair<ContentUpdater, Integer> result = contentStore.createContentUpdater(EContentType.RoadMap);
+if (result == null) {
+    return;
+}
+
+ContentUpdater contentUpdater = result.first;
+int creationError = result.second;
+
+if (creationError == GemError.NoError) {
+    // ContentUpdater successfully created
+} else if (creationError == GemError.Exist) {
+    // A ContentUpdater for this type already exists, but it's still valid
+} else {
+    Log.e("Update", "Failed to create ContentUpdater: " + GemError.getMessage(creationError));
+    return;
+}
+```
+
+</TabItem>
+</Tabs>
 
 The `createContentUpdater` method returns a `Pair<ContentUpdater?, Int>` with:
 
@@ -117,6 +187,9 @@ The `createContentUpdater` method returns a `Pair<ContentUpdater?, Int>` with:
 ## Start the update
 
 In order to start the update process, call the `update` method from the `ContentUpdater` object:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val (contentUpdater, creationError) = contentStore.createContentUpdater(EContentType.RoadMap) ?: return
 
@@ -151,6 +224,44 @@ val errorCode = contentUpdater?.update(
     )
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+Pair<ContentUpdater, Integer> result = contentStore.createContentUpdater(EContentType.RoadMap);
+if (result == null) return;
+
+ContentUpdater contentUpdater = result.first;
+
+int errorCode = contentUpdater.update(
+    true,  // Allow updates on charged networks
+    ProgressListener.create(
+        () -> {
+            Log.d("Update", "Update process started");
+        },
+        (progress) -> {
+            Log.d("Update", "Update progress: " + progress + "/100");
+        },
+        (error, hint) -> {
+            if (error == GemError.NoError) {
+                Log.i("Update", "Update completed successfully");
+            } else if (error == GemError.InUse) {
+                Log.w("Update", "Update is already running");
+            } else if (error == GemError.NoDiskSpace) {
+                Log.e("Update", "Not enough disk space");
+            } else {
+                Log.e("Update", "Update failed: " + GemError.getMessage(error));
+            }
+        },
+        (status) -> {
+            Log.d("Update", "Status changed to: " + status);
+        }
+    )
+);
+```
+
+</TabItem>
+</Tabs>
 
 The `update` method accepts:
 
@@ -189,6 +300,9 @@ The `EContentUpdaterStatus` enum represents the current state of the update oper
 | `Error`                     | The update process encountered an error. |
 
 You can check the current status and progress:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val contentUpdater: ContentUpdater = // ...
 val status = contentUpdater.status
@@ -199,22 +313,40 @@ val isStarted = contentUpdater.isStarted()
 Log.d("Update", "Status: $status, Progress: $progress%, CanApply: $canApply")
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentUpdater contentUpdater = // ...
+EContentUpdaterStatus status = contentUpdater.getStatus();
+int progress = contentUpdater.getProgress();
+boolean canApply = contentUpdater.canApply();
+boolean isStarted = contentUpdater.isStarted();
+
+Log.d("Update", "Status: " + status + ", Progress: " + progress + "%, CanApply: " + canApply);
+```
+
+</TabItem>
+</Tabs>
+
 ## Apply the update
 
 Once the update status reaches `FullyReady` or `PartiallyReady`, you can apply it using the `apply()` method:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val contentUpdater: ContentUpdater = // ...
 
-if (contentUpdater.status == EContentUpdaterStatus.FullyReady || 
+if (contentUpdater.status == EContentUpdaterStatus.FullyReady ||
     contentUpdater.status == EContentUpdaterStatus.PartiallyReady) {
-    
+
     if (!contentUpdater.canApply()) {
         Log.e("Update", "Cannot apply update at this time")
         return
     }
-    
+
     val applyError = contentUpdater.apply()
-    
+
     when (applyError) {
         GemError.NoError -> {
             Log.i("Update", "Update applied successfully")
@@ -235,6 +367,38 @@ if (contentUpdater.status == EContentUpdaterStatus.FullyReady ||
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentUpdater contentUpdater = // ...
+
+if (contentUpdater.getStatus() == EContentUpdaterStatus.FullyReady ||
+    contentUpdater.getStatus() == EContentUpdaterStatus.PartiallyReady) {
+
+    if (!contentUpdater.canApply()) {
+        Log.e("Update", "Cannot apply update at this time");
+        return;
+    }
+
+    int applyError = contentUpdater.apply();
+
+    if (applyError == GemError.NoError) {
+        Log.i("Update", "Update applied successfully");
+    } else if (applyError == GemError.UpToDate) {
+        Log.i("Update", "Already up to date");
+    } else if (applyError == GemError.Invalidated) {
+        Log.e("Update", "Update was invalidated");
+    } else if (applyError == GemError.Io) {
+        Log.e("Update", "File system error during apply");
+    } else {
+        Log.e("Update", "Failed to apply: " + GemError.getMessage(applyError));
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 When the status is `PartiallyReady`, applying the update will:
 
 - Remove outdated items that were not fully downloaded
@@ -248,6 +412,9 @@ The `apply()` method returns an `Int` error code indicating the result of the op
 ## Resume a pending update
 
 The ContentUpdater supports operation resume between SDK running sessions. To check if there is a pending update:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val contentStore = ContentStore()
 val (contentUpdater, creationError) = contentStore.createContentUpdater(EContentType.RoadMap) ?: return
@@ -256,19 +423,55 @@ contentUpdater?.let { updater ->
     // Check if there's a pending update from a previous session
     if (updater.status != EContentUpdaterStatus.Idle) {
         Log.i("Update", "Found pending update with status: ${updater.status}")
-        
+
         // Resume the update
         updater.update(true, progressListener)
     }
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentStore contentStore = new ContentStore();
+Pair<ContentUpdater, Integer> result = contentStore.createContentUpdater(EContentType.RoadMap);
+if (result == null) return;
+
+ContentUpdater contentUpdater = result.first;
+
+if (contentUpdater != null) {
+    // Check if there's a pending update from a previous session
+    if (contentUpdater.getStatus() != EContentUpdaterStatus.Idle) {
+        Log.i("Update", "Found pending update with status: " + contentUpdater.getStatus());
+
+        // Resume the update
+        contentUpdater.update(true, progressListener);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 ## Cancel an update
 
 You can cancel an ongoing update operation:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val contentUpdater: ContentUpdater = // ...
 contentUpdater.cancel()
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ContentUpdater contentUpdater = // ...
+contentUpdater.cancel();
+```
+
+</TabItem>
+</Tabs>
 
 Canceling will stop the update process and return the ContentUpdater to an idle state.

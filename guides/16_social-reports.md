@@ -59,6 +59,9 @@ The following categories and subcategories are provided in the form of a hierarc
 ```
 
 The main categories and subcategories can be retrieved via the following snippet:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val overlayInfo = SocialOverlay.reportsOverlayInfo
 val categories = overlayInfo?.categories
@@ -66,13 +69,38 @@ val categories = overlayInfo?.categories
 categories?.forEach { category ->
     Log.d("SocialReports", "Category name: ${category.name}")
     Log.d("SocialReports", "Category id: ${category.uid}")
-    
+
     category.subcategories?.forEach { subCategory ->
         Log.d("SocialReports", "Subcategory name: ${subCategory.name}")
         Log.d("SocialReports", "Subcategory id: ${subCategory.uid}")
     }
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+OverlayInfo overlayInfo = SocialOverlay.getReportsOverlayInfo();
+List<OverlayCategory> categories = overlayInfo != null ? overlayInfo.getCategories() : null;
+
+if (categories != null) {
+    for (OverlayCategory category : categories) {
+        Log.d("SocialReports", "Category name: " + category.getName());
+        Log.d("SocialReports", "Category id: " + category.getUid());
+
+        List<OverlayCategory> subcategories = category.getSubcategories();
+        if (subcategories != null) {
+            for (OverlayCategory subCategory : subcategories) {
+                Log.d("SocialReports", "Subcategory name: " + subCategory.getName());
+                Log.d("SocialReports", "Subcategory id: " + subCategory.getUid());
+            }
+        }
+    }
+}
+```
+
+</TabItem>
+</Tabs>
 
 More details about the `OverlayCategory` class structure can be found in the [Overlay documentation](/guides/core/overlays).
 
@@ -83,6 +111,9 @@ Before uploading a social report, it must first be prepared. The `SocialOverlay`
 The `prepareReporting` method takes a category ID and uses the current user's location or a specified data source, while `prepareReportingWithCoordinates` accepts both a category ID and a `Coordinates` entity, enabling reporting from a different location. Those methods return an integer, called `prepareId` which is later passed to `report` method, in order to upload a social overlay item.
 
 The following code snippet performs prepare and report of a social overlay item:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get the reporting id (uses current position)
 val prepareIdOrError = SocialOverlay.prepareReporting()
@@ -116,11 +147,66 @@ val error = SocialOverlay.report(
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get the reporting id (uses current position)
+int prepareIdOrError = SocialOverlay.prepareReporting();
+
+if (prepareIdOrError <= 0) {
+    // Handle error
+    Log.e("SocialReports", "Prepare error: " + GemError.getMessage(prepareIdOrError));
+    return;
+}
+
+// Get the subcategory id
+OverlayInfo overlayInfo = SocialOverlay.getReportsOverlayInfo();
+if (overlayInfo == null) return;
+String countryISOCode = new MapDetails().getIsoCodeForCurrentPosition();
+if (countryISOCode == null) return;
+List<OverlayCategory> categories = overlayInfo.getCategories(countryISOCode);
+if (categories == null) return;
+OverlayCategory mainCategory = categories.get(0);
+List<OverlayCategory> subcategories = mainCategory.getSubcategories();
+if (subcategories == null) return;
+OverlayCategory subCategory = subcategories.get(0);
+
+// Create progress listener
+ProgressListener progressListener = ProgressListener.create(
+    (errorCode, hint) -> {
+        Log.d("SocialReports", "Report result error: " + GemError.getMessage(errorCode));
+    }
+);
+
+// Report
+int error = SocialOverlay.report(
+    prepareIdOrError,
+    subCategory.getUid(),
+    progressListener
+);
+```
+
+</TabItem>
+</Tabs>
+
 If you want to use a location from a specific data source, you can pass the data source to the `prepareReporting` method, as shown below:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Assuming 'ds' is an instance of a valid DataSource
 val prepareIdOrError = SocialOverlay.prepareReporting(dataSource = ds)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Assuming 'ds' is an instance of a valid DataSource
+int prepareIdOrError = SocialOverlay.prepareReporting(ds);
+```
+
+</TabItem>
+</Tabs>
 
 `prepareReporting` must be called with a `DataSource` whose position data is classified as **high accuracy** by the map-matching system (the only exception is the `Weather Hazard` category, `categId = 1536`, which does not require accurate positioning). If a high-accuracy data source is not provided, the method will return `GemError.notFound` and the report cannot be created.
 
@@ -159,6 +245,9 @@ These parameters are optional and can be omitted if not needed.
 ## Updating a Social Report
 
 In order to update an existing report's parameters the `SocialOverlay.updateReport(item, params, listener)` method can be used as shown below:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val overlays = mapView.cursorSelectionOverlayItems
 val overlayItem = overlays?.firstOrNull() ?: return
@@ -184,7 +273,45 @@ val error = SocialOverlay.updateReport(
 )
 ```
 
-The structure of the `ParameterList` object passed to the `updateReport` method should follow the structure returned by the `OverlayItem`'s `getPreviewData()`. The keys of the fields accepted can be found inside predefined overlay parameter constants. 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+List<OverlayItem> overlays = mapView.getCursorSelectionOverlayItems();
+if (overlays == null || overlays.isEmpty()) return;
+OverlayItem overlayItem = overlays.get(0);
+
+ParameterList params = overlayItem.getPreviewData();
+if (params == null) return;
+// Find and update specific parameters as needed
+Parameter locationParam = null;
+for (Parameter p : params) {
+    if ("location_address".equals(p.getKey())) {
+        locationParam = p;
+        break;
+    }
+}
+if (locationParam != null) {
+    Parameter updatedParam = new Parameter(locationParam.getKey(), "New address", locationParam.getName());
+    locationParam.assign(updatedParam);
+}
+
+ProgressListener progressListener = ProgressListener.create(
+    (errorCode, hint) -> {
+        Log.d("SocialReports", "Update result error: " + GemError.getMessage(errorCode));
+    }
+);
+
+int error = SocialOverlay.updateReport(
+    overlayItem,
+    params,
+    progressListener
+);
+```
+
+</TabItem>
+</Tabs>
+
+The structure of the `ParameterList` object passed to the `updateReport` method should follow the structure returned by the `OverlayItem`'s `getPreviewData()`. The keys of the fields accepted can be found inside predefined overlay parameter constants.
 
 The `updateReport` method might provide the following `GemError` values via the `onCompleted` callback:
 
@@ -235,6 +362,9 @@ Both `confirmReport` and `denyReport` will provide the following `GemError` valu
 ### Add comment
 
 Additionally, users can contribute comments to a reported event by calling `SocialOverlay.addComment`, as shown below:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val progressListener = ProgressListener.create(
     onCompleted = { errorCode, hint ->
@@ -248,6 +378,25 @@ val error = SocialOverlay.addComment(
     listener = progressListener
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ProgressListener progressListener = ProgressListener.create(
+    (errorCode, hint) -> {
+        Log.d("SocialReports", "Add comment result error: " + GemError.getMessage(errorCode));
+    }
+);
+
+int error = SocialOverlay.addComment(
+    overlayItem,
+    "This is a comment",
+    progressListener
+);
+```
+
+</TabItem>
+</Tabs>
 
 Added comments can be viewed within the `OverlayItem`'s preview data
 
@@ -266,6 +415,9 @@ The `addComment` method will provide the following `GemError` values on the `onC
 A user may be interested in tracking changes to a report - whether they made changes or not. For this purpose, the `SocialOverlayItemListener` class can be used.
 
 To create and register a listener for a specific `OverlayItem` report, refer to the following snippet:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val listener = SocialOverlayItemListener.create(
     onOverlayItemUpdated = { report ->
@@ -276,11 +428,38 @@ val listener = SocialOverlayItemListener.create(
 SocialOverlay.registerOverlayItemListener(overlayItem , listener)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+SocialOverlayItemListener listener = SocialOverlayItemListener.create(
+    report -> {
+        Log.d("SocialReports", "The report has been updated");
+    }
+);
+
+SocialOverlay.registerOverlayItemListener(overlayItem, listener);
+```
+
+</TabItem>
+</Tabs>
+
 The `registerOverlayItemListener` method does not return an error code. The registration happens directly without validation errors.
 
 In order to unregister the listener:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 SocialOverlay.unregisterOverlayItemListener(overlayItem, listener)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+SocialOverlay.unregisterOverlayItemListener(overlayItem, listener);
+```
+
+</TabItem>
+</Tabs>
 
 The `unregisterOverlayItemListener` method does not return an error code. The unregistration happens directly.

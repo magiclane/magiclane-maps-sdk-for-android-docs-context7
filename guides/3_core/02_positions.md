@@ -7,7 +7,7 @@ title: Positions
 
 The `PositionData` and `ImprovedPostionData` classes provide a comprehensive representation of geographical and movement data for GPS-based systems. They include details like coordinates, speed, altitude, direction, and accuracy, along with road-related metadata such as speed limits and modifiers. With robust support for position quality assessment and timestamped data, it is well-suited for navigation and sensor-driven applications.
 
-Do not confuse the `Coordinates` and `Position` classes. The `Coordinates` class represents geographic locations using latitude, longitude and altitude, and is widely used throughout the Maps SDK for Android. In contrast, the `PositionData` and `ImprovedPostionData` classes contain additional data from device sensors, and are primarily used to represent the user's location and movement details.
+Do not confuse `Coordinates` with `Position`. The `Coordinates` class represents a geographic location using latitude, longitude, and altitude, and is used widely throughout the SDK. In contrast, `PositionData` and `ImprovedPostionData` carry additional sensor data and are primarily used to represent the user's current location and movement.
 
 ## Instantiating Positions
 

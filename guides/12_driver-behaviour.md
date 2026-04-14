@@ -12,6 +12,9 @@ This data can be used to offer user feedback, identify unsafe habits, and assess
 ## Starting and Stopping Analysis
 
 To use the Driver Behaviour module, you first need to create a data source and then produce a `DriverBehaviour` instance using the factory method. The session is started using `startAnalysis()` and closed using `stopAnalysis()`, which returns a `DriverBehaviourAnalysis` instance representing the complete analysis.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val dataSource = DataSourceFactory.produceLive()
 val driverBehaviour = DriverBehaviour.produce(dataSource!!, useMapMatchedPosition = true)
@@ -36,11 +39,46 @@ if (result?.valid != true) {
 // processAnalysisResult(result)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+DataSource dataSource = DataSourceFactory.produceLive();
+DriverBehaviour driverBehaviour = DriverBehaviour.produce(dataSource, true);
+
+boolean started = false;
+if (driverBehaviour != null) {
+    started = driverBehaviour.startAnalysis();
+}
+
+if (!started) {
+    Log.e("DriverBehaviour", "Failed to start analysis");
+    return;
+}
+
+// ... after some driving
+
+DriverBehaviourAnalysis result = driverBehaviour.stopAnalysis();
+
+if (result == null || !result.getValid()) {
+    Log.w("DriverBehaviour", "The analysis is invalid and cannot be used");
+    return;
+}
+
+// Process the analysis result
+// processAnalysisResult(result);
+```
+
+</TabItem>
+</Tabs>
+
 All `DriverBehaviourAnalysis` instances expose a `valid` property to determine whether the analysis is valid. Always verify this property before accessing or relying on the data it contains.
 
 ##  Inspecting a Driving Session
 
 The result returned by `stopAnalysis()` (or via `lastAnalysis`) contains aggregate and detailed information on the trip:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 if (result?.valid != true) {
     Log.w("DriverBehaviour", "The analysis is invalid and cannot be used")
@@ -56,7 +94,30 @@ val totalElapsedTime = result.minutesTotalElapsed // Double
 val tailgatingTime = result.minutesTailgating // Double
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+if (result == null || !result.getValid()) {
+    Log.w("DriverBehaviour", "The analysis is invalid and cannot be used");
+    return;
+}
+
+Time startTime = result.getStartTime(); // Time object
+Time finishTime = result.getFinishTime(); // Time object
+double distance = result.getKilometersDriven(); // Double
+double drivingDuration = result.getMinutesDriven(); // Double
+double speedingTime = result.getMinutesSpeeding(); // Double
+double totalElapsedTime = result.getMinutesTotalElapsed(); // Double
+double tailgatingTime = result.getMinutesTailgating(); // Double
+```
+
+</TabItem>
+</Tabs>
+
 The session also includes risk scores:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val scores = result.drivingScores
 if (scores == null) {
@@ -76,11 +137,38 @@ val fatigue = scores.fatigueScore
 val overallScore = scores.aggregateScore
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+DrivingScores scores = result.getDrivingScores();
+if (scores == null) {
+    Log.w("DriverBehaviour", "No driving scores available");
+    return;
+}
+
+double speedRisk = scores.getSpeedAverageRiskScore();
+double speedVariableRisk = scores.getSpeedVariableRiskScore();
+double harshAccelerationRisk = scores.getHarshAccelerationScore();
+double brakingRisk = scores.getHarshBrakingScore();
+double swervingRisk = scores.getSwervingScore();
+double corneringRisk = scores.getCorneringScore();
+double tailgatingRisk = scores.getTailgatingScore();
+double ignoredSignsRisk = scores.getIgnoredStopSignsScore();
+double fatigue = scores.getFatigueScore();
+double overallScore = scores.getAggregateScore();
+```
+
+</TabItem>
+</Tabs>
+
 Each score ranges from 0 (unsafe) to 100 (safe). A score of -1 means invalid or unavailable.
 
 ## Inspecting Driving Events
 
 Use the `drivingEvents` property of the session result to access discrete driving incidents that were detected:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val events = result.drivingEvents
 events?.asArrayList()?.forEach { event ->
@@ -88,11 +176,31 @@ events?.asArrayList()?.forEach { event ->
     val latitude = event.latitudeDeg
     val longitude = event.longitudeDeg
     val eventType = event.eventType
-    
-    Log.d("DriverBehaviour", 
+
+    Log.d("DriverBehaviour",
         "Event at $latitude, $longitude at ${time?.asLong()} with type $eventType")
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+DrivingEventList events = result.getDrivingEvents();
+if (events != null) {
+    for (DrivingEvent event : events.asArrayList()) {
+        Time time = event.getTime();
+        double latitude = event.getLatitudeDeg();
+        double longitude = event.getLongitudeDeg();
+        EDrivingEvent eventType = event.getEventType();
+
+        Log.d("DriverBehaviour",
+            "Event at " + latitude + ", " + longitude + " at " + (time != null ? time.asLong() : 0) + " with type " + eventType);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
 
 Event types are defined by the `EDrivingEvent` enum:
 
@@ -114,23 +222,46 @@ Event types are defined by the `EDrivingEvent` enum:
 ## Real-time Feedback
 
 If the analysis is ongoing, you can fetch real-time scores using:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val instantScores = driverBehaviour?.instantaneousScores
 instantScores?.let { scores ->
     val currentSpeedRisk = scores.speedAverageRiskScore
     val currentBrakingRisk = scores.harshBrakingScore
     val currentOverallScore = scores.aggregateScore
-    
+
     // Use scores for real-time feedback
     updateUIWithScores(currentSpeedRisk, currentBrakingRisk, currentOverallScore)
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+DrivingScores instantScores = driverBehaviour != null ? driverBehaviour.getInstantaneousScores() : null;
+if (instantScores != null) {
+    double currentSpeedRisk = instantScores.getSpeedAverageRiskScore();
+    double currentBrakingRisk = instantScores.getHarshBrakingScore();
+    double currentOverallScore = instantScores.getAggregateScore();
+
+    // Use scores for real-time feedback
+    updateUIWithScores(currentSpeedRisk, currentBrakingRisk, currentOverallScore);
+}
+```
+
+</TabItem>
+</Tabs>
 
 These reflect the user's current behavior and are useful for immediate in-app feedback.
 
 ## Stop Analysis and Get Last Analysis
 
 To stop an ongoing analysis you can use:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val analysis = driverBehaviour?.stopAnalysis()
 if (analysis?.valid != true) {
@@ -142,7 +273,26 @@ if (analysis?.valid != true) {
 processCompletedAnalysis(analysis)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+DriverBehaviourAnalysis analysis = driverBehaviour != null ? driverBehaviour.stopAnalysis() : null;
+if (analysis == null || !analysis.getValid()) {
+    Log.w("DriverBehaviour", "No valid analysis available");
+    return;
+}
+
+// Process the completed analysis
+processCompletedAnalysis(analysis);
+```
+
+</TabItem>
+</Tabs>
+
 You can also retrieve the last completed analysis:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val lastAnalysis = driverBehaviour?.lastAnalysis
 if (lastAnalysis?.valid != true) {
@@ -154,9 +304,28 @@ if (lastAnalysis?.valid != true) {
 processLastAnalysis(lastAnalysis)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+DriverBehaviourAnalysis lastAnalysis = driverBehaviour != null ? driverBehaviour.getLastAnalysis() : null;
+if (lastAnalysis == null || !lastAnalysis.getValid()) {
+    Log.w("DriverBehaviour", "No valid analysis available");
+    return;
+}
+
+// Process the last analysis
+processLastAnalysis(lastAnalysis);
+```
+
+</TabItem>
+</Tabs>
+
 ## Retrieve Past Analyses
 
 All completed sessions are stored locally and accessible via:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val pastSessions = driverBehaviour?.allDriverBehaviourAnalyses
 pastSessions?.forEach { analysis ->
@@ -167,7 +336,27 @@ pastSessions?.forEach { analysis ->
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+List<DriverBehaviourAnalysis> pastSessions = driverBehaviour != null ? driverBehaviour.getAllDriverBehaviourAnalyses() : null;
+if (pastSessions != null) {
+    for (DriverBehaviourAnalysis analysis : pastSessions) {
+        if (analysis.getValid()) {
+            // Process each valid analysis
+            processAnalysis(analysis);
+        }
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 You can also obtain a combined analysis over a time interval:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val startTime = Time().apply {
     longValue = System.currentTimeMillis() - (7 * 24 * 60 * 60 * 1000) // 7 days ago
@@ -183,13 +372,35 @@ if (combined?.valid == true) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+Time startTime = new Time();
+startTime.setLongValue(System.currentTimeMillis() - (7L * 24 * 60 * 60 * 1000)); // 7 days ago
+
+Time endTime = new Time();
+endTime.setLongValue(System.currentTimeMillis()); // Now
+
+DriverBehaviourAnalysis combined = driverBehaviour != null ? driverBehaviour.getCombinedAnalysis(startTime, endTime) : null;
+if (combined != null && combined.getValid()) {
+    // Process combined analysis
+    processCombinedAnalysis(combined);
+}
+```
+
+</TabItem>
+</Tabs>
+
 ## Analyses Storage Location
 
-Driver behaviour analyses are stored locally on the device. Inside the app’s directory, a folder named **`DriverBehaviour`** is created (at the same level as `Data`).  
+Driver behaviour analyses are stored locally on the device. Inside the app's directory, a folder named **`DriverBehaviour`** is created (at the same level as `Data`).
 
 ## Data Cleanup
 
 To save space or comply with privacy policies, older sessions can be erased:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val thirtyDaysAgo = Time().apply {
     longValue = System.currentTimeMillis() - (30L * 24 * 60 * 60 * 1000) // 30 days ago
@@ -198,20 +409,55 @@ val thirtyDaysAgo = Time().apply {
 driverBehaviour?.eraseAnalysesOlderThan(thirtyDaysAgo)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+Time thirtyDaysAgo = new Time();
+thirtyDaysAgo.setLongValue(System.currentTimeMillis() - (30L * 24 * 60 * 60 * 1000)); // 30 days ago
+
+if (driverBehaviour != null) {
+    driverBehaviour.eraseAnalysesOlderThan(thirtyDaysAgo);
+}
+```
+
+</TabItem>
+</Tabs>
+
 Driver behaviour analysis requires a properly configured DataSource. Use `DataSourceFactory.produceLive()` to create a live data source for real-time position updates. To ensure reliable results, make sure to start and stop the analysis appropriately and avoid frequent interruptions or overlapping sessions.
 
 ## Memory Management
 
 Remember to properly release resources when done:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 driverBehaviour?.stopAnalysis()
 driverBehaviour?.release()
 dataSource?.release()
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+if (driverBehaviour != null) {
+    driverBehaviour.stopAnalysis();
+    driverBehaviour.release();
+}
+if (dataSource != null) {
+    dataSource.release();
+}
+```
+
+</TabItem>
+</Tabs>
+
 ## Background Location
 
 For driver behavior analysis while the app is in the background, ensure your app has the necessary location permissions:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 private fun requestPermissions(activity: Activity): Boolean {
     val permissions = arrayOf(
@@ -219,9 +465,24 @@ private fun requestPermissions(activity: Activity): Boolean {
         Manifest.permission.ACCESS_COARSE_LOCATION,
         Manifest.permission.ACCESS_BACKGROUND_LOCATION // For API 29+
     )
-    
+
     return PermissionsHelper.requestPermissions(REQUEST_PERMISSIONS, activity, permissions)
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+private boolean requestPermissions(Activity activity) {
+    String[] permissions = new String[]{
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_BACKGROUND_LOCATION // For API 29+
+    };
 
+    return PermissionsHelper.requestPermissions(REQUEST_PERMISSIONS, activity, permissions);
+}
+```
+
+</TabItem>
+</Tabs>

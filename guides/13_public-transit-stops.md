@@ -24,6 +24,9 @@ The structure of the public transport data is modeled after the [General Transit
 ## How It Works
 
 Set a cursor position on the map and query for public transport overlay items at that location. Each overlay item provides access to detailed stop information including agencies, routes, and trip schedules.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 mapView.onLongDown = { screenPosition ->
     // Set cursor position on the screen
@@ -37,7 +40,7 @@ mapView.onLongDown = { screenPosition ->
         if (overlayItem.overlayUid == ECommonOverlayId.PublicTransport.value) {
             // Get the preview extended data
             val previewDataList = GemList<Parameter>()
-            
+
             overlayItem.getPreviewExtendedData(
                 previewDataList,
                 ProgressListener.create(
@@ -55,6 +58,45 @@ mapView.onLongDown = { screenPosition ->
     }
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+mapView.setOnLongDown(screenPosition -> {
+    // Set cursor position on the screen
+    mapView.setCursorScreenPosition(screenPosition);
+
+    // Get the public transit overlay items at that position
+    List<OverlayItem> overlayItems = mapView.getCursorSelectionOverlayItems();
+
+    if (overlayItems != null) {
+        for (OverlayItem overlayItem : overlayItems) {
+            // Check if this is a public transit overlay
+            if (overlayItem.getOverlayUid() == ECommonOverlayId.PublicTransport.getValue()) {
+                // Get the preview extended data
+                GemList<Parameter> previewDataList = new GemList<>();
+
+                overlayItem.getPreviewExtendedData(
+                    previewDataList,
+                    ProgressListener.create(
+                        errorCode -> {
+                            if (errorCode == GemError.NoError) {
+                                // Process the public transit data
+                                for (Parameter parameter : previewDataList) {
+                                    Log.d("PT", parameter.getKey() + ": " + parameter.getValueString());
+                                }
+                            }
+                        }
+                    )
+                );
+            }
+        }
+    }
+});
+```
+
+</TabItem>
+</Tabs>
 
 You can also obtain public transit overlay items by performing an overlay search using `ECommonOverlayId.PublicTransport`. Once you retrieve the corresponding `OverlayItem`s, use their `getPreviewExtendedData` method to access the stop information.
 
@@ -75,6 +117,9 @@ There are two types of public transit stops on the map:
 The public transit data is provided as a list of `Parameter` objects. Each parameter contains a key-value pair representing different aspects of the transit stop information.
 
 ### Accessing Stop Information
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val previewDataList = GemList<Parameter>()
 
@@ -108,6 +153,41 @@ overlayItem.getPreviewExtendedData(
     )
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+GemList<Parameter> previewDataList = new GemList<>();
+
+overlayItem.getPreviewExtendedData(
+    previewDataList,
+    ProgressListener.create(
+        errorCode -> {
+            if (errorCode == GemError.NoError) {
+                for (Parameter parameter : previewDataList) {
+                    String key = parameter.getKey();
+                    if (key.equals(EPublicTransitOverlayParamsKeys.StopId.getValue())) {
+                        long stopId = parameter.getValueLong();
+                        Log.d("PT", "Stop ID: " + stopId);
+                    } else if (key.equals(EPublicTransitOverlayParamsKeys.StopName.getValue())) {
+                        String stopName = parameter.getValueString();
+                        Log.d("PT", "Stop Name: " + stopName);
+                    } else if (key.equals(EPublicTransitOverlayParamsKeys.AgencyId.getValue())) {
+                        long agencyId = parameter.getValueLong();
+                        Log.d("PT", "Agency ID: " + agencyId);
+                    } else if (key.equals(EPublicTransitOverlayParamsKeys.AgencyName.getValue())) {
+                        String agencyName = parameter.getValueString();
+                        Log.d("PT", "Agency Name: " + agencyName);
+                    }
+                }
+            }
+        }
+    )
+);
+```
+
+</TabItem>
+</Tabs>
 
 ## Parameter Keys
 
@@ -189,6 +269,9 @@ The `ERouteType` enum represents different types of public transport.
 | `Misc` | Miscellaneous. Includes other types of public transport not covered by the other categories. |
 
 ### Filtering by Route Type
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 previewDataList.forEach { parameter ->
     if (parameter.key == EPublicTransitOverlayParamsKeys.RouteType.value) {
@@ -203,6 +286,32 @@ previewDataList.forEach { parameter ->
     }
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+for (Parameter parameter : previewDataList) {
+    if (parameter.getKey().equals(EPublicTransitOverlayParamsKeys.RouteType.getValue())) {
+        int routeType = (int) parameter.getValueLong();
+        if (routeType == ERouteType.Bus.getValue()) {
+            Log.d("PT", "Bus route");
+        } else if (routeType == ERouteType.Underground.getValue()) {
+            Log.d("PT", "Underground route");
+        } else if (routeType == ERouteType.Railway.getValue()) {
+            Log.d("PT", "Railway route");
+        } else if (routeType == ERouteType.Tram.getValue()) {
+            Log.d("PT", "Tram route");
+        } else if (routeType == ERouteType.WaterTransport.getValue()) {
+            Log.d("PT", "Water transport route");
+        } else if (routeType == ERouteType.Misc.getValue()) {
+            Log.d("PT", "Miscellaneous route");
+        }
+    }
+}
+```
+
+</TabItem>
+</Tabs>
 
 ## Wheelchair Accessibility
 

@@ -110,6 +110,9 @@ Before computing a route, we need to specify some route options using the `Route
 | routeResultType                     | ERouteResultType         | ERouteResultType.Path                       | Type of route result (Path, Range) - read-only. |
 
 For **timestamp** usage with Public Transport routes, the SDK supports both automatic and manual timestamp setting. When `isAutomaticTimestamp()` returns true, the departure timestamp is set to the local time of the departing waypoint.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Set automatic timestamp (default behavior)
 routePreferences.setIsAutomaticTimestamp()
@@ -125,28 +128,74 @@ routePreferences.timestamp = customTime
 val isAutomatic = routePreferences.isAutomaticTimestamp()
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Set automatic timestamp (default behavior)
+routePreferences.setIsAutomaticTimestamp();
+
+// Set custom timestamp
+Time customTime = new Time();
+// Set your desired departure/arrival time
+customTime.setLocalTime(); // or set specific time values
+routePreferences.setTimestamp(customTime);
+
+// Check if automatic timestamp is enabled
+boolean isAutomatic = routePreferences.isAutomaticTimestamp();
+```
+
+</TabItem>
+</Tabs>
+
 ### Basic Usage Example
 
 A short example of how to configure basic route preferences for the fastest car route with terrain profile:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val routePreferences = RoutePreferences().apply {
     // Basic route configuration
     transportMode = ERouteTransportMode.Car
     routeType = ERouteType.Fastest
     resultDetails = ERouteResultDetails.Full
-    
+
     // Enable terrain profile calculation
     setBuildTerrainProfile(true, 5.0f) // 5m minimum elevation variation
-    
+
     // Avoid certain road types
     avoidMotorways = false
     avoidTollRoads = true
     avoidFerries = false
-    
+
     // Set traffic avoidance
     avoidTraffic = ETrafficAvoidance.All
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+RoutePreferences routePreferences = new RoutePreferences();
+// Basic route configuration
+routePreferences.setTransportMode(ERouteTransportMode.Car);
+routePreferences.setRouteType(ERouteType.Fastest);
+routePreferences.setResultDetails(ERouteResultDetails.Full);
+
+// Enable terrain profile calculation
+routePreferences.setBuildTerrainProfile(true, 5.0f); // 5m minimum elevation variation
+
+// Avoid certain road types
+routePreferences.setAvoidMotorways(false);
+routePreferences.setAvoidTollRoads(true);
+routePreferences.setAvoidFerries(false);
+
+// Set traffic avoidance
+routePreferences.setAvoidTraffic(ETrafficAvoidance.All);
+```
+
+</TabItem>
+</Tabs>
 
 ## Profiles structure
 
@@ -161,9 +210,12 @@ The available options are presented in the following table:
 | mass       | Int        | 0 - not considered in routing.   | Vehicle mass in kg.                                       |
 | maxSpeed   | Double     | 0.0 - not considered in routing. | Vehicle max speed in m/s.                                 |
 
-`EFuelType` can have the following values: `Petrol`, `Diesel`, `LPG` (liquid petroleum gas), `Electric`. 
+`EFuelType` can have the following values: `Petrol`, `Diesel`, `LPG` (liquid petroleum gas), `Electric`.
 
 By default, all fields except `fuelType` have default value 0, meaning they are not considered in the routing. `fuelType` by default is `EFuelType.Petrol`.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val carProfile = CarProfile(
     fuelType = EFuelType.Diesel,
@@ -171,6 +223,19 @@ val carProfile = CarProfile(
     maxSpeed = 50.0 // m/s
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+CarProfile carProfile = new CarProfile(
+    EFuelType.Diesel,
+    1500, // kg
+    50.0  // m/s
+);
+```
+
+</TabItem>
+</Tabs>
 
 ### Truck Profile
 
@@ -185,6 +250,9 @@ The available options are presented in the following table:
 | mass         | Int      | 0 - not considered in routing | Vehicle mass in kg.                                       |
 | maxSpeed     | Double   | 0.0 - not considered in routing | Vehicle max speed in m/s.                               |
 | width        | Int      | 0 - not considered in routing | Truck width in cm.                                        |
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val truckProfile = TruckProfile(
     massKg = 3000,
@@ -195,6 +263,22 @@ val truckProfile = TruckProfile(
     maxSpeedMs = 25.0
 )
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+TruckProfile truckProfile = new TruckProfile(
+    3000,   // massKg
+    350,    // heightCm
+    1200,   // lengthCm
+    250,    // widthCm
+    11000,  // axleLoadKg
+    25.0    // maxSpeedMs
+);
+```
+
+</TabItem>
+</Tabs>
 
 ### Electric Vehicle Profile
 
@@ -231,6 +315,9 @@ The available options are presented in the following table:
 | auxConsumptionNight    | Float             | 0.0 - default value is used | Bike auxiliary power consumption during night in Watts.             |
 | refSpeed               | Float             | 0.0 - default value is used | Reference speed in m/s.                                             |
 | ignoreLegalRestrictions| Boolean           | false                        | Ignore country-based legal restrictions related to e-bikes.          |
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val electricBikeProfile = ElectricBikeProfile(
     bikeType = EEBikeType.Pedelec,
@@ -246,9 +333,31 @@ val electricBikeProfile = ElectricBikeProfile(
 routePreferences.setBikeProfile(EBikeProfile.City, electricBikeProfile)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+ElectricBikeProfile electricBikeProfile = new ElectricBikeProfile(
+    EEBikeType.Pedelec,
+    25.0f,  // bikeMassKg
+    70.0f,  // bikerMassKg
+    10.0f,  // auxConsDayW
+    15.0f   // auxConsNightW
+);
+electricBikeProfile.setIgnoreLegalRestrictions(false);
+
+// Set bike profile with electric bike configuration
+routePreferences.setBikeProfile(EBikeProfile.City, electricBikeProfile);
+```
+
+</TabItem>
+</Tabs>
+
 ## Computing truck routes
 
 To compute routes for trucks we can write code like the following by initializing the `truckProfile` field of `RoutePreferences`:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Define the departure landmark
 val departureLandmark = Landmark().apply {
@@ -296,11 +405,65 @@ val routingService = RoutingService(
 val result = routingService.calculateRoute(waypoints)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Define the departure landmark
+Landmark departureLandmark = new Landmark();
+departureLandmark.setCoordinates(new Coordinates(48.87126, 2.33787));
+
+// Define the destination landmark
+Landmark destinationLandmark = new Landmark();
+destinationLandmark.setCoordinates(new Coordinates(51.4739, -0.0302));
+
+// Create truck profile
+TruckProfile truckProfile = new TruckProfile(
+    3000,   // massKg
+    180,    // heightCm
+    500,    // lengthCm
+    200,    // widthCm
+    1500,   // axleLoadKg
+    16.67   // maxSpeedMs (60 km/h)
+);
+
+// Define the route preferences with truck profile and lorry transport mode
+RoutePreferences routePreferences = new RoutePreferences();
+routePreferences.setTruckProfile(truckProfile);
+routePreferences.setTransportMode(ERouteTransportMode.Lorry); // <- This field is crucial
+
+// Create waypoints list
+ArrayList<Landmark> waypoints = new ArrayList<>();
+waypoints.add(departureLandmark);
+waypoints.add(destinationLandmark);
+
+// Create routing service and calculate route
+RoutingService routingService = new RoutingService(
+    routePreferences,
+    (routes, errorCode, hint) -> {
+        if (errorCode == GemError.Success) {
+            // Handle successful route calculation
+            System.out.println("Number of routes: " + routes.size());
+        } else {
+            // Handle error
+            System.out.println("Error calculating route: " + errorCode + " - " + hint);
+        }
+    }
+);
+
+int result = routingService.calculateRoute(waypoints);
+```
+
+</TabItem>
+</Tabs>
+
 ## Computing caravan routes
 
 Certain vehicles, such as caravans or trailers, may be restricted on some roads due to their size or weight, yet still permitted on roads where trucks are prohibited.
 
 To calculate routes for caravans or trailers, we can use the `truckProfile` field of `RoutePreferences` with the appropriate dimensions and weight.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Define the departure landmark
 val departureLandmark = Landmark().apply {
@@ -340,11 +503,59 @@ val routingService = RoutingService(
 val result = routingService.calculateRoute(waypoints)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Define the departure landmark
+Landmark departureLandmark = new Landmark();
+departureLandmark.setCoordinates(new Coordinates(48.87126, 2.33787));
+
+// Define the destination landmark
+Landmark destinationLandmark = new Landmark();
+destinationLandmark.setCoordinates(new Coordinates(51.4739, -0.0302));
+
+// Create caravan profile using TruckProfile
+TruckProfile caravanProfile = new TruckProfile(
+    0,      // massKg
+    180,    // heightCm
+    500,    // lengthCm
+    200,    // widthCm
+    1500,   // axleLoadKg
+    0.0     // maxSpeedMs
+);
+
+// Define the route preferences with caravan profile and car transport mode
+RoutePreferences routePreferences = new RoutePreferences();
+routePreferences.setTruckProfile(caravanProfile);
+routePreferences.setTransportMode(ERouteTransportMode.Car); // <- This field is crucial to distinguish caravan from truck
+
+// Create waypoints list
+ArrayList<Landmark> waypoints = new ArrayList<>();
+waypoints.add(departureLandmark);
+waypoints.add(destinationLandmark);
+
+// Create routing service and calculate route
+RoutingService routingService = new RoutingService(
+    routePreferences,
+    (routes, errorCode, hint) -> {
+        // Handle results
+    }
+);
+
+int result = routingService.calculateRoute(waypoints);
+```
+
+</TabItem>
+</Tabs>
+
 At least one of the fields `height`, `length`, `width` or `axleLoad` must be set to a non-zero value in order for the settings to be taken into account during routing. If all these fields are set to 0 then a normal car route will be calculated.
 
 ## Computing electric vehicle routes
 
 To compute routes for electric vehicles, you can use the `evProfile` field of `RoutePreferences`:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Create EV profile
 val evProfile = EVProfile().apply {
@@ -365,9 +576,35 @@ val routePreferences = RoutePreferences().apply {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Create EV profile
+EVProfile evProfile = new EVProfile();
+evProfile.setName("Tesla Model 3");
+evProfile.setDepartureSoc(0.8f);         // 80% charge at departure
+evProfile.setDestinationSoc(0.2f);       // Minimum 20% charge at destination
+evProfile.setBatteryCapacity(75000);     // 75 kWh in Wh
+evProfile.setVehicleRange(500000);       // 500 km in meters
+evProfile.setEfficiency(150);            // 150 Wh/km
+evProfile.setFastCharge(250);            // 250 km per hour charging
+evProfile.setPorts(EEVChargingConnector.Type2.getValue() | EEVChargingConnector.CSS2.getValue());
+
+// Define the route preferences with EV profile
+RoutePreferences routePreferences = new RoutePreferences();
+routePreferences.setEvProfile(evProfile);
+routePreferences.setTransportMode(ERouteTransportMode.Car);
+```
+
+</TabItem>
+</Tabs>
+
 ## Setting departure heading
 
 You can specify a departure heading to influence the initial direction of the route:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val routePreferences = RoutePreferences().apply {
     // Set departure heading to 45 degrees with 25 degrees accuracy
@@ -375,27 +612,58 @@ val routePreferences = RoutePreferences().apply {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+RoutePreferences routePreferences = new RoutePreferences();
+// Set departure heading to 45 degrees with 25 degrees accuracy
+routePreferences.setDepartureHeading(45.0, 25.0);
+```
+
+</TabItem>
+</Tabs>
+
 ## Building terrain profile and connections
 
 To get detailed terrain information and route connections:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val routePreferences = RoutePreferences().apply {
     // Enable terrain profile with minimum elevation variation
     setBuildTerrainProfile(true, 5.0f) // 5 meters minimum variation
-    
+
     // Enable route connections with maximum connection length
     setBuildConnections(true, 1000) // 1000 meters max connection length
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+RoutePreferences routePreferences = new RoutePreferences();
+// Enable terrain profile with minimum elevation variation
+routePreferences.setBuildTerrainProfile(true, 5.0f); // 5 meters minimum variation
+
+// Enable route connections with maximum connection length
+routePreferences.setBuildConnections(true, 1000); // 1000 meters max connection length
+```
+
+</TabItem>
+</Tabs>
+
 ## Working with route ranges (Isochrones)
 
 To calculate isochrone areas (reachable areas within specific time/distance):
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val routePreferences = RoutePreferences().apply {
     transportMode = ERouteTransportMode.Car
     routeType = ERouteType.Fastest
-    
+
     // Set route ranges for isochrone calculation
     // For fastest routes: values are in seconds
     // For shortest routes: values are in meters
@@ -404,9 +672,29 @@ val routePreferences = RoutePreferences().apply {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+RoutePreferences routePreferences = new RoutePreferences();
+routePreferences.setTransportMode(ERouteTransportMode.Car);
+routePreferences.setRouteType(ERouteType.Fastest);
+
+// Set route ranges for isochrone calculation
+// For fastest routes: values are in seconds
+// For shortest routes: values are in meters
+ArrayList<Integer> ranges = new ArrayList<>(Arrays.asList(300, 600, 900)); // 5, 10, 15 minutes
+routePreferences.setRouteRanges(ranges, 80); // 80% quality
+```
+
+</TabItem>
+</Tabs>
+
 ## Public Transport routing
 
 For public transport routes, you can configure specific PT preferences:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val routePreferences = RoutePreferences().apply {
     transportMode = ERouteTransportMode.Public
@@ -417,12 +705,35 @@ val routePreferences = RoutePreferences().apply {
     maximumWalkDistance = 1000  // 1 km
     useWheelchair = true
     useBikes = false
-    
+
     // Set route type preferences (combine multiple types with bitwise OR)
-    routeTypePreferences = EPTRouteTypePreference.Bus.value or 
+    routeTypePreferences = EPTRouteTypePreference.Bus.value or
                           EPTRouteTypePreference.Underground.value
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+RoutePreferences routePreferences = new RoutePreferences();
+routePreferences.setTransportMode(ERouteTransportMode.Public);
+routePreferences.setAlgorithmType(EPTAlgorithmType.Departure);
+routePreferences.setSortingStrategy(EPTSortingStrategy.BestTime);
+routePreferences.setMinimumTransferTimeInMinutes(2);
+routePreferences.setMaximumTransferTimeInMinutes(240);
+routePreferences.setMaximumWalkDistance(1000);  // 1 km
+routePreferences.setUseWheelchair(true);
+routePreferences.setUseBikes(false);
+
+// Set route type preferences (combine multiple types with bitwise OR)
+routePreferences.setRouteTypePreferences(
+    EPTRouteTypePreference.Bus.getValue() |
+    EPTRouteTypePreference.Underground.getValue()
+);
+```
+
+</TabItem>
+</Tabs>
 
 ## Calculate round trips
 
@@ -462,6 +773,9 @@ Configure roundtrips using **RoundTripParameters**:
 ### Create a round trip route
 
 Set `roundTripParameters` in **RoutePreferences** with a non-zero `range` value:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Define the departure landmark
 val departureLandmark = Landmark().apply {
@@ -499,5 +813,47 @@ val routingService = RoutingService(
 val waypoints = arrayListOf(departureLandmark)
 val result = routingService.calculateRoute(waypoints)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Define the departure landmark
+Landmark departureLandmark = new Landmark();
+departureLandmark.setCoordinates(new Coordinates(48.85682, 2.34375));
+
+// Define round trip preferences
+RoundTripParameters tripPreferences = new RoundTripParameters(
+    5000,
+    ERangeType.DistanceBased,
+    0  // 0 for random generation, other values for deterministic results
+);
+
+// Define route preferences to include round trip parameters
+RoutePreferences routePreferences = new RoutePreferences();
+routePreferences.setTransportMode(ERouteTransportMode.Bicycle);
+routePreferences.setRoundTripParameters(tripPreferences);
+
+// Create routing service and calculate round trip route
+// Use only the departure landmark - additional waypoints are ignored
+RoutingService routingService = new RoutingService(
+    routePreferences,
+    (routes, errorCode, hint) -> {
+        if (errorCode == GemError.Success) {
+            // Handle successful round trip calculation
+            System.out.println("Number of routes: " + routes.size());
+        } else {
+            // Handle error
+            System.out.println("Error calculating round trip: " + errorCode + " - " + hint);
+        }
+    }
+);
+
+ArrayList<Landmark> waypoints = new ArrayList<>();
+waypoints.add(departureLandmark);
+int result = routingService.calculateRoute(waypoints);
+```
+
+</TabItem>
+</Tabs>
 
 If more than one waypoint is provided in a round trip calculation, only the first is considered; others are ignored.

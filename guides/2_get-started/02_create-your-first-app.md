@@ -70,6 +70,9 @@ Let's create a simple app that initializes the SDK engine and displays a map.
 ### For Android Views project structure
 
  Create a new empty Activity named `MainActivity.kt`. Right click on the package name from the Project window then select ``New > Activity > Empty Views Activity``. Replace its content with the following code:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 package com.example.magiclanehellomap
 
@@ -112,6 +115,60 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+package com.example.magiclanehellomap;
+
+import android.os.Bundle;
+import android.widget.Toast;
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import com.magiclane.sdk.core.GemSdk;
+import com.magiclane.sdk.core.SdkSettings;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            WindowInsetsCompat.Type.InsetsType systemBars = WindowInsetsCompat.Type.systemBars();
+            v.setPadding(
+                insets.getInsets(systemBars).left,
+                insets.getInsets(systemBars).top,
+                insets.getInsets(systemBars).right,
+                insets.getInsets(systemBars).bottom
+            );
+            return insets;
+        });
+        SdkSettings.setOnApiTokenRejected(() -> {
+            Toast.makeText(this, "TOKEN REJECTED", Toast.LENGTH_LONG).show();
+        });
+
+        if (!GemSdk.initSdkWithDefaults(this)) {
+            // The SDK initialization was not completed.
+            finish();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        // Release the SDK.
+        GemSdk.release();
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 In the above code, we initialize the SDK engine with default parameters using `GemSdk.initSdkWithDefaults(this)`. We also set up a callback to handle the case where the API token is rejected. Finally, we release the SDK in the `onDestroy` method.
 
 Replace the content ``of R.layout.activity_main`` with the following layout file `res/layout/activity_main.xml`:
@@ -130,8 +187,6 @@ Replace the content ``of R.layout.activity_main`` with the following layout file
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
 
- 
-
 In the above layout, we added a `GemSurfaceView` which is the view that will display the map.
 
  `GemSurfaceView` will initialize the SDK engine with default parameters if it is not already initialized.
@@ -149,6 +204,9 @@ In the `AndroidManifest.xml` you need to make the `MainActivity` the default act
 ### For Jetpack Compose project structure
 
 When you created the project using the `Empty Activity` template, a `MainActivity.kt` file was automatically created for you. Replace its content with the following code:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 package com.example.magiclanehellomap
 
@@ -191,6 +249,41 @@ fun GEMMap(modifier: Modifier = Modifier) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+package com.example.magiclanehellomap;
+
+import android.os.Bundle;
+import androidx.activity.ComponentActivity;
+import androidx.activity.EdgeToEdge;
+import com.magiclane.sdk.core.GemSdk;
+import com.magiclane.sdk.core.GemSurfaceView;
+
+// Note: Jetpack Compose is Kotlin-first. For Java, use the Android Views
+// approach with GemSurfaceView in an XML layout instead.
+// This example shows the Activity setup only.
+public class MainActivity extends ComponentActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        // For Java, use setContentView with an XML layout containing GemSurfaceView
+        setContentView(R.layout.activity_main);
+        if (!GemSdk.initSdkWithDefaults(this)) finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        GemSdk.release();
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
 The Composable function named `GEMMap` will display the map using `GemComposeView`.
 We initialize the SDK engine with default parameters and release the SDK in the `onDestroy` method.
 
@@ -198,7 +291,7 @@ We initialize the SDK engine with default parameters and release the SDK in the 
 
 ### Add necessary permissions and run the app
 
-Make sure you have the necessary permissions declared in you AndroidManifest file and internet connection to load the map tiles! 
+Make sure you have the necessary permissions declared in you AndroidManifest file and internet connection to load the map tiles!
 
 Add these network permissions to your `AndroidManifest.xml` file before the `<application>` tag in order to access the network:
 ```xml

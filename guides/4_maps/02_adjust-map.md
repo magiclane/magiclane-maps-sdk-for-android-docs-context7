@@ -28,6 +28,9 @@ The SDK enables a range of features, including zooming in and out, tilting the c
 The map viewport refers to the area displayed by the ``MapView``. Getting the current viewport provides a ``Rect`` object which consists of x, y (left and top) screen coordinates and width and height.
 
 The top left coordinate of the screen is represented by [0, 0] and bottom right [``viewport.width``, ``viewport.height``].
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -35,6 +38,19 @@ val mapView = gemSurfaceView.mapView
 
 val currentViewport = mapView?.viewport
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+Rect currentViewport = mapView != null ? mapView.getViewport() : null;
+```
+
+</TabItem>
+</Tabs>
 
 This viewport can be useful when you need to use methods such as ``centerOnRectArea``.
 
@@ -47,6 +63,9 @@ Map centering can be achieved using the ``centerOnCoordinates``, ``centerOnArea`
 ### Map centering on coordinates
 
 In order to center the [WGS](https://en.wikipedia.org/wiki/World_Geodetic_System) coordinates on the viewport coordinates you can use the ``centerOnCoordinates`` method like so:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -55,7 +74,25 @@ val mapView = gemSurfaceView.mapView
 mapView?.centerOnCoordinates(Coordinates(45.0, 25.0))
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+if (mapView != null) {
+    mapView.centerOnCoordinates(new Coordinates(45.0, 25.0));
+}
+```
+
+</TabItem>
+</Tabs>
+
 A linear animation can be incorporated while centering, as demonstrated below:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -67,6 +104,24 @@ mapView?.centerOnCoordinates(
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+if (mapView != null) {
+    mapView.centerOnCoordinates(
+        new Coordinates(52.14569, 1.0615),
+        new Animation(EAnimation.Linear, 2000)
+    );
+}
+```
+
+</TabItem>
+</Tabs>
+
 You can call the ``skipAnimation()`` method of ``MapView`` to bypass the animation. To check if an animation is in progress the ``isAnimationInProgress()`` method can be used. To check if the camera is moving (as a consequence of an animation or not), the ``isCameraMoving()`` method can be used.
 
 Do not confuse the ``zoomLevel`` with the ``slippyZoomLevel``. The ``slippyZoomLevel`` is a value linked with the tile system.
@@ -74,6 +129,9 @@ Do not confuse the ``zoomLevel`` with the ``slippyZoomLevel``. The ``slippyZoomL
 ### Converting between screen and WGS coordinates
 
 In order to convert a screen position to WGS coordinates, the ``MapView.transformScreenToWgs()`` method is used:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -86,9 +144,29 @@ coordsToCenter?.let {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+Coordinates coordsToCenter = mapView != null ? mapView.transformScreenToWgs(new Xy(pos.x, pos.y)) : null;
+
+if (coordsToCenter != null && mapView != null) {
+    mapView.centerOnCoordinates(coordsToCenter, 70);
+}
+```
+
+</TabItem>
+</Tabs>
+
 If the applied style includes elevation and terrain data is loaded, the ``transformScreenToWgs`` method returns ``Coordinates`` objects that include altitude.
 
 To convert WGS coordinates to screen coordinates, the ``MapView.transformWgsToScreen()`` method is used:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -98,6 +176,21 @@ val wgsCoordinates = Coordinates(8.0, 25.0)
 
 val screenPosition = mapView?.transformWgsToScreen(wgsCoordinates)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+Coordinates wgsCoordinates = new Coordinates(8.0, 25.0);
+
+Xy screenPosition = mapView != null ? mapView.transformWgsToScreen(wgsCoordinates) : null;
+```
+
+</TabItem>
+</Tabs>
 
 In order to convert a screen rectangle to a list of WGS geographic areas, use ``MapView.transformScreenToWgsListArea`` method.
 
@@ -110,6 +203,9 @@ To center on a different area of the viewport (not the cursor position), provide
 The ``xy`` parameter is defined in physical pixels.
 
 The following example demonstrates how to center the map at one-third of its height:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -125,11 +221,36 @@ mapView?.centerOnCoordinates(
 )
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+int physicalHeightPixels = mapView != null && mapView.getViewport() != null ? mapView.getViewport().getHeight() : 0;
+int physicalWidthPixels = mapView != null && mapView.getViewport() != null ? mapView.getViewport().getWidth() : 0;
+
+if (mapView != null) {
+    mapView.centerOnCoordinates(
+        new Coordinates(52.48209, -2.48888),
+        40, // zoomLevel
+        new Xy(physicalWidthPixels / 2, physicalHeightPixels / 3)
+    );
+}
+```
+
+</TabItem>
+</Tabs>
+
 More parameters such as ``animation``, ``mapAngle``, ``viewAngle`` and ``zoomLevel`` can be passed to the method in order to achieve a higher level of control.
 
 ### Map centering on area
 
 Centering can be done on a specific ``RectangleGeographicArea`` which consists of top left and bottom right coordinates.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -141,6 +262,25 @@ val area = RectangleGeographicArea(topLeftCoords, bottomRightCoords)
 
 mapView?.centerOnArea(area)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+Coordinates topLeftCoords = new Coordinates(44.93343, 25.09946);
+Coordinates bottomRightCoords = new Coordinates(44.93324, 25.09987);
+RectangleGeographicArea area = new RectangleGeographicArea(topLeftCoords, bottomRightCoords);
+
+if (mapView != null) {
+    mapView.centerOnArea(area);
+}
+```
+
+</TabItem>
+</Tabs>
 
 This will center the view on the geographic area ensuring the ``RectangleGeographicArea`` covers most of the viewport. For centering the geographic area on a particular coordinate of the viewport, the ``xy`` parameter, represented as an ``Xy`` should be provided.
 
@@ -155,6 +295,9 @@ Use the ``getOptimalRoutesCenterViewport`` and ``getOptimalHighlightCenterViewpo
 Centering on an area using padding can be done by altering the screen coordinates (in physical pixels) by adding/subtracting the padding value. Then a new ``RectangleGeographicArea`` object needs to be instantiated with the padded screen coordinates transformed into WGS coordinates using ``MapView.transformScreenToWgs(xy)``.
 
 The following code exemplifies the process:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -199,12 +342,66 @@ if (paddedTopLeftCoordinate != null && paddedBottomRightCoordinate != null) {
 }
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+// Getting the RectangleGeographicArea in which the route belongs
+RectangleGeographicArea routeArea = route.getGeographicArea();
+int paddingPixels = 200;
+
+// Getting the top left point screen coordinates in physical pixels
+Xy routeAreaTopLeftPoint = mapView != null ? mapView.transformWgsToScreen(routeArea.getTopLeft()) : null;
+
+// Adding padding by shifting point in the top left
+Xy topLeftPadded = null;
+if (routeAreaTopLeftPoint != null) {
+    topLeftPadded = new Xy(
+        routeAreaTopLeftPoint.x - paddingPixels,
+        routeAreaTopLeftPoint.y - paddingPixels
+    );
+}
+
+Xy routeAreaBottomRightPoint = mapView != null ? mapView.transformWgsToScreen(routeArea.getBottomRight()) : null;
+
+// Adding padding by shifting point downwards three times the padding
+Xy bottomRightPadded = null;
+if (routeAreaBottomRightPoint != null) {
+    bottomRightPadded = new Xy(
+        routeAreaBottomRightPoint.x + paddingPixels,
+        routeAreaBottomRightPoint.y + 3 * paddingPixels
+    );
+}
+
+// Converting points with padding to WGS coordinates
+Coordinates paddedTopLeftCoordinate = topLeftPadded != null && mapView != null ? mapView.transformScreenToWgs(topLeftPadded) : null;
+Coordinates paddedBottomRightCoordinate = bottomRightPadded != null && mapView != null ? mapView.transformScreenToWgs(bottomRightPadded) : null;
+
+if (paddedTopLeftCoordinate != null && paddedBottomRightCoordinate != null && mapView != null) {
+    mapView.centerOnArea(
+        new RectangleGeographicArea(
+            paddedTopLeftCoordinate,
+            paddedBottomRightCoordinate
+        )
+    );
+}
+```
+
+</TabItem>
+</Tabs>
+
 When applying padding, note that the height is measured in physical pixels. A conversion may be required depending on your use case.
 
 ## Map zoom
 
 To get the current zoom level use the ``zoomLevel`` property. A bigger value means the camera is closer to the terrain.
 Changing the zoom level is done through the ``setZoomLevel`` method of the ``MapView`` class in the following way:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -214,6 +411,22 @@ val zoomLevel = mapView?.zoomLevel
 mapView?.setZoomLevel(50)
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+Integer zoomLevel = mapView != null ? mapView.getZoomLevel() : null;
+if (mapView != null) {
+    mapView.setZoomLevel(50);
+}
+```
+
+</TabItem>
+</Tabs>
+
 The maximum allowed zoom level can be accessed via the ``maxZoomLevel`` property from the ``MapView`` class.
 In order to check if a particular zoom level can be applied, check if it's within the valid range.
 
@@ -221,6 +434,9 @@ In order to check if a particular zoom level can be applied, check if it's withi
 
 To get the current rotation angle of the map, use the ``rotationAngle`` property from the ``MapViewPreferences`` class.
 Changing the rotation angle is done through the ``rotationAngle`` setter of ``MapViewPreferences`` like so:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -229,6 +445,22 @@ val mapView = gemSurfaceView.mapView
 val rotationAngle = mapView?.preferences?.rotationAngle ?: 0.0
 mapView?.preferences?.rotationAngle = 45.0
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+double rotationAngle = mapView != null && mapView.getPreferences() != null ? mapView.getPreferences().getRotationAngle() : 0.0;
+if (mapView != null && mapView.getPreferences() != null) {
+    mapView.getPreferences().setRotationAngle(45.0);
+}
+```
+
+</TabItem>
+</Tabs>
 
 The provided value needs to be between 0 and 360.
 By default, the camera has a rotation angle value of 0 degrees corresponding to the north-up alignment.
@@ -241,6 +473,9 @@ The camera can transform the flat 2D map into a 3D perspective, allowing you to 
 In addition to adjusting the camera's view angle, you can modify its tilt angle. The ``tiltAngle`` is defined as the complement of the ``viewAngle``, calculated as ``tiltAngle = 90-viewAngle``
 
 In order to change the view angle of camera you need to access the ``preferences`` field of ``MapView`` like so:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -249,6 +484,22 @@ val mapView = gemSurfaceView.mapView
 val viewAngle = mapView?.preferences?.viewAngle ?: 30
 mapView?.preferences?.setViewAngle(45)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+int viewAngle = mapView != null && mapView.getPreferences() != null ? mapView.getPreferences().getViewAngle() : 30;
+if (mapView != null && mapView.getPreferences() != null) {
+    mapView.getPreferences().setViewAngle(45);
+}
+```
+
+</TabItem>
+</Tabs>
 
 To adjust the camera's perspective dynamically, you can utilize both the ``tiltAngle`` and ``viewAngle`` properties.
 
@@ -259,6 +510,9 @@ Keep in mind that adjusting the rotation value produces different outcomes depen
 ## Map perspective
 
 Map perspective can be either two dimensional or three dimensional and can also be set by using ``MapViewPreferences`` method ``setMapViewPerspective``:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -267,6 +521,22 @@ val mapView = gemSurfaceView.mapView
 val perspective = mapView?.preferences?.mapViewPerspective ?: EMapViewPerspective.ThreeDimensional
 mapView?.preferences?.setMapViewPerspective(EMapViewPerspective.ThreeDimensional)
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+EMapViewPerspective perspective = mapView != null && mapView.getPreferences() != null ? mapView.getPreferences().getMapViewPerspective() : EMapViewPerspective.ThreeDimensional;
+if (mapView != null && mapView.getPreferences() != null) {
+    mapView.getPreferences().setMapViewPerspective(EMapViewPerspective.ThreeDimensional);
+}
+```
+
+</TabItem>
+</Tabs>
 
 By default, the map perspective is three-dimensional.
 
@@ -287,6 +557,9 @@ Building visibility can be controlled using the ``buildingsVisibility`` property
 - ``EBuildingsVisibility.TwoDimensional``: Displays buildings as flat 2D polygons without height.
 
 - ``EBuildingsVisibility.ThreeDimensional``: Displays buildings as 3D polygons with height.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 // Get MapView from GemSurfaceView
 val gemSurfaceView = findViewById<GemSurfaceView>(R.id.gem_surface)
@@ -296,6 +569,22 @@ val visibility = mapView?.preferences?.buildingsVisibility ?: EBuildingsVisibili
 mapView?.preferences?.buildingsVisibility = EBuildingsVisibility.TwoDimensional
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+// Get MapView from GemSurfaceView
+GemSurfaceView gemSurfaceView = findViewById(R.id.gem_surface);
+MapView mapView = gemSurfaceView.getMapView();
+
+EBuildingsVisibility visibility = mapView != null && mapView.getPreferences() != null ? mapView.getPreferences().getBuildingsVisibility() : EBuildingsVisibility.Default;
+if (mapView != null && mapView.getPreferences() != null) {
+    mapView.getPreferences().setBuildingsVisibility(EBuildingsVisibility.TwoDimensional);
+}
+```
+
+</TabItem>
+</Tabs>
+
 Buildings become visible when the camera is zoomed in close to the ground. The 3D effect is most noticeable when viewed from a tilted angle.
 Note that the 3D buildings do not reflect realistic or accurate heights.
 
@@ -304,16 +593,42 @@ Note that the 3D buildings do not reflect realistic or accurate heights.
 The map camera object has properties and methods for position and orientation ensuring a high level of control over the map view.
 
 For storing a particular view the ``saveCameraState`` method can be used. This method returns a ``DataBuffer`` object and depending on the use case this can be stored inside a variable or serialized to a file.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val state = mapView.camera?.saveCameraState()
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+DataBuffer state = mapView.getCamera() != null ? mapView.getCamera().saveCameraState() : null;
+```
+
+</TabItem>
+</Tabs>
+
 Restoring a saved view can be done easily using the ``restoreCameraState`` method:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
-state?.let { 
+state?.let {
     mapView.camera?.restoreCameraState(it)
 }
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+if (state != null && mapView.getCamera() != null) {
+    mapView.getCamera().restoreCameraState(state);
+}
+```
+
+</TabItem>
+</Tabs>
 
 Alternatively the ``position`` and ``orientation`` can be stored and restored separately using the provided properties.
 
@@ -326,6 +641,9 @@ A map tile is a small, rectangular image or data chunk that represents a specifi
 ### Configuring the MapDownloaderService
 
 The service can be configured by setting specific maximum area size in square kilometers to download by using the ``maxSquareKm`` property:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val service = MapDownloaderService()
 
@@ -336,11 +654,29 @@ service.maxSquareKm = 100
 val updatedMaxSquareKm = service.maxSquareKm
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+MapDownloaderService service = new MapDownloaderService();
+
+// Set a new value
+service.setMaxSquareKm(100);
+
+// Verify the new value
+int updatedMaxSquareKm = service.getMaxSquareKm();
+```
+
+</TabItem>
+</Tabs>
+
 The larger the area, the more tiles can be downloaded, which can lead to increased memory usage. The default value is 1000 square kilometers.
 
 If the ``RectangleGeographicArea`` surface exceeds the ``maxSquareKm``, the ``MapDownloaderService`` will return ``GemError.OutOfRange``.
 
 Downloading tiles is done by calling the ``startDownload`` method of ``MapDownloaderService`` like so:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val service = MapDownloaderService()
 
@@ -361,6 +697,31 @@ service.startDownload(areas, object : ProgressListener() {
 })
 ```
 
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+MapDownloaderService service = new MapDownloaderService();
+
+service.setMaxSquareKm(300);
+
+ArrayList<RectangleGeographicArea> areas = new ArrayList<>();
+// Area in which the tiles will be downloaded that is under 300 square kilometers
+areas.add(new RectangleGeographicArea(
+    new Coordinates(67.69866, 24.81115),
+    new Coordinates(67.58326, 25.36093)
+));
+
+service.startDownload(areas, new ProgressListener() {
+    @Override
+    public void notifyComplete(ErrorCode errorCode, String hint) {
+        // Handle completion
+    }
+});
+```
+
+</TabItem>
+</Tabs>
+
 When tiles are downloaded, the ``notifyComplete`` callback is invoked with an ``ErrorCode`` parameter indicating the success or failure of the operation. If the download is successful, the error will be ``ErrorCode.Success``. Downloaded tiles are stored in the cache and can be used later for features such as viewing map content without requiring an internet connection.
 
 SearchService.search method will return an error when trying to search in a downloaded tiles area as it requires indexing, which is not available for downloaded tiles.
@@ -378,8 +739,20 @@ For full offline functionality, including search and navigation, refer to the [M
 ## Change map settings while following the current position
 
 The ``FollowPositionPreferences`` class provides more customization while the camera is in the follow position mode. To retrieve an instance, use the snippet below:
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
 ```kotlin
 val preferences = mapView.preferences?.followPositionPreferences
 ```
+
+</TabItem>
+<TabItem value="java" label="Java">
+```java
+FollowPositionPreferences preferences = mapView.getPreferences() != null ? mapView.getPreferences().getFollowPositionPreferences() : null;
+```
+
+</TabItem>
+</Tabs>
 
 See the [customize follow position settings guide](/guides/positioning/show-your-location-on-the-map#customize-follow-position-settings) for more details.
