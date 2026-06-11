@@ -39,7 +39,7 @@ Download both files and place them in your project. Each tool reads them differe
 
 1. Create a `.cursor` directory in your project root.
 2. Place `llms-full.txt` and `llms.txt` inside it.
-3. Open **Cursor Settings ? Rules** and add a new rule with type **Apply Intelligently**.
+3. Open **Cursor Settings → Rules** and add a new rule with type **Apply Intelligently**.
 4. Set the description to: *Use this rule whenever a question is asked about Magic Lane Maps SDK for Android.*
 5. Reference the files in the rule body. Cursor will automatically use them when relevant.
 

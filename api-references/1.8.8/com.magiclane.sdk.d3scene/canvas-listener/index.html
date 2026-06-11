@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>CanvasListener</title>
+    <link href="../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<link href="../../styles/custom.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../index.html" tabindex="1">
+                    Maps SDK for Android
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+1.8.8        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":SDK/main">androidJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":SDK/main"
+                                       data-filter=":SDK/main"/>
+                                <span class="checkbox--icon"></span>
+                                androidJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Maps SDK for Android
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="Maps SDK for Android::com.magiclane.sdk.d3scene/CanvasListener//PointingToDeclaration//895248609">
+  <div class="breadcrumbs"><a href="../../index.html">Maps SDK for Android</a><span class="delimiter">/</span><a href="../index.html">com.magiclane.sdk.d3scene</a><span class="delimiter">/</span><span class="current">CanvasListener</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Canvas</span><wbr></wbr><span><span>Listener</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="index.html">CanvasListener</a> : <a href="../../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><p class="paragraph">Canvas listener object</p><h4 class="tableheader">Inheritors</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../map-view-listener/index.html">MapViewListener</a></div></span></div><div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-1105491114%2FConstructors%2F895248609" anchor-label="CanvasListener" id="-1105491114%2FConstructors%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="canvas-listener.html"><span>Canvas</span><wbr></wbr><span><span>Listener</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1105491114%2FConstructors%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1206896592%2FProperties%2F895248609" anchor-label="address" id="1206896592%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/address.html"><span><span>address</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1206896592%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="../../com.magiclane.sdk.util/gem-native-obj/address.html">address</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Address of native referenced object. <a href="../../com.magiclane.sdk.util/nullptr.html">nullptr</a> if not referencing any native allocated object. Note native allocation will happen only once.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="663130296%2FFunctions%2F895248609" anchor-label="finalize" id="663130296%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/finalize.html"><span><span>finalize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="663130296%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/finalize.html"><span class="token function">finalize</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Overrides finalize that garbage collector will call when needed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2130470819%2FFunctions%2F895248609" anchor-label="isReference" id="2130470819%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/is-reference.html"><span>is</span><wbr></wbr><span><span>Reference</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2130470819%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/is-reference.html"><span class="token function">isReference</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if keeps a reference to a C++ SDK object False if keeps a C++ SDK object</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2116468049%2FFunctions%2F895248609" anchor-label="not" id="2116468049%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/not.html"><span><span>not</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2116468049%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/not.html"><span class="token function">not</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Checks if this object is valid.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1671057316%2FFunctions%2F895248609" anchor-label="onAllTouchesUp" id="-1671057316%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-all-touches-up.html"><span>on</span><wbr></wbr><span>All</span><wbr></wbr><span>Touches</span><wbr></wbr><span><span>Up</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1671057316%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-all-touches-up.html"><span class="token function">onAllTouchesUp</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Raw unprocessed detection of all pointers up from screen. Action where the last pointer goes up and no pointers are left on the screen.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1052610881%2FFunctions%2F895248609" anchor-label="onDoubleTouch" id="-1052610881%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-double-touch.html"><span>on</span><wbr></wbr><span>Double</span><wbr></wbr><span><span>Touch</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1052610881%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-double-touch.html"><span class="token function">onDoubleTouch</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pos<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Single pointer double touch event. A double touch event is defined as two consecutive touches within a preset time duration in milliseconds, and distance between the two touches has to be less than a preset distance in millimeters.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1900331965%2FFunctions%2F895248609" anchor-label="onLongDown" id="-1900331965%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-long-down.html"><span>on</span><wbr></wbr><span>Long</span><wbr></wbr><span><span>Down</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1900331965%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-long-down.html"><span class="token function">onLongDown</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pos<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Single pointer long touch event. A long touch event is defined as a pointer down longer than a preset time in milliseconds and then pointer up, and pointer movement has to be less than a preset distance in millimeters.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1345757599%2FFunctions%2F895248609" anchor-label="onMove" id="1345757599%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-move.html"><span>on</span><wbr></wbr><span><span>Move</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1345757599%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-move.html"><span class="token function">onMove</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Single pointer move event. A single pointer move event is defined as a pointer down, followed by a move, followed by a pointer up.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1940055889%2FFunctions%2F895248609" anchor-label="onPinch" id="-1940055889%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-pinch.html"><span>on</span><wbr></wbr><span><span>Pinch</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1940055889%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-pinch.html"><span class="token function">onPinch</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start1<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">start2<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">end1<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">end2<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">center<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Two pointers pinch event. A two pointers pinch event is defined as two pointers down, followed by moving one or both pointers toward or away from each other.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1920371375%2FFunctions%2F895248609" anchor-label="onPinchSwipe" id="1920371375%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-pinch-swipe.html"><span>on</span><wbr></wbr><span>Pinch</span><wbr></wbr><span><span>Swipe</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1920371375%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-pinch-swipe.html"><span class="token function">onPinchSwipe</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">centerPosInPix<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">zoomingSpeedInMMPerSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">, </span></span><span class="parameter ">rotatingSpeedInMMPerSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Two pointer rotating and zooming, or just zooming, swipe event.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1888291690%2FFunctions%2F895248609" anchor-label="onPointerDown" id="1888291690%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-pointer-down.html"><span>on</span><wbr></wbr><span>Pointer</span><wbr></wbr><span><span>Down</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1888291690%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-pointer-down.html"><span class="token function">onPointerDown</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">ptrId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">pos<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Touch handler events listener Raw unprocessed pointer down started - used to determine when one of the other processed actions start. Set pointer down flag indicating that action started! The flag is cleared by the actual action, such as OnPinch, when it starts.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="499919449%2FFunctions%2F895248609" anchor-label="onPointerMove" id="499919449%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-pointer-move.html"><span>on</span><wbr></wbr><span>Pointer</span><wbr></wbr><span><span>Move</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="499919449%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-pointer-move.html"><span class="token function">onPointerMove</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">ptrId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">pos<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Raw unprocessed pointer move</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="87749731%2FFunctions%2F895248609" anchor-label="onPointerUp" id="87749731%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-pointer-up.html"><span>on</span><wbr></wbr><span>Pointer</span><wbr></wbr><span><span>Up</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="87749731%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-pointer-up.html"><span class="token function">onPointerUp</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">ptrId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">pos<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Raw unprocessed pointer up</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1077244812%2FFunctions%2F895248609" anchor-label="onReady" id="-1077244812%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-ready.html"><span>on</span><wbr></wbr><span><span>Ready</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1077244812%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-ready.html"><span class="token function">onReady</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Called by the canvas / map view when is initialized and ready to be used</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="868360493%2FFunctions%2F895248609" anchor-label="onRender" id="868360493%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-render.html"><span>on</span><wbr></wbr><span><span>Render</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="868360493%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-render.html"><span class="token function">onRender</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Notifies user to render the canvas</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1826660849%2FFunctions%2F895248609" anchor-label="onShove" id="1826660849%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-shove.html"><span>on</span><wbr></wbr><span><span>Shove</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1826660849%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-shove.html"><span class="token function">onShove</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointersAngleDeg<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">, </span></span><span class="parameter ">initial<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Two pointers shove event. Two pointers move with distance between pointers and pointers angle remaining inside predefined thresholds.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1134884857%2FFunctions%2F895248609" anchor-label="onSwipe" id="-1134884857%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-swipe.html"><span>on</span><wbr></wbr><span><span>Swipe</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1134884857%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-swipe.html"><span class="token function">onSwipe</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">distX<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">distY<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">speedMMPerSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Single pointer swipe event. A single pointer swipe event is defined as a pointer down, followed by a swipe/fast move.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1298196912%2FFunctions%2F895248609" anchor-label="onTouch" id="-1298196912%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-touch.html"><span>on</span><wbr></wbr><span><span>Touch</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1298196912%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-touch.html"><span class="token function">onTouch</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pos<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Single pointer touch down event. A touch event is defined as a pointer down and up within a preset time in milliseconds, and pointer movement has to be less than a preset distance in millimeters.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1527637578%2FFunctions%2F895248609" anchor-label="onTouchMove" id="1527637578%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-touch-move.html"><span>on</span><wbr></wbr><span>Touch</span><wbr></wbr><span><span>Move</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1527637578%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-touch-move.html"><span class="token function">onTouchMove</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Single pointer touch move event. Touch move mode is enabled by performing a pointer touch immediately followed by a pointer down in same screen area, and then move.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-57125797%2FFunctions%2F895248609" anchor-label="onTouchPinch" id="-57125797%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-touch-pinch.html"><span>on</span><wbr></wbr><span>Touch</span><wbr></wbr><span><span>Pinch</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-57125797%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-touch-pinch.html"><span class="token function">onTouchPinch</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start1<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">start2<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">end1<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span></span><span class="parameter ">end2<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Two pointers touch pinch event. Two fingers touch mode is enabled by performing a single pointer touch immediately followed by two pointers down, with one of the pointers close to the previous touch.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1689485131%2FFunctions%2F895248609" anchor-label="onTwoDoubleTouches" id="-1689485131%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-two-double-touches.html"><span>on</span><wbr></wbr><span>Two</span><wbr></wbr><span>Double</span><wbr></wbr><span><span>Touches</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1689485131%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-two-double-touches.html"><span class="token function">onTwoDoubleTouches</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pos<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Two pointers double touch event. A two pointers double touch event is defined as two consecutive two-pointer touches from which the pointer ups are within a preset time in milliseconds.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="85622278%2FFunctions%2F895248609" anchor-label="onTwoTouches" id="85622278%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-two-touches.html"><span>on</span><wbr></wbr><span>Two</span><wbr></wbr><span><span>Touches</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="85622278%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-two-touches.html"><span class="token function">onTwoTouches</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pos<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/xy/index.html">Xy</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Two pointers touch event. A two pointers touch event is defined as two simultaneous touches from which the pointer ups are within a preset time in milliseconds.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1102276728%2FFunctions%2F895248609" anchor-label="onViewportResized" id="1102276728%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-viewport-resized.html"><span>on</span><wbr></wbr><span>Viewport</span><wbr></wbr><span><span>Resized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1102276728%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-viewport-resized.html"><span class="token function">onViewportResized</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">rect<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/rect/index.html">Rect</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Notifies that canvas was resized because of the screen resize</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2000480029%2FFunctions%2F895248609" anchor-label="release" id="2000480029%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/release.html"><span><span>release</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2000480029%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/release.html"><span class="token function">release</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Releases the native referenced value of this object if:</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Copyright (C) 2026 Magic Lane International B.V.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

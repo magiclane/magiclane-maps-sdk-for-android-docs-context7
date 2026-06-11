@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>MapCamera</title>
+    <link href="../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<link href="../../styles/custom.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../index.html" tabindex="1">
+                    Maps SDK for Android
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+1.8.8        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":SDK/main">androidJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":SDK/main"
+                                       data-filter=":SDK/main"/>
+                                <span class="checkbox--icon"></span>
+                                androidJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Maps SDK for Android
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="Maps SDK for Android::com.magiclane.sdk.d3scene/MapCamera//PointingToDeclaration//895248609">
+  <div class="breadcrumbs"><a href="../../index.html">Maps SDK for Android</a><span class="delimiter">/</span><a href="../index.html">com.magiclane.sdk.d3scene</a><span class="delimiter">/</span><span class="current">MapCamera</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Map</span><wbr></wbr><span><span>Camera</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">MapCamera</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="../../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><p class="paragraph">Map Camera object.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-1973833689%2FConstructors%2F895248609" anchor-label="MapCamera" id="-1973833689%2FConstructors%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-camera.html"><span>Map</span><wbr></wbr><span><span>Camera</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1973833689%2FConstructors%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1604157062%2FClasslikes%2F895248609" anchor-label="Companion" id="-1604157062%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1604157062%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="companion/index.html">Companion</a></div><div class="brief "><p class="paragraph">Map Camera companion</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1206896592%2FProperties%2F895248609" anchor-label="address" id="1206896592%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/address.html"><span><span>address</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1206896592%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="../../com.magiclane.sdk.util/gem-native-obj/address.html">address</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Address of native referenced object. <a href="../../com.magiclane.sdk.util/nullptr.html">nullptr</a> if not referencing any native allocated object. Note native allocation will happen only once.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="465739491%2FProperties%2F895248609" anchor-label="orientation" id="465739491%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="orientation.html"><span><span>orientation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="465739491%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="orientation.html">orientation</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple4d/index.html">Tuple4d</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Camera orientation (x,y,z,w)</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1650788222%2FProperties%2F895248609" anchor-label="position" id="1650788222%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="position.html"><span><span>position</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1650788222%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="position.html">position</a><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Camera position (x,y,z)</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1427879975%2FProperties%2F895248609" anchor-label="scene" id="1427879975%2FProperties%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scene.html"><span><span>scene</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1427879975%2FProperties%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="scene.html">scene</a><span class="token operator">: </span><a href="../map-scene/index.html">MapScene</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The parent scene</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="663130296%2FFunctions%2F895248609" anchor-label="finalize" id="663130296%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/finalize.html"><span><span>finalize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="663130296%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/finalize.html"><span class="token function">finalize</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Overrides finalize that garbage collector will call when needed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1659397218%2FFunctions%2F895248609" anchor-label="generatePositionAndOrientation" id="1659397218%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="generate-position-and-orientation.html"><span>generate</span><wbr></wbr><span>Position</span><wbr></wbr><span>And</span><wbr></wbr><span><span>Orientation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1659397218%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="generate-position-and-orientation.html"><span class="token function">generatePositionAndOrientation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">lonLatDegAltMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a><span class="token punctuation">, </span></span><span class="parameter ">resultPosition<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">resultOrientation<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple4d/index.html">Tuple4d</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Generate a position at lon,lat in degrees, with respect to surface of focused sphere, altitude in meters above sphere (sea level), oriented toward the center of the sphere, north up.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1984999542%2FFunctions%2F895248609" anchor-label="generatePositionAndOrientationRelativeToCenteredTarget" id="1984999542%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="generate-position-and-orientation-relative-to-centered-target.html"><span>generate</span><wbr></wbr><span>Position</span><wbr></wbr><span>And</span><wbr></wbr><span>Orientation</span><wbr></wbr><span>Relative</span><wbr></wbr><span>To</span><wbr></wbr><span>Centered</span><wbr></wbr><span><span>Target</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1984999542%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="generate-position-and-orientation-relative-to-centered-target.html"><span class="token function">generatePositionAndOrientationRelativeToCenteredTarget</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetLonLatDegAltMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a><span class="token punctuation">, </span></span><span class="parameter ">targetHeadingPitchRollDeg<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">cameraHeadingPitchDegDistanceMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">resultPosition<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">resultOrientation<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple4d/index.html">Tuple4d</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Generate a position and orientation relative to, and oriented toward/centered on, a target position which is relative to the focused sphere (orientation relative to target).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1183617737%2FFunctions%2F895248609" anchor-label="generatePositionAndOrientationRelativeToTarget" id="-1183617737%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="generate-position-and-orientation-relative-to-target.html"><span>generate</span><wbr></wbr><span>Position</span><wbr></wbr><span>And</span><wbr></wbr><span>Orientation</span><wbr></wbr><span>Relative</span><wbr></wbr><span>To</span><wbr></wbr><span><span>Target</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1183617737%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="generate-position-and-orientation-relative-to-target.html"><span class="token function">generatePositionAndOrientationRelativeToTarget</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetLonLatDegAltMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a><span class="token punctuation">, </span></span><span class="parameter ">targetHeadingPitchRollDeg<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">cameraHeadingPitchDegDistanceMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">cameraHeadingPitchRollDeg<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">resultPosition<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">resultOrientation<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple4d/index.html">Tuple4d</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Generate a position and orientation relative to a target position, looking in any direction relative to the direction toward the target, all in the coordinate system of the focused target.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1792509404%2FFunctions%2F895248609" anchor-label="generatePositionAndOrientationTargetCentered" id="-1792509404%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="generate-position-and-orientation-target-centered.html"><span>generate</span><wbr></wbr><span>Position</span><wbr></wbr><span>And</span><wbr></wbr><span>Orientation</span><wbr></wbr><span>Target</span><wbr></wbr><span><span>Centered</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1792509404%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="generate-position-and-orientation-target-centered.html"><span class="token function">generatePositionAndOrientationTargetCentered</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetLonLatDegAltMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a><span class="token punctuation">, </span></span><span class="parameter ">cameraHeadingPitchDegDistanceMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">resultPosition<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">resultOrientation<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple4d/index.html">Tuple4d</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Generate a position and orientation relative to, and oriented toward/centered on, a target position which is relative to the focused sphere (orientation relative to sphere).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1028690337%2FFunctions%2F895248609" anchor-label="generatePositionAndOrientationWithHeading" id="1028690337%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="generate-position-and-orientation-with-heading.html"><span>generate</span><wbr></wbr><span>Position</span><wbr></wbr><span>And</span><wbr></wbr><span>Orientation</span><wbr></wbr><span>With</span><wbr></wbr><span><span>Heading</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1028690337%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="generate-position-and-orientation-with-heading.html"><span class="token function">generatePositionAndOrientationWithHeading</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">lonLatDegAltMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a><span class="token punctuation">, </span></span><span class="parameter ">headingPitchRollDeg<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">resultPosition<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">resultOrientation<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple4d/index.html">Tuple4d</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Generate a position at lon,lat in degrees, with respect to surface of focused sphere, altitude in meters above sphere (sea level), oriented toward the specified heading, pitch and roll.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2130470819%2FFunctions%2F895248609" anchor-label="isReference" id="2130470819%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/is-reference.html"><span>is</span><wbr></wbr><span><span>Reference</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2130470819%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/is-reference.html"><span class="token function">isReference</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if keeps a reference to a C++ SDK object False if keeps a C++ SDK object</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2116468049%2FFunctions%2F895248609" anchor-label="not" id="2116468049%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/not.html"><span><span>not</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2116468049%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/not.html"><span class="token function">not</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Checks if this object is valid.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2000480029%2FFunctions%2F895248609" anchor-label="release" id="2000480029%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../com.magiclane.sdk.util/gem-native-obj/release.html"><span><span>release</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2000480029%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../com.magiclane.sdk.util/gem-native-obj/release.html"><span class="token function">release</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Releases the native referenced value of this object if:</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1630171562%2FFunctions%2F895248609" anchor-label="restoreCameraState" id="-1630171562%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="restore-camera-state.html"><span>restore</span><wbr></wbr><span>Camera</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1630171562%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="restore-camera-state.html"><span class="token function">restoreCameraState</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">buff<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/data-buffer/index.html">DataBuffer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Restore camera state from a previous save session buffer.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1900301284%2FFunctions%2F895248609" anchor-label="saveCameraState" id="1900301284%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="save-camera-state.html"><span>save</span><wbr></wbr><span>Camera</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1900301284%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="save-camera-state.html"><span class="token function">saveCameraState</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../com.magiclane.sdk.core/data-buffer/index.html">DataBuffer</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Save camera state as binary internal format.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1973216034%2FFunctions%2F895248609" anchor-label="setCameraOrientation" id="-1973216034%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-camera-orientation.html"><span>set</span><wbr></wbr><span>Camera</span><wbr></wbr><span><span>Orientation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1973216034%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="set-camera-orientation.html"><span class="token function">setCameraOrientation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">headingPitchRollDeg<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set camera orientation, with respect to surface of focused sphere, and current camera position, using heading in degrees (0=N, 90=E, 180=S, 270=W).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-984137420%2FFunctions%2F895248609" anchor-label="setCameraPosition" id="-984137420%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-camera-position.html"><span>set</span><wbr></wbr><span>Camera</span><wbr></wbr><span><span>Position</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-984137420%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="set-camera-position.html"><span class="token function">setCameraPosition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">lonLatDegAltMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set camera lon,lat position in degrees, with respect to surface of focused sphere, altitude in meters above sphere (sea level), oriented toward the center of the sphere, north up.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="730182385%2FFunctions%2F895248609" anchor-label="setCameraRelativeToCenteredTarget" id="730182385%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-camera-relative-to-centered-target.html"><span>set</span><wbr></wbr><span>Camera</span><wbr></wbr><span>Relative</span><wbr></wbr><span>To</span><wbr></wbr><span>Centered</span><wbr></wbr><span><span>Target</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="730182385%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="set-camera-relative-to-centered-target.html"><span class="token function">setCameraRelativeToCenteredTarget</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetLonLatDegAltMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a><span class="token punctuation">, </span></span><span class="parameter ">targetHeadingPitchRollDeg<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">cameraHeadingPitchDegDistanceMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set camera looking toward a target position, all in the coordinate system of the focused target.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="44698170%2FFunctions%2F895248609" anchor-label="setCameraRelativeToTarget" id="44698170%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-camera-relative-to-target.html"><span>set</span><wbr></wbr><span>Camera</span><wbr></wbr><span>Relative</span><wbr></wbr><span>To</span><wbr></wbr><span><span>Target</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="44698170%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="set-camera-relative-to-target.html"><span class="token function">setCameraRelativeToTarget</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetLonLatDegAltMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a><span class="token punctuation">, </span></span><span class="parameter ">targetHeadingPitchRollDeg<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">cameraHeadingPitchDegDistanceMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">, </span></span><span class="parameter ">cameraHeadingPitchRollDeg<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set camera relative to a target position, looking in any direction relative to the direction toward the target, all in the coordinate system of the focused target.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1187157991%2FFunctions%2F895248609" anchor-label="setCameraTargetCentered" id="1187157991%2FFunctions%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-camera-target-centered.html"><span>set</span><wbr></wbr><span>Camera</span><wbr></wbr><span>Target</span><wbr></wbr><span><span>Centered</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1187157991%2FFunctions%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">external </span><span class="token keyword">fun </span><a href="set-camera-target-centered.html"><span class="token function">setCameraTargetCentered</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetLonLatDegAltMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.places/coordinates/index.html">Coordinates</a><span class="token punctuation">, </span></span><span class="parameter ">cameraHeadingPitchDegDistanceMeters<span class="token operator">: </span><a href="../../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set camera looking toward a target position, all in the coordinate system of the focused sphere.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Copyright (C) 2026 Magic Lane International B.V.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

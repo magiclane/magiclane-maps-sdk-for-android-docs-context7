@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>com.magiclane.sdk.d3scene</title>
+    <link href="../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../styles/style.css" rel="Stylesheet">
+<link href="../styles/main.css" rel="Stylesheet">
+<link href="../styles/prism.css" rel="Stylesheet">
+<link href="../styles/logo-styles.css" rel="Stylesheet">
+<link href="../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../ui-kit/ui-kit.min.js" defer="defer"></script>
+<link href="../styles/custom.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../index.html" tabindex="1">
+                    Maps SDK for Android
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+1.8.8        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":SDK/main">androidJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":SDK/main"
+                                       data-filter=":SDK/main"/>
+                                <span class="checkbox--icon"></span>
+                                androidJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Maps SDK for Android
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageIds="Maps SDK for Android::com.magiclane.sdk.d3scene//PointingToDeclaration//895248609">
+  <div class="breadcrumbs"><a href="../index.html">Maps SDK for Android</a><span class="delimiter">/</span><span class="current">com.magiclane.sdk.d3scene</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="521344117%2FClasslikes%2F895248609" anchor-label="Animation" id="521344117%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="animation/index.html"><span><span>Animation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="521344117%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="animation/index.html">Animation</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Animation helper class</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-638403195%2FClasslikes%2F895248609" anchor-label="BasicShapeDrawer" id="-638403195%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="basic-shape-drawer/index.html"><span>Basic</span><wbr></wbr><span>Shape</span><wbr></wbr><span><span>Drawer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-638403195%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="basic-shape-drawer/index.html">BasicShapeDrawer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Basic shape drawer. Used for native drawing primitives using OpenGL.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2036715442%2FClasslikes%2F895248609" anchor-label="CameraTrackMethod" id="2036715442%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="camera-track-method/index.html"><span>Camera</span><wbr></wbr><span>Track</span><wbr></wbr><span><span>Method</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2036715442%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="camera-track-method/index.html">CameraTrackMethod</a><span class="token operator"> = </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">, </span><a href="../com.magiclane.sdk.core/tuple3d/index.html">Tuple3d</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></div><div class="brief "><p class="paragraph">User defined camera tracking method.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1272953745%2FClasslikes%2F895248609" anchor-label="Canvas" id="1272953745%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="canvas/index.html"><span><span>Canvas</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1272953745%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="canvas/index.html">Canvas</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Canvas is a part of a screen object custom rendered by the user</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="356270%2FClasslikes%2F895248609" anchor-label="CanvasBufferRenderer" id="356270%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="canvas-buffer-renderer/index.html"><span>Canvas</span><wbr></wbr><span>Buffer</span><wbr></wbr><span><span>Renderer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="356270%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="canvas-buffer-renderer/index.html">CanvasBufferRenderer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Buffer renderer object. Will draw raw image buffers on a canvas.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1091766589%2FClasslikes%2F895248609" anchor-label="CanvasListener" id="1091766589%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="canvas-listener/index.html"><span>Canvas</span><wbr></wbr><span><span>Listener</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1091766589%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="canvas-listener/index.html">CanvasListener</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Canvas listener object</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="795911722%2FClasslikes%2F895248609" anchor-label="EAnimation" id="795911722%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-animation/index.html"><span><span>EAnimation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="795911722%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-animation/index.html">EAnimation</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-animation/index.html">EAnimation</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Enumerates the possible animation types.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="985344574%2FClasslikes%2F895248609" anchor-label="EBikesAllowed" id="985344574%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-bikes-allowed/index.html"><span>EBikes</span><wbr></wbr><span><span>Allowed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="985344574%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-bikes-allowed/index.html">EBikesAllowed</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-bikes-allowed/index.html">EBikesAllowed</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Used to identify the bikes allowed returned by public transport <a href="overlay-item/get-preview-extended-data.html">OverlayItem.getPreviewExtendedData</a> in kPT_trip_bikes_allowed parameter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1477794467%2FClasslikes%2F895248609" anchor-label="EBuildingsVisibility" id="-1477794467%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-buildings-visibility/index.html"><span>EBuildings</span><wbr></wbr><span><span>Visibility</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1477794467%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-buildings-visibility/index.html">EBuildingsVisibility</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-buildings-visibility/index.html">EBuildingsVisibility</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Buildings visibility modes</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1346269684%2FClasslikes%2F895248609" anchor-label="EColorFormat" id="1346269684%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-color-format/index.html"><span>EColor</span><wbr></wbr><span><span>Format</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1346269684%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-color-format/index.html">EColorFormat</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-color-format/index.html">EColorFormat</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Describes a color format</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2007025550%2FClasslikes%2F895248609" anchor-label="ECommonOverlayId" id="2007025550%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-common-overlay-id/index.html"><span>ECommon</span><wbr></wbr><span>Overlay</span><wbr></wbr><span><span>Id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2007025550%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-common-overlay-id/index.html">ECommonOverlayId</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-common-overlay-id/index.html">ECommonOverlayId</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Overlay Ids enumeration</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1102923346%2FClasslikes%2F895248609" anchor-label="EDisplayType" id="1102923346%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-display-type/index.html"><span>EDisplay</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1102923346%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-display-type/index.html">EDisplayType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-display-type/index.html">EDisplayType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Display type</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="779378603%2FClasslikes%2F895248609" anchor-label="EFollowPositionMapRotationMode" id="779378603%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-follow-position-map-rotation-mode/index.html"><span>EFollow</span><wbr></wbr><span>Position</span><wbr></wbr><span>Map</span><wbr></wbr><span>Rotation</span><wbr></wbr><span><span>Mode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="779378603%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-follow-position-map-rotation-mode/index.html">EFollowPositionMapRotationMode</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-follow-position-map-rotation-mode/index.html">EFollowPositionMapRotationMode</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Follow position map rotation mode</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1683172176%2FClasslikes%2F895248609" anchor-label="EFrameFit" id="-1683172176%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-frame-fit/index.html"><span>EFrame</span><wbr></wbr><span><span>Fit</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1683172176%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-frame-fit/index.html">EFrameFit</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-frame-fit/index.html">EFrameFit</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Describes how an image should fill the area</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="797540612%2FClasslikes%2F895248609" anchor-label="EHighlightImagePosition" id="797540612%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-highlight-image-position/index.html"><span>EHighlight</span><wbr></wbr><span>Image</span><wbr></wbr><span><span>Position</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="797540612%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-highlight-image-position/index.html">EHighlightImagePosition</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-highlight-image-position/index.html">EHighlightImagePosition</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Image position relative to position reference</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="729967692%2FClasslikes%2F895248609" anchor-label="EHighlightLineType" id="729967692%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-highlight-line-type/index.html"><span>EHighlight</span><wbr></wbr><span>Line</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="729967692%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-highlight-line-type/index.html">EHighlightLineType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-highlight-line-type/index.html">EHighlightLineType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Line type for linear features</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-461305718%2FClasslikes%2F895248609" anchor-label="EHighlightOptions" id="-461305718%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-highlight-options/index.html"><span>EHighlight</span><wbr></wbr><span><span>Options</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-461305718%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-highlight-options/index.html">EHighlightOptions</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-highlight-options/index.html">EHighlightOptions</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Landmarks highlight display options</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1721586039%2FClasslikes%2F895248609" anchor-label="EMapDetailsQualityLevel" id="-1721586039%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-map-details-quality-level/index.html"><span>EMap</span><wbr></wbr><span>Details</span><wbr></wbr><span>Quality</span><wbr></wbr><span><span>Level</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1721586039%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-map-details-quality-level/index.html">EMapDetailsQualityLevel</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-map-details-quality-level/index.html">EMapDetailsQualityLevel</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Map details quality level</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="637842137%2FClasslikes%2F895248609" anchor-label="EMapViewPerspective" id="637842137%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-map-view-perspective/index.html"><span>EMap</span><wbr></wbr><span>View</span><wbr></wbr><span><span>Perspective</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="637842137%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-map-view-perspective/index.html">EMapViewPerspective</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-map-view-perspective/index.html">EMapViewPerspective</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Perspectives in which the map is viewed</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="880011689%2FClasslikes%2F895248609" anchor-label="EMarkerLabelingMode" id="880011689%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-marker-labeling-mode/index.html"><span>EMarker</span><wbr></wbr><span>Labeling</span><wbr></wbr><span><span>Mode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="880011689%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-marker-labeling-mode/index.html">EMarkerLabelingMode</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-marker-labeling-mode/index.html">EMarkerLabelingMode</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Marker labeling mode</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1185317769%2FClasslikes%2F895248609" anchor-label="EMarkerMatchType" id="1185317769%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-marker-match-type/index.html"><span>EMarker</span><wbr></wbr><span>Match</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1185317769%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-marker-match-type/index.html">EMarkerMatchType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-marker-match-type/index.html">EMarkerMatchType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Marker match type</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2100652736%2FClasslikes%2F895248609" anchor-label="EMarkerType" id="2100652736%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-marker-type/index.html"><span>EMarker</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2100652736%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-marker-type/index.html">EMarkerType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-marker-type/index.html">EMarkerType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Marker type</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="754829058%2FClasslikes%2F895248609" anchor-label="EPreviewDataType" id="754829058%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-preview-data-type/index.html"><span>EPreview</span><wbr></wbr><span>Data</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="754829058%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-preview-data-type/index.html">EPreviewDataType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-preview-data-type/index.html">EPreviewDataType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">OverlayItem preview data formats</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-937991838%2FClasslikes%2F895248609" anchor-label="ERenderRule" id="-937991838%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-render-rule/index.html"><span>ERender</span><wbr></wbr><span><span>Rule</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-937991838%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-render-rule/index.html">ERenderRule</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-render-rule/index.html">ERenderRule</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Screen rendering mode</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1610869642%2FClasslikes%2F895248609" anchor-label="ERotateDirection" id="1610869642%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-rotate-direction/index.html"><span>ERotate</span><wbr></wbr><span><span>Direction</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1610869642%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-rotate-direction/index.html">ERotateDirection</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-rotate-direction/index.html">ERotateDirection</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Rotate direction</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1992421528%2FClasslikes%2F895248609" anchor-label="ERouteDisplayMode" id="1992421528%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-route-display-mode/index.html"><span>ERoute</span><wbr></wbr><span>Display</span><wbr></wbr><span><span>Mode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1992421528%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-route-display-mode/index.html">ERouteDisplayMode</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-route-display-mode/index.html">ERouteDisplayMode</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Route display modes</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1082615445%2FClasslikes%2F895248609" anchor-label="ERouteType" id="-1082615445%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-route-type/index.html"><span>ERoute</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1082615445%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-route-type/index.html">ERouteType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-route-type/index.html">ERouteType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Used to identify the type of transportation returned by public transport <a href="overlay-item/get-preview-extended-data.html">OverlayItem.getPreviewExtendedData</a> in kPT_route_type parameter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1697490544%2FClasslikes%2F895248609" anchor-label="ESceneObjectFileFormat" id="-1697490544%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-scene-object-file-format/index.html"><span>EScene</span><wbr></wbr><span>Object</span><wbr></wbr><span>File</span><wbr></wbr><span><span>Format</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1697490544%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-scene-object-file-format/index.html">ESceneObjectFileFormat</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-scene-object-file-format/index.html">ESceneObjectFileFormat</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Scene Object File Format</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-913172356%2FClasslikes%2F895248609" anchor-label="EScrollDirection" id="-913172356%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-scroll-direction/index.html"><span>EScroll</span><wbr></wbr><span><span>Direction</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-913172356%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-scroll-direction/index.html">EScrollDirection</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-scroll-direction/index.html">EScrollDirection</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The scroll directions</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1645291576%2FClasslikes%2F895248609" anchor-label="ETextAlignment" id="1645291576%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-text-alignment/index.html"><span>EText</span><wbr></wbr><span><span>Alignment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1645291576%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-text-alignment/index.html">ETextAlignment</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-text-alignment/index.html">ETextAlignment</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Describes a text alignment</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="544195882%2FClasslikes%2F895248609" anchor-label="ETextStyle" id="544195882%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-text-style/index.html"><span>EText</span><wbr></wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="544195882%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-text-style/index.html">ETextStyle</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-text-style/index.html">ETextStyle</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Describes a text style</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1386629273%2FClasslikes%2F895248609" anchor-label="ETouchEvent" id="1386629273%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-touch-event/index.html"><span>ETouch</span><wbr></wbr><span><span>Event</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1386629273%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-touch-event/index.html">ETouchEvent</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-touch-event/index.html">ETouchEvent</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Touch handler event type</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1925430821%2FClasslikes%2F895248609" anchor-label="ETouchGestures" id="1925430821%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-touch-gestures/index.html"><span>ETouch</span><wbr></wbr><span><span>Gestures</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1925430821%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-touch-gestures/index.html">ETouchGestures</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-touch-gestures/index.html">ETouchGestures</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Touch gestures list</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1372521982%2FClasslikes%2F895248609" anchor-label="ETrackingModeUpdateRequest" id="-1372521982%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-tracking-mode-update-request/index.html"><span>ETracking</span><wbr></wbr><span>Mode</span><wbr></wbr><span>Update</span><wbr></wbr><span><span>Request</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1372521982%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-tracking-mode-update-request/index.html">ETrackingModeUpdateRequest</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-tracking-mode-update-request/index.html">ETrackingModeUpdateRequest</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">TrackingModeUpdateRequest enum</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="907747843%2FClasslikes%2F895248609" anchor-label="EViewCameraTransitionStatus" id="907747843%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-view-camera-transition-status/index.html"><span>EView</span><wbr></wbr><span>Camera</span><wbr></wbr><span>Transition</span><wbr></wbr><span><span>Status</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="907747843%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-view-camera-transition-status/index.html">EViewCameraTransitionStatus</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-view-camera-transition-status/index.html">EViewCameraTransitionStatus</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Enumeration used to specify view camera transition.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2059290270%2FClasslikes%2F895248609" anchor-label="EViewDataTransitionStatus" id="2059290270%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-view-data-transition-status/index.html"><span>EView</span><wbr></wbr><span>Data</span><wbr></wbr><span>Transition</span><wbr></wbr><span><span>Status</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2059290270%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-view-data-transition-status/index.html">EViewDataTransitionStatus</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-view-data-transition-status/index.html">EViewDataTransitionStatus</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Enumeration used to specify view data transition.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1076392329%2FClasslikes%2F895248609" anchor-label="EViewOnlineServiceType" id="-1076392329%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-view-online-service-type/index.html"><span>EView</span><wbr></wbr><span>Online</span><wbr></wbr><span>Service</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1076392329%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-view-online-service-type/index.html">EViewOnlineServiceType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-view-online-service-type/index.html">EViewOnlineServiceType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Online service type for which the map service can generate data transfer statistics</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1973632223%2FClasslikes%2F895248609" anchor-label="EWatermarkPosition" id="-1973632223%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-watermark-position/index.html"><span>EWatermark</span><wbr></wbr><span><span>Position</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1973632223%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-watermark-position/index.html">EWatermarkPosition</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-watermark-position/index.html">EWatermarkPosition</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Enumerates watermark positions.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1165134708%2FClasslikes%2F895248609" anchor-label="EWheelchairAccessible" id="1165134708%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-wheelchair-accessible/index.html"><span>EWheelchair</span><wbr></wbr><span><span>Accessible</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1165134708%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-wheelchair-accessible/index.html">EWheelchairAccessible</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-wheelchair-accessible/index.html">EWheelchairAccessible</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Used to identify the wheelchair accessibility returned by public transport <a href="overlay-item/get-preview-extended-data.html">OverlayItem.getPreviewExtendedData</a> in kPT_trip_wheelchair_accessible parameter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1383884153%2FClasslikes%2F895248609" anchor-label="EZoomType" id="-1383884153%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="e-zoom-type/index.html"><span>EZoom</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1383884153%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="e-zoom-type/index.html">EZoomType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="e-zoom-type/index.html">EZoomType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The zoom type</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1879522661%2FClasslikes%2F895248609" anchor-label="FollowPositionPreferences" id="-1879522661%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="follow-position-preferences/index.html"><span>Follow</span><wbr></wbr><span>Position</span><wbr></wbr><span><span>Preferences</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1879522661%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="follow-position-preferences/index.html">FollowPositionPreferences</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">isRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Follow position with route preferences</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="957540460%2FClasslikes%2F895248609" anchor-label="HighlightRenderSettings" id="957540460%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="highlight-render-settings/index.html"><span>Highlight</span><wbr></wbr><span>Render</span><wbr></wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="957540460%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="highlight-render-settings/index.html">HighlightRenderSettings</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">options<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>EHighlightOptions.ShowLandmark.value or EHighlightOptions.Selectable.value<span class="token punctuation">, </span></span><span class="parameter ">innerColor<span class="token operator">: </span><a href="../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator"> = </span>Rgba(255, 98, 0, 255)<span class="token punctuation">, </span></span><span class="parameter ">outerColor<span class="token operator">: </span><a href="../com.magiclane.sdk.core/rgba/index.html">Rgba</a><span class="token operator"> = </span>Rgba(255, 98, 0, 255)<span class="token punctuation">, </span></span><span class="parameter ">innerSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator"> = </span><span class="token constant">1.5</span><span class="token punctuation">, </span></span><span class="parameter ">outerSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator"> = </span><span class="token constant">0.0</span></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Highlights render settings</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1696211992%2FClasslikes%2F895248609" anchor-label="IAdjustableBitmap" id="1696211992%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="i-adjustable-bitmap/index.html"><span>IAdjustable</span><wbr></wbr><span><span>Bitmap</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1696211992%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="i-adjustable-bitmap/index.html">IAdjustableBitmap</a> : <a href="i-bitmap/index.html">IBitmap</a></div><div class="brief "><p class="paragraph">Adjustable Bitmap.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1161739903%2FClasslikes%2F895248609" anchor-label="IBitmap" id="-1161739903%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="i-bitmap/index.html"><span><span>IBitmap</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1161739903%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="i-bitmap/index.html">IBitmap</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Bitmap interface</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-265935438%2FClasslikes%2F895248609" anchor-label="IOpenGLContext" id="-265935438%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="i-open-g-l-context/index.html"><span>IOpen</span><wbr></wbr><span><span>GLContext</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-265935438%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="i-open-g-l-context/index.html">IOpenGLContext</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">IOpenGLContext interface</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1825359112%2FClasslikes%2F895248609" anchor-label="MapCamera" id="-1825359112%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-camera/index.html"><span>Map</span><wbr></wbr><span><span>Camera</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1825359112%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-camera/index.html">MapCamera</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Map Camera object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="595834201%2FClasslikes%2F895248609" anchor-label="MapScene" id="595834201%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-scene/index.html"><span>Map</span><wbr></wbr><span><span>Scene</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="595834201%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-scene/index.html">MapScene</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Scene object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1950076941%2FClasslikes%2F895248609" anchor-label="MapSceneConfiguration" id="-1950076941%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-scene-configuration/index.html"><span>Map</span><wbr></wbr><span>Scene</span><wbr></wbr><span><span>Configuration</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1950076941%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-scene-configuration/index.html">MapSceneConfiguration</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">MapSceneConfiguration object. This behaves like a singleton, i.e. all instances are sharing behind the same API interface</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="561380255%2FClasslikes%2F895248609" anchor-label="MapSceneConfigurationListener" id="561380255%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-scene-configuration-listener/index.html"><span>Map</span><wbr></wbr><span>Scene</span><wbr></wbr><span>Configuration</span><wbr></wbr><span><span>Listener</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="561380255%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="map-scene-configuration-listener/index.html">MapSceneConfigurationListener</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Scene configuration listener interface.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1426645210%2FClasslikes%2F895248609" anchor-label="MapSceneObject" id="1426645210%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-scene-object/index.html"><span>Map</span><wbr></wbr><span>Scene</span><wbr></wbr><span><span>Object</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1426645210%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-scene-object/index.html">MapSceneObject</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">MapSceneObject object</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1868798428%2FClasslikes%2F895248609" anchor-label="MapServiceExtensions" id="1868798428%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-service-extensions/index.html"><span>Map</span><wbr></wbr><span>Service</span><wbr></wbr><span><span>Extensions</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1868798428%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-service-extensions/index.html">MapServiceExtensions</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">isRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">ViewCustomization object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1073752456%2FClasslikes%2F895248609" anchor-label="MapView" id="-1073752456%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-view/index.html"><span>Map</span><wbr></wbr><span><span>View</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1073752456%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-view/index.html">MapView</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="canvas/index.html">Canvas</a></div><div class="brief "><p class="paragraph">MapView object. It displays a map. MapView supports a wide range of operations like resize, zoom, rotate, animated fly to specific position or select map objects. The map appearance is fully customizable. By using the attached <a href="map-view/preferences.html">preferences</a> it is possible to specify for each map what map objects to be visible and when; it is possible to change the colors, widths and other properties of the map objects; or to specify which landmarks should be visible on map. Multiple MapView objects can be created using the same Screen or a different one.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1379487012%2FClasslikes%2F895248609" anchor-label="MapViewListener" id="1379487012%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-view-listener/index.html"><span>Map</span><wbr></wbr><span>View</span><wbr></wbr><span><span>Listener</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1379487012%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="map-view-listener/index.html">MapViewListener</a> : <a href="canvas-listener/index.html">CanvasListener</a></div><div class="brief "><p class="paragraph">MapViewListener object</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-493672291%2FClasslikes%2F895248609" anchor-label="MapViewListenerLambdaImpl" id="-493672291%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-view-listener-lambda-impl/index.html"><span>Map</span><wbr></wbr><span>View</span><wbr></wbr><span>Listener</span><wbr></wbr><span>Lambda</span><wbr></wbr><span><span>Impl</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-493672291%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-view-listener-lambda-impl/index.html">MapViewListenerLambdaImpl</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>postOnMain<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onReady<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onRender<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onViewportResized<span class="token operator">: </span><span class="token punctuation">(</span>rect<span class="token operator">: </span><a href="../com.magiclane.sdk.core/rect/index.html">Rect</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onPointerDown<span class="token operator">: </span><span class="token punctuation">(</span>ptrId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span>pos<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onPointerMove<span class="token operator">: </span><span class="token punctuation">(</span>ptrId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span>pos<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onPointerUp<span class="token operator">: </span><span class="token punctuation">(</span>ptrId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span>pos<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onAllTouchesUp<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onTouch<span class="token operator">: </span><span class="token punctuation">(</span>pos<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onLongDown<span class="token operator">: </span><span class="token punctuation">(</span>pos<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onDoubleTouch<span class="token operator">: </span><span class="token punctuation">(</span>pos<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onTwoTouches<span class="token operator">: </span><span class="token punctuation">(</span>pos<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onTwoDoubleTouches<span class="token operator">: </span><span class="token punctuation">(</span>pos<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onMove<span class="token operator">: </span><span class="token punctuation">(</span>start<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>end<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onTouchMove<span class="token operator">: </span><span class="token punctuation">(</span>start<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>end<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onSwipe<span class="token operator">: </span><span class="token punctuation">(</span>distX<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span>distY<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span>speedMMPerSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onPinchSwipe<span class="token operator">: </span><span class="token punctuation">(</span>centerPosInPix<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>zoomingSpeedInMMPerSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">, </span>rotatingSpeedInMMPerSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onPinch<span class="token operator">: </span><span class="token punctuation">(</span>start1<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>start2<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>end1<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>end2<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>center<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onShove<span class="token operator">: </span><span class="token punctuation">(</span>pointersAngleDeg<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">, </span>initial<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>start<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>end<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onTouchPinch<span class="token operator">: </span><span class="token punctuation">(</span>start1<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>start2<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>end1<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">, </span>end2<span class="token operator">: </span><a href="../com.magiclane.sdk.core/xy/index.html">Xy</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onViewPrepareRender<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onViewRendered<span class="token operator">: </span><span class="token punctuation">(</span><a href="e-view-data-transition-status/index.html">EViewDataTransitionStatus</a><span class="token punctuation">, </span><a href="e-view-camera-transition-status/index.html">EViewCameraTransitionStatus</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onCursorSelectionUpdated<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onCursorSelectionUpdatedPath<span class="token operator">: </span><span class="token punctuation">(</span><a href="../com.magiclane.sdk.core/path/index.html">Path</a><span class="token operator">?</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onCursorSelectionUpdatedMapSceneObject<span class="token operator">: </span><span class="token punctuation">(</span><a href="map-scene-object/index.html">MapSceneObject</a><span class="token operator">?</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onCursorSelectionUpdatedLandmarks<span class="token operator">: </span><span class="token punctuation">(</span><a href="../com.magiclane.sdk.places/landmark-list/index.html">LandmarkList</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onCursorSelectionUpdatedOverlayItems<span class="token operator">: </span><span class="token punctuation">(</span><a href="overlay-item-list/index.html">OverlayItemList</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onCursorSelectionUpdatedTrafficEvents<span class="token operator">: </span><span class="token punctuation">(</span><a href="../com.magiclane.sdk.routesandnavigation/traffic-event-list/index.html">TrafficEventList</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onCursorSelectionUpdatedRoutes<span class="token operator">: </span><span class="token punctuation">(</span><a href="../com.magiclane.sdk.routesandnavigation/route-list/index.html">RouteList</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onCursorSelectionUpdatedMarkerMatch<span class="token operator">: </span><span class="token punctuation">(</span><a href="marker-match-list/index.html">MarkerMatchList</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onHoveredMapLabelHighlightedLandmark<span class="token operator">: </span><span class="token punctuation">(</span><a href="../com.magiclane.sdk.places/landmark/index.html">Landmark</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onHoveredMapLabelHighlightedOverlayItem<span class="token operator">: </span><span class="token punctuation">(</span><a href="overlay-item/index.html">OverlayItem</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onHoveredMapLabelHighlightedTrafficEvent<span class="token operator">: </span><span class="token punctuation">(</span><a href="../com.magiclane.sdk.routesandnavigation/traffic-event/index.html">TrafficEvent</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onMapStyleChanged<span class="token operator">: </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onMapAngleUpdated<span class="token operator">: </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onEnterFollowingPosition<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onExitFollowingPosition<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onExitFollowingPositionRequest<span class="token operator">: </span><span class="token punctuation">(</span>req<span class="token operator">: </span><a href="e-tracking-mode-update-request/index.html">ETrackingModeUpdateRequest</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-pair/index.html">Pair</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-pair/index.html">Pair</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onEnterTouchHandlerModifyFollowingPosition<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">var </span>onExitTouchHandlerModifyFollowingPosition<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span> : <a href="map-view-listener/index.html">MapViewListener</a></div><div class="brief "><p class="paragraph">Lambda object adapter for MapViewListener. Callbacks are executed on main thread.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1287243697%2FClasslikes%2F895248609" anchor-label="MapViewMarkerCollections" id="-1287243697%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-view-marker-collections/index.html"><span>Map</span><wbr></wbr><span>View</span><wbr></wbr><span>Marker</span><wbr></wbr><span><span>Collections</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1287243697%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-view-marker-collections/index.html">MapViewMarkerCollections</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">isRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Map View Marker Collections</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1905142172%2FClasslikes%2F895248609" anchor-label="MapViewOverlayCollection" id="1905142172%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-view-overlay-collection/index.html"><span>Map</span><wbr></wbr><span>View</span><wbr></wbr><span>Overlay</span><wbr></wbr><span><span>Collection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1905142172%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-view-overlay-collection/index.html">MapViewOverlayCollection</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">isRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">OverlayCollection for a MapView object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1829113778%2FClasslikes%2F895248609" anchor-label="MapViewPreferences" id="1829113778%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="map-view-preferences/index.html"><span>Map</span><wbr></wbr><span>View</span><wbr></wbr><span><span>Preferences</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1829113778%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="map-view-preferences/index.html">MapViewPreferences</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">isRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Reference to ViewPreferences</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1285996271%2FClasslikes%2F895248609" anchor-label="Marker" id="1285996271%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="marker/index.html"><span><span>Marker</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1285996271%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="marker/index.html">Marker</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Marker</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="418697329%2FClasslikes%2F895248609" anchor-label="MarkerCollection" id="418697329%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="marker-collection/index.html"><span>Marker</span><wbr></wbr><span><span>Collection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="418697329%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="marker-collection/index.html">MarkerCollection</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Marker collection</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="349725336%2FClasslikes%2F895248609" anchor-label="MarkerCollectionRenderSettings" id="349725336%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="marker-collection-render-settings/index.html"><span>Marker</span><wbr></wbr><span>Collection</span><wbr></wbr><span>Render</span><wbr></wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="349725336%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="marker-collection-render-settings/index.html">MarkerCollectionRenderSettings</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Marker collection display settings</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="47129406%2FClasslikes%2F895248609" anchor-label="MarkerCustomRenderData" id="47129406%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="marker-custom-render-data/index.html"><span>Marker</span><wbr></wbr><span>Custom</span><wbr></wbr><span>Render</span><wbr></wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="47129406%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="marker-custom-render-data/index.html">MarkerCustomRenderData</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Marker Custom Render Data Marker rendering information</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="225934894%2FClasslikes%2F895248609" anchor-label="MarkerMatch" id="225934894%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="marker-match/index.html"><span>Marker</span><wbr></wbr><span><span>Match</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="225934894%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="marker-match/index.html">MarkerMatch</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Marker match</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1372669104%2FClasslikes%2F895248609" anchor-label="MarkerMatchList" id="1372669104%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="marker-match-list/index.html"><span>Marker</span><wbr></wbr><span>Match</span><wbr></wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1372669104%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="marker-match-list/index.html">MarkerMatchList</a><span class="token operator"> = </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/array-list/index.html">ArrayList</a><span class="token operator">&lt;</span><a href="marker-match/index.html">MarkerMatch</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">List of Marker Match</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1248846698%2FClasslikes%2F895248609" anchor-label="MarkerRenderSettings" id="-1248846698%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="marker-render-settings/index.html"><span>Marker</span><wbr></wbr><span>Render</span><wbr></wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1248846698%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="marker-render-settings/index.html">MarkerRenderSettings</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Marker render settings</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="807853237%2FClasslikes%2F895248609" anchor-label="MarkerSketches" id="807853237%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="marker-sketches/index.html"><span>Marker</span><wbr></wbr><span><span>Sketches</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="807853237%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="marker-sketches/index.html">MarkerSketches</a> : <a href="marker-collection/index.html">MarkerCollection</a></div><div class="brief "><p class="paragraph">Sketches collection</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="754882937%2FClasslikes%2F895248609" anchor-label="OpenGLContext" id="754882937%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="open-g-l-context/index.html"><span>Open</span><wbr></wbr><span><span>GLContext</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="754882937%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="open-g-l-context/index.html">OpenGLContext</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">var </span>context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span> : <a href="i-open-g-l-context/index.html">IOpenGLContext</a></div><div class="brief "><p class="paragraph">OpenGLContext open object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1193615307%2FClasslikes%2F895248609" anchor-label="OverlayCategory" id="1193615307%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlay-category/index.html"><span>Overlay</span><wbr></wbr><span><span>Category</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1193615307%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="overlay-category/index.html">OverlayCategory</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">OverlayCategory object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1678879259%2FClasslikes%2F895248609" anchor-label="OverlayInfo" id="1678879259%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlay-info/index.html"><span>Overlay</span><wbr></wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1678879259%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="overlay-info/index.html">OverlayInfo</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">isRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">OverlayInfo object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-873193642%2FClasslikes%2F895248609" anchor-label="OverlayItem" id="-873193642%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlay-item/index.html"><span>Overlay</span><wbr></wbr><span><span>Item</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-873193642%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="overlay-item/index.html">OverlayItem</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Marker object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1363743192%2FClasslikes%2F895248609" anchor-label="OverlayItemList" id="1363743192%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlay-item-list/index.html"><span>Overlay</span><wbr></wbr><span>Item</span><wbr></wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1363743192%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="overlay-item-list/index.html">OverlayItemList</a><span class="token operator"> = </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/array-list/index.html">ArrayList</a><span class="token operator">&lt;</span><a href="overlay-item/index.html">OverlayItem</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">List of OverlayItem</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="187793709%2FClasslikes%2F895248609" anchor-label="OverlayItemPosition" id="187793709%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlay-item-position/index.html"><span>Overlay</span><wbr></wbr><span>Item</span><wbr></wbr><span><span>Position</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="187793709%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="overlay-item-position/index.html">OverlayItemPosition</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Coordinate referenced Marker object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="370780789%2FClasslikes%2F895248609" anchor-label="OverlayMutableCollection" id="370780789%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlay-mutable-collection/index.html"><span>Overlay</span><wbr></wbr><span>Mutable</span><wbr></wbr><span><span>Collection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="370780789%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="overlay-mutable-collection/index.html">OverlayMutableCollection</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">isRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">OverlayMutableCollection object.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="220875600%2FClasslikes%2F895248609" anchor-label="OverlayRenderSettings" id="220875600%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlay-render-settings/index.html"><span>Overlay</span><wbr></wbr><span>Render</span><wbr></wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="220875600%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="overlay-render-settings/index.html">OverlayRenderSettings</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Overlay display settings</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="173444420%2FClasslikes%2F895248609" anchor-label="OverlayService" id="173444420%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlay-service/index.html"><span>Overlay</span><wbr></wbr><span><span>Service</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="173444420%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="overlay-service/index.html">OverlayService</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">MarkerOverlaysService object. This behaves like a singleton, i.e. all instances are sharing behind the same API interface</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-461986812%2FClasslikes%2F895248609" anchor-label="RenderingUtils" id="-461986812%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="rendering-utils/index.html"><span>Rendering</span><wbr></wbr><span><span>Utils</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-461986812%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="rendering-utils/index.html">RenderingUtils</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Rendering Utility Interface</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-347623964%2FClasslikes%2F895248609" anchor-label="SceneObjectData" id="-347623964%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scene-object-data/index.html"><span>Scene</span><wbr></wbr><span>Object</span><wbr></wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-347623964%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="scene-object-data/index.html">SceneObjectData</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">3D object data</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1744218470%2FClasslikes%2F895248609" anchor-label="SceneObjectDataList" id="1744218470%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scene-object-data-list/index.html"><span>Scene</span><wbr></wbr><span>Object</span><wbr></wbr><span>Data</span><wbr></wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1744218470%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="scene-object-data-list/index.html">SceneObjectDataList</a><span class="token operator"> = </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/array-list/index.html">ArrayList</a><span class="token operator">&lt;</span><a href="scene-object-data/index.html">SceneObjectData</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Alias for <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/array-list/index.html">ArrayList</a> of <a href="scene-object-data/index.html">SceneObjectData</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="522800893%2FClasslikes%2F895248609" anchor-label="Screen" id="522800893%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="screen/index.html"><span><span>Screen</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="522800893%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="screen/index.html">Screen</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">address<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Screen object. It supports rendering in an OpenGL context. It is possible to use the rendering in two ways:</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="37246651%2FClasslikes%2F895248609" anchor-label="StyleLayerInfo" id="37246651%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="style-layer-info/index.html"><span>Style</span><wbr></wbr><span>Layer</span><wbr></wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="37246651%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="style-layer-info/index.html">StyleLayerInfo</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Style layer info</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1191315605%2FClasslikes%2F895248609" anchor-label="TextState" id="1191315605%2FClasslikes%2F895248609" data-filterable-set=":SDK/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":SDK/main" data-filterable-set=":SDK/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-state/index.html"><span>Text</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1191315605%2FClasslikes%2F895248609"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":SDK/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="text-state/index.html">TextState</a> : <a href="../com.magiclane.sdk.util/gem-native-obj/index.html">GemNativeObj</a></div><div class="brief "><p class="paragraph">Describes the style for a text that will be rendered.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Copyright (C) 2026 Magic Lane International B.V.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

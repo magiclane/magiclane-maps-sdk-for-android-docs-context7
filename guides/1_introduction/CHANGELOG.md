@@ -16,6 +16,48 @@ Legacy map formats will remain available until April 2027.
 
 Due to improvements of our SDK and map data, we kindly ask you to update your applications and projects with any SDK revision released starting with October 2024 in order to continue using the online Magic Lane map-related services and to continue receiving map updates.
 
+## [1.8.8] - 2026-06-11
+
+**Build:** 7.1.26.24.AA494C6E
+
+### Added
+
+- Added `MapView.addGeoJsonAsMarkerCollection`
+
+- Added new items to `EMarkerLabelingMode` enum
+
+### Changed
+
+- `MarkerRenderSettings.labelingMode` and `MarkerCollectionRenderSettings.labelingMode` properties have `Int` type now (each one can be a combination of `EMarkerLabelingMode` values)
+
+## [1.8.7] - 2026-05-06
+
+**Build:** 7.1.26.19.BF3F8557
+
+### Added
+
+- Added `EWatermarkPosition` enum
+
+- Added `MapView.setWatermarkLogoProperties()`, `MapView.setWatermarkLogoVisibility()` methods
+
+- Added `MapViewPreferences.focusViewport` property
+
+- Added `GemSurfaceView.onSurfaceCreated`, `GemSurfaceView.onSurfaceChanged` callbacks
+
+## [1.8.6] - 2026-05-04
+
+**Build:** 7.1.26.19.DF63363E
+
+### Added
+
+- Added `ERouteRestrictionType` enum
+
+- Added `RestrictionSection` class
+
+- Added `TurnDetails.restrictions`, `NavigationInstruction.currentRestrictions`, `RouteSegment.restrictionSections`, `Route.restrictionSections` properties
+
+- Added `NavigationListener.onRestrictionsUpdated()` notification
+
 ## [1.8.5] - 2026-04-14
 
 **Build:** 7.1.26.16.83405338

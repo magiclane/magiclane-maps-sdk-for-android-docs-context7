@@ -89,7 +89,10 @@ Optionally you can download the Maps SDK for Android ``.aar`` file, then create 
 
 | Version | Download |
 |:-------:|:--------:|
-| 1.8.5 (Latest) | [MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.16.83405338_x86_64-armeabi_v7a-arm64_v8a.zip](https://developer.magiclane.com/sdk/sdk/Android/20260414/MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.16.83405338_x86_64-armeabi_v7a-arm64_v8a.zip) |
+| 1.8.8 (Latest) | [MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.24.AA494C6E_x86_64-armeabi_v7a-arm64_v8a.zip](https://developer.magiclane.com/sdk/sdk/Android/20260611/MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.24.AA494C6E_x86_64-armeabi_v7a-arm64_v8a.zip) |
+| 1.8.7   | [MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.19.BF3F8557_x86_64-armeabi_v7a-arm64_v8a.zip](https://developer.magiclane.com/sdk/sdk/Android/20260506/MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.19.BF3F8557_x86_64-armeabi_v7a-arm64_v8a.zip) |
+| 1.8.6   | [MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.19.DF63363E_x86_64-armeabi_v7a-arm64_v8a.zip](https://developer.magiclane.com/sdk/sdk/Android/20260504/MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.19.DF63363E_x86_64-armeabi_v7a-arm64_v8a.zip) |
+| 1.8.5   | [MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.16.83405338_x86_64-armeabi_v7a-arm64_v8a.zip](https://developer.magiclane.com/sdk/sdk/Android/20260414/MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.16.83405338_x86_64-armeabi_v7a-arm64_v8a.zip) |
 | 1.8.4   | [MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.12.ADB30465_x86_64-armeabi_v7a-arm64_v8a.zip](https://developer.magiclane.com/sdk/sdk/Android/20260320/MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.12.ADB30465_x86_64-armeabi_v7a-arm64_v8a.zip) |
 | 1.8.3   | [MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.12.FC99A40E_x86_64-armeabi_v7a-arm64_v8a.zip](https://developer.magiclane.com/sdk/sdk/Android/20260318/MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.12.FC99A40E_x86_64-armeabi_v7a-arm64_v8a.zip) |
 | 1.8.2   | [MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.9.45AF722D_armeabi_v7a-arm64_v8a-x86_64.zip](https://developer.magiclane.com/sdk/sdk/Android/20260226/MAGICLANE-MAPS-SDK-ANDROID-KOTLIN-7.1.26.9.45AF722D_armeabi_v7a-arm64_v8a-x86_64.zip) |
